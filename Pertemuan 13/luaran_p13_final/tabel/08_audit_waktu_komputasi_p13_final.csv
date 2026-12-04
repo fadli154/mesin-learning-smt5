@@ -1,0 +1,9 @@
+Model,Run,Waktu Fitting (detik),Epoch / Iterasi,Keterangan
+DummyClassifier (prior),Run tunggal,0.055,1,Hanya menghitung proporsi kelas y_train + fit preprocessor
+LogisticRegression P12 (C=0.3),1 fit deterministik,0.1577,64,Optimasi konveks LBFGS pada seluruh 2.654 baris X_train (SD antar-run tidak diestimasi)
+"MLPClassifier (32, ReLU)",Seed 42,0.581,36,Early stopping aktif (bobot puncak ep 20)
+"MLPClassifier (32, ReLU)",Seed 123,1.0281,69,Early stopping aktif (bobot puncak ep 53; durasi terlama)
+"MLPClassifier (32, ReLU)",Seed 2026,0.621,42,Early stopping aktif (bobot puncak ep 26)
+"MLPClassifier (32, ReLU)",Rata-rata 1 Run MLP,0.7434,49.0,~4.71x waktu fit LogisticRegression tunggal pada eksekusi ini
+"MLPClassifier (32, ReLU)",Total Kumulatif 3 Seed MLP,2.2302,147,~14.14x waktu fit LogisticRegression karena evaluasi variabilitas 3 seed
+Seluruh Eksperimen Notebook s.d. Tahap Ini,Wall-clock kumulatif,8.9982,-,"Termasuk baca data, audit, fit Pipeline utama, verifikasi strict inner-split, & evaluasi pada AMD Ryzen 7 7435HS"

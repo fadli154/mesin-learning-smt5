@@ -1,0 +1,4 @@
+Seed,Kolom OHE Inner-Train (Param),Epoch Stop (Best Ep),Best Strict Inner-Val Acc,Strict Inner-Train AP (n=2.388),External Val AP (Strict),External Val AP (Pipeline Standar),ExtVal ROC-AUC (Strict),ExtVal F1@0.50 (Strict),Fit Time (dtk),Warning
+42,"209 (6,753)",49 (puncak ep 33),0.8835,0.8838,0.8374,0.8252,0.8831,0.75,0.7081,0
+123,"208 (6,721)",36 (puncak ep 20),0.8383,0.8611,0.8213,0.841,0.875,0.7352,0.5496,0
+2026,"207 (6,689)",34 (puncak ep 18),0.8308,0.8495,0.809,0.8238,0.8678,0.7241,0.5249,0
