@@ -3,7 +3,7 @@
 **Notebook yang Diaudit:** [`241730042_Fadli_Hifziansyah_P13_TugasML.ipynb`](file:///c:/fadli/smt5/mesin-learning/Pertemuan%2013/241730042_Fadli_Hifziansyah_P13_TugasML.ipynb)  
 **Acuan Resmi:** [`04_TUGAS_P13_MLP_versus_Baseline_dan_Diagnosis_Overfitting.ipynb`](file:///c:/fadli/smt5/mesin-learning/Pertemuan%2013/04_TUGAS_P13_MLP_versus_Baseline_dan_Diagnosis_Overfitting.ipynb) (tidak dimodifikasi)  
 **Dataset:** [`dataset-asli.csv`](file:///c:/fadli/smt5/mesin-learning/Pertemuan%2013/dataset-asli.csv) (`4.424` baris x `37` kolom, UCI `#697`, SHA-256 LF terverifikasi)  
-**Tanggal Validasi Ulang:** 2026-12-05 (eksekusi *fresh kernel* `Python 3.14.5`, `scikit-learn 1.9.1`, `nbclient`, `execution_count` `[1..14]`, `ERR_COUNT: 0`, durasi bersih `17,1458` detik)
+**Tanggal Validasi Ulang:** 2026-12-05 (eksekusi *fresh kernel* `Python 3.14.5`, `scikit-learn 1.9.1`, `nbclient`, `execution_count` `[1..14]`, `ERR_COUNT: 0`, durasi bersih `17,8874` detik; simulasi direktori Google Colab tanpa berkas `.ipynb` lokal juga lulus `[1..14]`, `0` error)
 
 ---
 
@@ -18,6 +18,7 @@
 | **3. Presisi Penuh Perhitungan Statistik** | Pembulatan `round(..., 4)` sebelumnya dilakukan sebelum menghitung rata-rata/SD uji ketat. | Metrik uji ketat disimpan dalam presisi penuh (`float_format="%.10f"` di CSV [`06b_perbandingan_ketat_identik_2388.csv`](file:///c:/fadli/smt5/mesin-learning/Pertemuan%2013/luaran_p13_final/tabel/06b_perbandingan_ketat_identik_2388.csv)), dan pembulatan 4 desimal hanya dipakai saat tampilan. | **PASS** |
 | **4. Pernyataan Penggunaan AI (G.4)** | Hanya mencantumkan *Antigravity*. | Mencantumkan peran nyata **Antigravity** dan **ChatGPT** secara transparan sesuai kontribusi masing-masing. | **PASS** |
 | **5. Pemolesan Label & Legenda Grafik** | Gambar 1 memakai `loss akhir`; legenda Gambar 2 Panel A menimpa titik `LogReg`. | Label Gambar 1 menjadi **`loss pada epoch penghentian`**; legenda Gambar 2 Panel A diringkas (`Outer-Training AP (n=2.654*)`) dengan penjelasan subjudul sehingga bebas tumpang-tindih. | **PASS** |
+| **C. Kompatibilitas Eksekusi Google Colab (Sel 14)** | `assert nb_path_cek.is_file()` gagal di Google Colab karena berkas `.ipynb` tersimpan di Google Drive, bukan di `/content/`. | Menambahkan helper `muat_objek_notebook()` 3 tingkat: (1) cek berkas `.ipynb` lokal, (2) fallback ke `google.colab._message.blocking_request("get_ipynb")` bila berjalan di Colab, dan (3) lewati pemeriksaan teks Markdown secara bersih bila tetap tidak tersedia sambil tetap menjalankan seluruh pemeriksaan model, metrik, dan perlindungan *Test Set*. | **PASS** |
 | **Audit Sebelumnya (Tetap Terjaga)** | Assertion float kaku, duplikat kesimpulan, Brier Score, skala koefisien LogReg. | Validasi runtime tanpa nilai float terkunci, kesimpulan `### G.2` dibaca langsung dari JSON `.ipynb` (`393` kata), makna Brier Score tepat, dan Panel C Gambar 3 menyertakan batasan skala. | **PASS** |
 
 ---
@@ -30,12 +31,12 @@ Sumber tabel: [`07_perbandingan_mlp_vs_logreg_p12_final.csv`](file:///c:/fadli/s
 
 | Model | Konfigurasi & Parameter | Outer-Training AP (`n=2.654`) | ExtVal AP (`n=885`) | ROC-AUC | F1 (`@0,50`) | Brier | Pipeline Fit (dtk, uji ini) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `DummyClassifier` | `strategy='prior'` (`1` param) | `0,3214` | `0,3209` | `0,5000` | `0,0000` | `0,2179` | `0,0650` |
-| `LogisticRegression` P12 | `C=0,3`, `lbfgs`, `64` iter (`214` param) | `0,8422` | **`0,8396`** | **`0,8847`** | **`0,7514`** | **`0,1140`** | `0,2122` |
-| `MLPClassifier` (`seed=42`) | `(32,)` ReLU, stop ep `36` / best `20` (`6.881` param) | `0,8476` | `0,8252` | `0,8736` | `0,7301` | `0,1191` | `0,9353` |
-| `MLPClassifier` (`seed=123`) | `(32,)` ReLU, stop ep `69` / best `53` (`6.881` param) | `0,8914` | `0,8410` | `0,8854` | `0,7407` | `0,1148` | `1,1635` |
-| `MLPClassifier` (`seed=2026`) | `(32,)` ReLU, stop ep `42` / best `26` (`6.881` param) | `0,8589` | `0,8238` | `0,8744` | `0,7319` | `0,1178` | `0,7432` |
-| **`MLPClassifier` (Mean ± SD)** | Rata-rata & SD sampel (`ddof=1`, `3` *seed*) | `0,8660 ± 0,0227` | `0,8300 ± 0,0095` | `0,8778 ± 0,0066` | `0,7342 ± 0,0057` | `0,1173 ± 0,0022` | `0,9473 ± 0,2104` |
+| `DummyClassifier` | `strategy='prior'` (`1` param) | `0,3214` | `0,3209` | `0,5000` | `0,0000` | `0,2179` | `0,0589` |
+| `LogisticRegression` P12 | `C=0,3`, `lbfgs`, `64` iter (`214` param) | `0,8422` | **`0,8396`** | **`0,8847`** | **`0,7514`** | **`0,1140`** | `0,2093` |
+| `MLPClassifier` (`seed=42`) | `(32,)` ReLU, stop ep `36` / best `20` (`6.881` param) | `0,8476` | `0,8252` | `0,8736` | `0,7301` | `0,1191` | `0,7916` |
+| `MLPClassifier` (`seed=123`) | `(32,)` ReLU, stop ep `69` / best `53` (`6.881` param) | `0,8914` | `0,8410` | `0,8854` | `0,7407` | `0,1148` | `1,2108` |
+| `MLPClassifier` (`seed=2026`) | `(32,)` ReLU, stop ep `42` / best `26` (`6.881` param) | `0,8589` | `0,8238` | `0,8744` | `0,7319` | `0,1178` | `0,7342` |
+| **`MLPClassifier` (Mean ± SD)** | Rata-rata & SD sampel (`ddof=1`, `3` *seed*) | `0,8660 ± 0,0227` | `0,8300 ± 0,0095` | `0,8778 ± 0,0066` | `0,7342 ± 0,0057` | `0,1173 ± 0,0022` | `0,9122 ± 0,2602` |
 
 ### 2.2 Perbandingan Ketat dengan Satu Pembagian Internal Tetap (`SPLIT_SEED = 42`, `n = 2.388`)
 
@@ -43,10 +44,10 @@ Sumber tabel (presisi penuh `%.10f`, tampilan 4 desimal): [`06b_perbandingan_ket
 
 | Model | Seed Model | Epoch / Iterasi | ExtVal AP | ExtVal ROC-AUC | ExtVal F1 (`@0,50`) | ExtVal Brier | Train AP (`2.388`, pembaru bobot) | Akurasi Val Internal (`266`) | Waktu Fit (dtk, uji ini) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `LogisticRegression` (`C=0,3`) | `-` (`lbfgs`) | `65` iterasi | `0,8370` | `0,8848` | `0,7486` | `0,1143` | `0,8363` | `0,8797` | `0,0986` |
-| `MLPClassifier` (`32, ReLU`) | `42` | `49` (best ep `33`) | `0,8374` | `0,8831` | `0,7500` | `0,1136` | `0,8838` | `0,8835` | `0,9882` |
-| `MLPClassifier` (`32, ReLU`) | `123` | `34` (best ep `18`) | `0,8275` | `0,8777` | `0,7308` | `0,1172` | `0,8489` | `0,8910` | `0,6535` |
-| `MLPClassifier` (`32, ReLU`) | `2026` | `57` (best ep `41`) | `0,8324` | `0,8870` | `0,7467` | `0,1146` | `0,8900` | `0,8910` | `1,1248` |
+| `LogisticRegression` (`C=0,3`) | `-` (`lbfgs`) | `65` iterasi | `0,8370` | `0,8848` | `0,7486` | `0,1143` | `0,8363` | `0,8797` | `0,0842` |
+| `MLPClassifier` (`32, ReLU`) | `42` | `49` (best ep `33`) | `0,8374` | `0,8831` | `0,7500` | `0,1136` | `0,8838` | `0,8835` | `1,0007` |
+| `MLPClassifier` (`32, ReLU`) | `123` | `34` (best ep `18`) | `0,8275` | `0,8777` | `0,7308` | `0,1172` | `0,8489` | `0,8910` | `0,6908` |
+| `MLPClassifier` (`32, ReLU`) | `2026` | `57` (best ep `41`) | `0,8324` | `0,8870` | `0,7467` | `0,1146` | `0,8900` | `0,8910` | `1,3057` |
 
 * **Ringkasan Presisi Penuh Uji Ketat:** `LogReg ExtVal AP = 0,8370` (`0,8370383833`), sedangkan `MLP ExtVal AP` rata-rata 3 *seed* = **`0,8324 ± 0,0049`** (`2` dari `3` *seed* di bawah `LogisticRegression`, `seed = 42` sedikit di atasnya `+0,0004`). Tidak ditemukan peningkatan kinerja yang konsisten dibandingkan `LogisticRegression`.
 
@@ -54,10 +55,10 @@ Sumber tabel (presisi penuh `%.10f`, tampilan 4 desimal): [`06b_perbandingan_ket
 
 Sumber tabel: [`08_audit_waktu_komputasi_p13_final.csv`](file:///c:/fadli/smt5/mesin-learning/Pertemuan%2013/luaran_p13_final/tabel/08_audit_waktu_komputasi_p13_final.csv).
 
-* `ColumnTransformer`: `fit_transform X_train = 0,0464` dtk; `transform X_val = 0,0166` dtk (`total 0,0630` dtk).
-* `DummyClassifier`: `Pipeline.fit = 0,0650` dtk, evaluasi Train+Val `0,1370` dtk.
-* `LogisticRegression` P12: fit murni `0,0919` dtk, `Pipeline.fit = 0,2122` dtk (`64` iterasi), evaluasi `0,0994` dtk.
-* `MLPClassifier` (`3` *seed*): fit murni `0,5601`, `0,9954`, `0,4124` dtk (rata-rata `0,6560` dtk), `Pipeline.fit = 0,9353`, `1,1635`, `0,7432` dtk (rata-rata `0,9473` dtk; total `2,8420` dtk), evaluasi rata-rata `0,0986` dtk.
+* `ColumnTransformer`: `fit_transform X_train = 0,0434` dtk; `transform X_val = 0,0136` dtk (`total 0,0570` dtk).
+* `DummyClassifier`: `Pipeline.fit = 0,0589` dtk, evaluasi Train+Val `0,1383` dtk.
+* `LogisticRegression` P12: fit murni `0,0803` dtk, `Pipeline.fit = 0,2093` dtk (`64` iterasi), evaluasi `0,0883` dtk.
+* `MLPClassifier` (`3` *seed*): fit murni `0,5923`, `0,9702`, `0,6139` dtk (rata-rata `0,7255` dtk), `Pipeline.fit = 0,7916`, `1,2108`, `0,7342` dtk (rata-rata `0,9122` dtk; total `2,7366` dtk), evaluasi rata-rata `0,0941` dtk.
 
 ---
 

@@ -2,5 +2,5 @@ Aspek,"Logistic Regression (C=0.3, None)",MLPClassifier (32 Neuron ReLU)
 Struktur & Parameter,Satu persamaan linier atas 213 kolom fitur -> 214 parameter.,213 input -> 32 neuron ReLU -> 1 output sigmoid -> 6.881 parameter.
 Kemudahan Interpretasi,Mudah dijelaskan: satu koefisien per fitur menunjukkan arah kenaikan atau penurunan log-odds risiko.,Sulit dibaca langsung: pengaruh satu fitur bercampur di 32 neuron dan bergantung pada aktif/tidaknya ReLU.
 Kestabilan Hasil,Deterministik dari satu kali fit LBFGS pada data tetap.,Berubah antar-seed (ExtVal AP 0.8238 s.d. 0.8410).
-Waktu Pelatihan Pipeline (Lingkungan Ini),Singkat pada uji ini (0.1950 detik).,Rata-rata 0.8585 detik/run pada uji ini (2.5756 detik untuk 3 seed).
+Waktu Pelatihan Pipeline (Lingkungan Ini),Singkat pada uji ini (0.2008 detik).,Rata-rata 0.8683 detik/run pada uji ini (2.6050 detik untuk 3 seed).
 Indikasi Overfitting,Rendah (selisih Outer-Training vs ExtVal AP +0.0026).,Sedang (rata-rata Outer-Training vs ExtVal AP +0.0360).
