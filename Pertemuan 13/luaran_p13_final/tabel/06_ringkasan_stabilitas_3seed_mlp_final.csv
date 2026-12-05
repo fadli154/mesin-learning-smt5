@@ -12,4 +12,4 @@ Selisih Indikatif (Outer-Training AP - ExtVal AP),0.036,0.014,0.0224,0.0505,0.02
 Best Internal Validation Accuracy (n=266),0.8434,0.0132,0.8308,0.8571,0.0263
 Training Loss pada Epoch Berhenti (loss_),0.3012,0.0233,0.2745,0.3178,0.0432
 Epoch Aktual Berhenti (n_iter_),49.0,17.5784,36.0,69.0,33.0
-Waktu Pipeline.fit per Run (detik),0.8057,0.5168,0.4711,1.4009,0.9298
+Waktu Pipeline.fit per Run (detik),0.8585,0.2857,0.6466,1.1834,0.5368
