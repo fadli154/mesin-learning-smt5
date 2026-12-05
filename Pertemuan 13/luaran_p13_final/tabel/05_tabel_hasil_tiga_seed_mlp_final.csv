@@ -1,4 +1,4 @@
-Seed,Epoch Stop (Best Ep),Train Loss (Akhir / Ep Puncak),Internal Val Acc (Best / Akhir),Inner-Train AP (n=2.388),Outer-Train Partition AP (n=2.654),External Val AP (n=885),ExtVal ROC-AUC,ExtVal F1 (@0.50),Fit Time (detik),Early Stopping / Warning
-42,36 (puncak ep 20),0.3178 / 0.3592,0.8421 / 0.8346,0.8529,0.8476,0.8252,0.8736,0.7301,0.581,Aktif (0 Warning)
-123,69 (puncak ep 53),0.2745 / 0.2969,0.8571 / 0.8459,0.8993,0.8914,0.841,0.8854,0.7407,1.0281,Aktif (0 Warning)
-2026,42 (puncak ep 26),0.3113 / 0.3441,0.8308 / 0.8045,0.8659,0.8589,0.8238,0.8744,0.7319,0.621,Aktif (0 Warning)
+Seed,Epoch Berhenti (Best Epoch),Train Loss (Akhir / Best Ep),Internal Val Acc (Best / Akhir),Outer-Training AP (n=2.654),External Val AP (n=885),ExtVal ROC-AUC,ExtVal F1 (@0.50),Fit Time (dtk),Catatan Stabilitas & Henti
+42,36 (ep terbaik 20),0.3178 / 0.3592,0.8421 / 0.8346,0.8476,0.8252,0.8736,0.7301,0.4711,"Early stopping aktif, 0 warning"
+123,69 (ep terbaik 53),0.2745 / 0.2969,0.8571 / 0.8459,0.8914,0.841,0.8854,0.7407,1.4009,"Early stopping aktif, 0 warning"
+2026,42 (ep terbaik 26),0.3113 / 0.3441,0.8308 / 0.8045,0.8589,0.8238,0.8744,0.7319,0.5452,"Early stopping aktif, 0 warning"

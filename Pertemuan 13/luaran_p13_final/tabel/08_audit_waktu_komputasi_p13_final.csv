@@ -1,9 +1,9 @@
-Model,Run,Waktu Fitting (detik),Epoch / Iterasi,Keterangan
-DummyClassifier (prior),Run tunggal,0.055,1,Hanya menghitung proporsi kelas y_train + fit preprocessor
-LogisticRegression P12 (C=0.3),1 fit deterministik,0.1577,64,Optimasi konveks LBFGS pada seluruh 2.654 baris X_train (SD antar-run tidak diestimasi)
-"MLPClassifier (32, ReLU)",Seed 42,0.581,36,Early stopping aktif (bobot puncak ep 20)
-"MLPClassifier (32, ReLU)",Seed 123,1.0281,69,Early stopping aktif (bobot puncak ep 53; durasi terlama)
-"MLPClassifier (32, ReLU)",Seed 2026,0.621,42,Early stopping aktif (bobot puncak ep 26)
-"MLPClassifier (32, ReLU)",Rata-rata 1 Run MLP,0.7434,49.0,~4.71x waktu fit LogisticRegression tunggal pada eksekusi ini
-"MLPClassifier (32, ReLU)",Total Kumulatif 3 Seed MLP,2.2302,147,~14.14x waktu fit LogisticRegression karena evaluasi variabilitas 3 seed
-Seluruh Eksperimen Notebook s.d. Tahap Ini,Wall-clock kumulatif,8.9982,-,"Termasuk baca data, audit, fit Pipeline utama, verifikasi strict inner-split, & evaluasi pada AMD Ryzen 7 7435HS"
+Model / Proses,Run,Preprocessing (dtk),Fit Estimator Murni (dtk),Pipeline.fit Terpadu (dtk),Evaluasi Train+Val (dtk),Keterangan
+ColumnTransformer (fit_transform X_train + transform X_val),Pengukuran komponen,0.0915,-,-,-,fit_transform X_train=0.0643s; transform X_val=0.0272s
+DummyClassifier (strategy='prior'),1 run,0.0643,-,0.0465,0.0807,Batas bawah tanpa pelatihan gradien
+"LogisticRegression P12 (C=0.3, LBFGS)",1 fit deterministik,0.0643,0.1197,0.1628,0.0764,64 iterasi LBFGS pada 2.654 baris
+"MLPClassifier (32, ReLU)",Seed 42 (36 epoch),0.0643,0.6096,0.4711,0.0555,Berhenti via early stopping (bobot terbaik ep 20)
+"MLPClassifier (32, ReLU)",Seed 123 (69 epoch),0.0643,1.1814,1.4009,0.0708,Berhenti via early stopping (bobot terbaik ep 53)
+"MLPClassifier (32, ReLU)",Seed 2026 (42 epoch),0.0643,0.9935,0.5452,0.0595,Berhenti via early stopping (bobot terbaik ep 26)
+MLPClassifier (Rata-rata 1 Run / Total 3 Seed),Ringkasan 3 seed,0.0643,0.9282,0.8057 (total 2.4172),0.0619,Kolom komponen diukur terpisah pada objek segar
+Total Waktu Eksperimen s.d. Tahap Ini,Kumulatif notebook,-,-,13.5042,-,"Mencakup baca data, model utama, dan perbandingan ketat 2.388 pada AMD Ryzen 7 7435HS"

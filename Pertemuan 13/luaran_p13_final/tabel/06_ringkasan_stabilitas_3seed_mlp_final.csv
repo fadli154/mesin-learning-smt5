@@ -1,4 +1,4 @@
-"Metrik Evaluasi (3 Run Seed 42, 123, 2026)",Mean,SD Sampel (ddof=1),Minimum,Maksimum,Rentang (Maks - Min)
+"Metrik Evaluasi (3 Seed: 42, 123, 2026)",Mean,SD Sampel (ddof=1),Minimum,Maksimum,Rentang (Maks - Min)
 External Validation AP (n=885),0.83,0.0095,0.8238,0.841,0.0172
 External Validation ROC-AUC (n=885),0.8778,0.0066,0.8736,0.8854,0.0119
 External Validation Precision (@0.50),0.8063,0.0223,0.7812,0.8238,0.0425
@@ -7,12 +7,9 @@ External Validation Specificity (@0.50),0.9229,0.0142,0.9068,0.9334,0.0266
 External Validation F1-score (@0.50),0.7342,0.0057,0.7301,0.7407,0.0106
 External Validation Accuracy (@0.50),0.8433,0.0017,0.8418,0.8452,0.0034
 External Validation Brier Score,0.1173,0.0022,0.1148,0.1191,0.0043
-External Validation ECE (10 bin),0.0376,0.0027,0.0348,0.0402,0.0054
-Inner-Training Active AP (n=2.388),0.8727,0.024,0.8529,0.8993,0.0465
-Outer-Training Partition AP (n=2.654),0.866,0.0227,0.8476,0.8914,0.0438
-Gap Indikatif (Inner-Train AP - ExtVal AP),0.0427,0.0154,0.0277,0.0584,0.0307
-Gap Indikatif (Outer-Train AP - ExtVal AP),0.036,0.014,0.0224,0.0505,0.028
+"Outer-Training AP (n=2.654, termasuk 266 val internal)",0.866,0.0227,0.8476,0.8914,0.0438
+Selisih Indikatif (Outer-Training AP - ExtVal AP),0.036,0.014,0.0224,0.0505,0.028
 Best Internal Validation Accuracy (n=266),0.8434,0.0132,0.8308,0.8571,0.0263
-Training Loss pada Epoch Stop (loss_),0.3012,0.0233,0.2745,0.3178,0.0432
-Epoch Aktual Penghentian (n_iter_),49.0,17.5784,36.0,69.0,33.0
-Waktu Fitting per Run (detik),0.7434,0.2474,0.581,1.0281,0.4471
+Training Loss pada Epoch Berhenti (loss_),0.3012,0.0233,0.2745,0.3178,0.0432
+Epoch Aktual Berhenti (n_iter_),49.0,17.5784,36.0,69.0,33.0
+Waktu Pipeline.fit per Run (detik),0.8057,0.5168,0.4711,1.4009,0.9298

@@ -1,4 +1,4 @@
-Partisi Data (SEED = 42),Jumlah Observasi,Dropout (Kelas 1),Non-Dropout Endpoint (Kelas 0),Rincian Graduate / Enrolled
-Outer-Training Partition (60% — Fit LogReg penuh 2.654; pada MLP dibagi lagi 2.388 Inner-Train + 266 Internal-Val),2654,853 (32.14%),1801 (67.86%),1325 / 476
-"External Validation Set (20% — Terpisah dari Fit Model, Digunakan Berulang Sejak P11 & P12)",885,284 (32.09%),601 (67.91%),442 / 159
-Test Set (20% — Tidak Dievaluasi di P13; Pernah Dievaluasi Akhir di P11 & P12),885,[Tidak dibuka pada P13],[Tidak dibuka pada P13],[Tidak dibuka pada P13]
+Partisi Data (SEED = 42),Jumlah Baris,Dropout (Kelas 1),Non-Dropout (Kelas 0),Graduate / Enrolled
+Data Latih Utama (60% - LogReg memakai 2.654 penuh; MLP menyisihkan 10% internal untuk early stopping),2654,853 (32.14%),1801 (67.86%),1325 / 476
+"External Validation Set (20% - Terpisah dari fit model, digunakan berulang sejak P11 & P12)",885,284 (32.09%),601 (67.91%),442 / 159
+Test Set (20% - Tidak diekstrak/dievaluasi pada P13; pernah dievaluasi di akhir P11 & P12),885,[Tidak diekstrak terpisah pada P13],[Tidak diekstrak terpisah pada P13],[Tidak diekstrak terpisah pada P13]

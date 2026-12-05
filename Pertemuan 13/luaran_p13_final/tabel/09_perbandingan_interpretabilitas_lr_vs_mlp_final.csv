@@ -1,9 +1,6 @@
-Aspek,"Logistic Regression (P12: C=0.3, None)",MLPClassifier (32 Neuron ReLU)
-Struktur & Jumlah Parameter,Kombinasi linier tunggal atas 213 fitur tertransformasi -> 214 parameter (213 bobot + 1 bias).,"213 input -> 32 neuron hidden ReLU -> 1 output sigmoid -> 6.881 parameter (~32,2x lipat)."
-Hubungan Non-Linear,Batas keputusan linier dalam ruang log-odds fitur terstandar & one-hot.,"Mampu memodelkan interaksi non-linear via ReLU, tetapi tidak menghasilkan kenaikan AP pada dataset ini."
-Interpretabilitas Fitur,Tinggi (intrinsik): tanda & besaran tiap koefisien menunjukkan arah asosiasi aditif log-odds (bukan kausal).,"Rendah: efek 1 fitur tersebar ke 32 bobot W^(1), terpotong ambang aktif/mati ReLU, lalu dicampur W^(2)."
-Waktu Komputasi,Cepat (0.1577 dtk untuk 1 fit deterministik pada seluruh 2.654 baris X_train).,Lebih lambat (0.7434 dtk/run; 2.2302 dtk untuk protokol evaluasi 3 seed).
-Sensitivitas terhadap Random Seed,Solusi deterministik dari solver LBFGS pada data & konfigurasi tetap (hanya 1 fit dilakukan; SD antar-run tidak diestimasi).,"Sensitif terhadap gabungan randomness inisialisasi, internal split 10%, & batch shuffling (ExtVal AP 0.8238-0.8410)."
-Indikasi Overfitting (Diagnostik Indikatif),Rendah (selisih Outer-Train vs ExtVal AP hanya +0.0026 pada 2.654 sampel fit).,Sedang secara indikatif (Inner-Train vs ExtVal AP rata-rata +0.0427; Outer-Train vs ExtVal AP +0.0360).
-Kebutuhan Feature Scaling,Penting agar penalti L2 adil antar-fitur numerik dan konvergensi LBFGS cepat.,"Kritis/mutlak: tanpa scaling, gradien backpropagation & pembaruan Adam timpang antar-fitur."
-Kesesuaian Data Tabular (n_outer_train=2.654),"Sangat sesuai sebagai model utama akademik: akurat, deterministik, auditabel, dan hemat komputasi.",Kurang efisien sebagai model utama; relevan sebagai eksperimen pembanding non-linear.
+Aspek,"Logistic Regression (C=0.3, None)",MLPClassifier (32 Neuron ReLU)
+Struktur & Parameter,Satu persamaan linier atas 213 kolom fitur -> 214 parameter.,213 input -> 32 neuron ReLU -> 1 output sigmoid -> 6.881 parameter.
+Kemudahan Interpretasi,Mudah dijelaskan: satu koefisien per fitur menunjukkan arah kenaikan atau penurunan log-odds risiko.,Sulit dibaca langsung: pengaruh satu fitur bercampur di 32 neuron dan bergantung pada aktif/tidaknya ReLU.
+Kestabilan Hasil,Deterministik dari satu kali fit LBFGS pada data tetap.,Berubah antar-seed (ExtVal AP 0.8238 s.d. 0.8410).
+Waktu Pelatihan Pipeline,Singkat (0.1628 detik).,Rata-rata 0.8057 detik/run (2.4172 detik untuk 3 seed).
+Indikasi Overfitting,Rendah (selisih Outer-Training vs ExtVal AP +0.0026).,Sedang (rata-rata Outer-Training vs ExtVal AP +0.0360).

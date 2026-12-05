@@ -1,7 +1,7 @@
-Model,Seed / Run,Param,Inner-Train AP (2.388),Outer-Train Partition AP (2.654),External Val AP (885),Gap Indikatif (Outer-ExtVal),ROC-AUC,Precision,Recall,Specificity,F1,Accuracy,Brier,Fit Time (dtk)
-DummyClassifier (No-Skill Reference),1 fit deterministik (prior),1,N/A (fit 2.654),0.3214,0.3209,+0.0005,0.5000,0.0000,0.0000,1.0000,0.0000,0.6791,0.2179,0.0550
-"LogisticRegression P12 (C=0.3, None) [Utama Klasik]","1 fit deterministik (LBFGS, SD N/A)",214,N/A (fit 2.654),0.8422,0.8396,+0.0026,0.8847,0.8148,0.6972,0.9251,0.7514,0.8520,0.1140,0.1577
-"MLPClassifier (32, ReLU)",Seed 42 (stop ep 36 / best ep 20),6881,0.8529,0.8476,0.8252,+0.0224,0.8736,0.8139,0.6620,0.9285,0.7301,0.8429,0.1191,0.5810
-"MLPClassifier (32, ReLU)",Seed 123 (stop ep 69 / best ep 53),6881,0.8993,0.8914,0.8410,+0.0505,0.8854,0.7812,0.7042,0.9068,0.7407,0.8418,0.1148,1.0281
-"MLPClassifier (32, ReLU)",Seed 2026 (stop ep 42 / best ep 26),6881,0.8659,0.8589,0.8238,+0.0352,0.8744,0.8238,0.6585,0.9334,0.7319,0.8452,0.1178,0.6210
-"MLPClassifier (32, ReLU) — Ringkasan 3 Seed",Mean ± SD [ddof=1],6881,0.8727 ± 0.0240,0.8660 ± 0.0227,0.8300 ± 0.0095,+0.0360 ± 0.0140,0.8778 ± 0.0066,0.8063 ± 0.0223,0.6749 ± 0.0255,0.9229 ± 0.0142,0.7342 ± 0.0057,0.8433 ± 0.0017,0.1173 ± 0.0022,0.7434 ± 0.2474
+Model,Seed / Run,Param,Outer-Training AP (n=2.654),External Val AP (885),Selisih (Outer-Training - ExtVal),ROC-AUC,Precision,Recall,Specificity,F1,Accuracy,Brier,Pipeline Fit (dtk)
+DummyClassifier (Batas Bawah),1 fit deterministik (prior),1,0.3214,0.3209,+0.0005,0.5000,0.0000,0.0000,1.0000,0.0000,0.6791,0.2179,0.0465
+"LogisticRegression P12 (C=0.3, None) [Utama]","1 fit deterministik (LBFGS, SD N/A)",214,0.8422,0.8396,+0.0026,0.8847,0.8148,0.6972,0.9251,0.7514,0.8520,0.1140,0.1628
+"MLPClassifier (32, ReLU)",Seed 42 (stop ep 36 / best ep 20),6881,0.8476,0.8252,+0.0224,0.8736,0.8139,0.6620,0.9285,0.7301,0.8429,0.1191,0.4711
+"MLPClassifier (32, ReLU)",Seed 123 (stop ep 69 / best ep 53),6881,0.8914,0.8410,+0.0505,0.8854,0.7812,0.7042,0.9068,0.7407,0.8418,0.1148,1.4009
+"MLPClassifier (32, ReLU)",Seed 2026 (stop ep 42 / best ep 26),6881,0.8589,0.8238,+0.0352,0.8744,0.8238,0.6585,0.9334,0.7319,0.8452,0.1178,0.5452
+"MLPClassifier (32, ReLU) - Ringkasan 3 Seed",Mean ± SD [ddof=1],6881,0.8660 ± 0.0227,0.8300 ± 0.0095,+0.0360 ± 0.0140,0.8778 ± 0.0066,0.8063 ± 0.0223,0.6749 ± 0.0255,0.9229 ± 0.0142,0.7342 ± 0.0057,0.8433 ± 0.0017,0.1173 ± 0.0022,0.8057 ± 0.5168

@@ -1,14 +1,7 @@
-Kriteria Evaluasi,"Hasil MLP (3 Seed, ddof=1)",Pembanding LogisticRegression P12,Implikasi bagi Artikel UAS
-1. External Validation AP (Metrik Utama),"0.8300 ± 0.0095 (min 0,8238; maks 0,8410; strict inner-split 0.8226)",0.8396,"LogReg unggul +0,0096 atas rata-rata MLP standar (+0,0170 atas prosedur strict)."
-2. External Validation ROC-AUC,0.8778 ± 0.0066,0.8847,"LogReg memiliki daya pisah global lebih tinggi (+0,0069)."
-"3. Precision (@ t = 0,50)",0.8063 ± 0.0223,0.8148,LogReg lebih presisi dibanding rata-rata MLP.
-"4. Recall / Sensitivitas (@ t = 0,50)",0.6749 ± 0.0255,0.6972,Rata-rata MLP melewatkan ~6 kasus Dropout lebih banyak daripada LogReg.
-"5. Specificity (@ t = 0,50)",0.9229 ± 0.0142,0.9251,"Setara secara rata-rata, LogReg sedikit lebih tinggi (+0,0022)."
-"6. F1-score (@ t = 0,50)","0.7342 ± 0.0057 (maks 0,7407)",0.7514,Ketiga seed MLP seluruhnya berada di bawah F1 LogReg.
-7. Variabilitas / Reproduksibilitas Run,"Dipengaruhi randomness inisialisasi, internal split 10%, & batch shuffling (SD prob s.d. 0,2368)",Solusi deterministik LBFGS pada 1 fit (SD antar-run tidak diestimasi),Prediksi individu pada LogReg konsisten pada konfigurasi tetap.
-8. Perilaku Training Loss,"Turun mulus ke 0,2745–0,3178 (0 ConvergenceWarning)",Konvergen global (LogLoss=0.3618),"Optimasi berjalan sehat, namun penurunan loss lanjut pasca-puncak tidak meningkatkan skor val."
-9. Mekanisme Early Stopping & Preprocessing,"Aktif (stop ep 36, 69, 42); ada keterbatasan independensi internal val pada Pipeline standar",Memanfaatkan seluruh 2.654 baris X_train tanpa perlu internal holdout,Desain Pipeline LogReg lebih lugas tanpa kompromi independensi internal split.
-10. Indikasi Overfitting (Diagnostik Indikatif),Sedang (Inner-Train - ExtVal AP = +0.0427; Outer = +0.0360),Rendah (Outer-Train - ExtVal AP = +0.0026),Kapasitas 6.881 param / 2.388 sampel aktif menunjukkan kecenderungan menghafal lebih tinggi.
-11. Waktu Komputasi,Mean 0.7434 dtk/run; Total 3 seed 2.2302 dtk,0.1577 dtk (1 fit),MLP membutuhkan waktu komputasi lebih tinggi tanpa kenaikan akurasi.
-12. Interpretabilitas,Rendah (6.881 bobot berlapis + gerbang non-linear ReLU),Tinggi (214 parameter aditif log-odds),Konteks pendampingan akademik menuntut transparansi kontribusi fitur.
-13. Kesesuaian Tujuan Proyek UAS,Tidak mendukung klaim keunggulan non-linear,Selaras dengan fokus kalibrasi & keputusan biaya P11-P12,MLP tepat dilaporkan sebagai eksperimen pembanding negatif yang jujur.
+Aspek Penilaian,Hasil MLPClassifier (3 Seed),Hasil LogisticRegression P12,Arti bagi Artikel UAS
+1. Kinerja Utama (External Val AP & ROC-AUC),AP = 0.8300 ± 0.0095 (ketat n=2.388: 0.8324 ± 0.0049); ROC-AUC = 0.8778 ± 0.0066,AP = 0.8396 (ketat n=2.388: 0.8370); ROC-AUC = 0.8847,"Rata-rata MLP tidak melampaui LogisticRegression, baik pada perbandingan utama maupun perbandingan ketat (n = 2.388); satu seed MLP sedikit lebih tinggi pada masing-masing perbandingan, sehingga tidak ada keunggulan MLP yang konsisten."
+"2. Metrik Klasifikasi Biner (@ t = 0,50) & Brier",F1 = 0.7342 ± 0.0057; Recall = 0.6749; Brier = 0.1173,F1 = 0.7514; Recall = 0.6972; Brier = 0.1140,F1-score dan kualitas estimasi probabilitas berdasarkan Brier Score lebih baik pada Logistic Regression (nilai Brier Score lebih rendah menandakan kesalahan probabilitas prediksi lebih kecil).
+3. Kestabilan Antar-Seed,"Bervariasi akibat inisialisasi, internal split 10%, dan pengacakan batch (SD prob individu s.d. 0,2368)",Deterministik dari satu fit LBFGS pada konfigurasi tetap,Prediksi LogisticRegression lebih konsisten dan mudah direproduksi untuk tiap mahasiswa.
+4. Indikasi Overfitting,Sedang (Outer-Training vs ExtVal AP rata-rata +0.0360; kurva loss dan val memisah setelah epoch terbaik),Rendah (Outer-Training vs ExtVal AP +0.0026),Kapasitas 6.881 parameter terlalu longgar untuk 2.388 sampel latih aktif dibanding 214 parameter linier.
+5. Biaya Komputasi,Rata-rata 0.8057 dtk/run; total 3 seed 2.4172 dtk,0.1628 dtk (1 fit),Waktu pelatihan lebih lama pada MLP tidak menghasilkan kenaikan akurasi.
+6. Interpretabilitas untuk Konteks Akademik,Rendah (bobot tersembunyi berlapis dengan aktivasi non-linear ReLU),Tinggi (koefisien aditif log-odds per fitur),LogisticRegression lebih mudah dijelaskan kepada dosen wali dan pengelola akademik.

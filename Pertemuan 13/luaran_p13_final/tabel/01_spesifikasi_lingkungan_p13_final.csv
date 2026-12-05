@@ -1,11 +1,10 @@
 Komponen,Nilai Terverifikasi
 Sistem Operasi & Arsitektur,Windows 11 (AMD64)
 Prosesor (CPU) & Logical Cores,AMD Ryzen 7 7435HS (16 logical cores)
-Memori Fisik (RAM),11.69 GiB total (2.17 GiB tersedia saat eksekusi)
-Versi Python,3.14.4
-Versi NumPy,2.4.4
-Versi Pandas,3.1.1
+Memori Fisik (RAM),11.69 GiB total (1.41 GiB tersedia)
+Versi Python,3.14.5
+Versi NumPy / Pandas,2.4.4 / 3.0.6
 Versi Scikit-learn,1.9.1
 Versi Matplotlib / Seaborn,3.10.9 / 0.13.2
-Seed Pembagian Data Eksternal (Tetap P11/P12),42
-Daftar Seed Eksperimen MLP (3 Run),"[42, 123, 2026]"
+Seed Pembagian Data (Tetap P11/P12),42
+Daftar Seed MLP (3 Run),"[42, 123, 2026]"
