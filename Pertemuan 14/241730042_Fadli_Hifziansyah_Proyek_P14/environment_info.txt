@@ -1,0 +1,18 @@
+=== INFORMASI LINGKUNGAN REPRODUCIBILITY P14 ===
+Timestamp Eksekusi : 2026-12-09 11:55:23
+OS & Arsitektur    : Windows 11 (AMD64)
+Platform Lengkap   : Windows-11-10.0.26300-SP0
+Prosesor (CPU)     : AMD Ryzen 7 7435HS (16 logical cores)
+Python             : 3.14.5
+NumPy              : 2.4.4
+Pandas             : 3.0.6
+Scikit-learn       : 1.9.1
+SciPy              : 1.17.1
+Matplotlib         : 3.10.9
+Seaborn            : 0.13.2
+Joblib             : 1.6.0
+nbformat           : 5.11.1
+nbclient           : 0.11.0
+Global SEED        : 42
+Dataset LF SHA-256 : 19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71
+Catatan Eksperimen : Total runtime scripts/run_experiments.py = 69.2540s

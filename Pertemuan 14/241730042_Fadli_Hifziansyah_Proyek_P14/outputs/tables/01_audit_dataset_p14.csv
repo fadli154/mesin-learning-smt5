@@ -1,0 +1,8 @@
+pemeriksaan,nilai
+Jumlah baris x kolom mentah,4424 x 37
+Nilai hilang & duplikasi tepat,missing=0 | duplikat=0
+Distribusi Target 3 kelas,"{""Graduate"": 2209, ""Dropout"": 1421, ""Enrolled"": 794}"
+Distribusi target biner (Dropout=1),1421 (1) vs 3003 (0) [32.12%]
+"Kombinasi unik nilai indikator ekonomi (Unemployment, Inflation, GDP)",10
+SKS Sem 1 diambil=0 / Nilai Sem 1=0,enrolled=0: 180 | grade=0: 718
+Anomali Application order=0 / approved>enrolled,order=0: 1 | approved>enrolled: 0

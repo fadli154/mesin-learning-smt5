@@ -1,0 +1,116 @@
+=== CLEAN-ROOM REPRODUCIBILITY TEST LOG ===
+Timestamp     : 2026-12-09 11:59:27
+Lokasi Ekstrak: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Lokasi Venv   : C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv
+Versi         : Python=3.14.5, numpy=2.4.4, pandas=3.0.6, sklearn=1.9.1, scipy=1.17.1, matplotlib=3.10.9
+ZIP Source    : c:\fadli\smt5\mesin-learning\Pertemuan 14\241730042_Fadli_Hifziansyah_Proyek_P14.zip (56 files, testzip=None)
+Metric MaxDiff: 0.000e+00 (< 1e-12)
+Total Durasi  : 318.80 detik
+Status Akhir  : PASS
+============================================================
+
+[1. Create Clean Venv] Status=PASS | ExitCode=0 | Durasi=8.6281s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: python -m venv C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv
+--- STDOUT ---
+(kosong)
+--- STDERR ---
+(kosong)
+
+[2. Install requirements-lock.txt] Status=PASS | ExitCode=0 | Durasi=113.8930s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Scripts\python.exe -m pip install --no-cache-dir --no-index --find-links C:\Users\Fadli\AppData\Local\Temp\p14_wheelhouse -r requirements-lock.txt -q
+--- STDOUT ---
+(kosong)
+--- STDERR ---
+(kosong)
+
+[3. Verifikasi Versi Venv] Status=PASS | ExitCode=0 | Durasi=11.5380s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Scripts\python.exe -c import platform, numpy, pandas, sklearn, scipy, matplotlib, seaborn, joblib, nbformat, nbclient; print(f'Python={platform.python_version()}, numpy={numpy.__version__}, pandas={pandas.__version__}, sklearn={sklearn.__version__}, scipy={scipy.__version__}, matplotlib={matplotlib.__version__}')
+--- STDOUT ---
+Python=3.14.5, numpy=2.4.4, pandas=3.0.6, sklearn=1.9.1, scipy=1.17.1, matplotlib=3.10.9
+--- STDERR ---
+(kosong)
+
+[4. Unit Tests (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=30.0754s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Scripts\python.exe -m unittest discover -s tests -v
+--- STDOUT ---
+Mengunduh arsip resmi UCI #697 dari: file:///C:/Users/Fadli/AppData/Local/Temp/tmp62xorht3/bad_payload.zip
+NEEDS ATTENTION: Ketidakcocokan versi scikit-learn pada artefak model (artefak=1.8.0, runtime=1.9.1). Jangan memuat model lintas versi secara diam-diam. Gunakan Python 3.14.5 dan 'pip install -r requirements-lock.txt' lalu jalankan ulang 'python scripts/run_experiments.py'.
+VERIFY_PROJECT: LULUS seluruh validasi teknis reproduksibilitas, kompatibilitas model, konsistensi, dan integritas.
+--- STDERR ---
+test_checksum_and_schema (test_data.TestDataAndSplit.test_checksum_and_schema) ... ok
+test_data_dictionary_no_numeric_minmax_on_categoricals (test_data.TestDataAndSplit.test_data_dictionary_no_numeric_minmax_on_categoricals) ... ok
+test_locked_split_reproducible_and_disjoint (test_data.TestDataAndSplit.test_locked_split_reproducible_and_disjoint) ... ok
+test_target_mapping (test_data.TestDataAndSplit.test_target_mapping) ... ok
+test_eda_notebook_executes_fresh_kernel_cleanly (test_pipeline.TestPipelineAndMetrics.test_eda_notebook_executes_fresh_kernel_cleanly) ... C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+ok
+test_manual_confusion_verification_matches_sklearn (test_pipeline.TestPipelineAndMetrics.test_manual_confusion_verification_matches_sklearn) ... ok
+test_nested_cv_decision_tree_and_fold_config_column (test_pipeline.TestPipelineAndMetrics.test_nested_cv_decision_tree_and_fold_config_column) ... ok
+test_pipelines_fit_predict_and_reproducibility (test_pipeline.TestPipelineAndMetrics.test_pipelines_fit_predict_and_reproducibility) ... ok
+test_sensitivity_no_enrolled_uses_nested_cv_without_overlap (test_pipeline.TestPipelineAndMetrics.test_sensitivity_no_enrolled_uses_nested_cv_without_overlap) ... ok
+test_subgroup_records_wilson_ci_and_screening_status (test_pipeline.TestPipelineAndMetrics.test_subgroup_records_wilson_ci_and_screening_status) ... ok
+test_feature_guard_rejects_leakage_columns (test_preprocessing.TestPreprocessing.test_feature_guard_rejects_leakage_columns) ... ok
+test_preprocessor_handles_missing_and_unseen_categories (test_preprocessing.TestPreprocessing.test_preprocessor_handles_missing_and_unseen_categories) ... ok
+test_downloader_preserves_existing_file_when_checksum_wrong (test_verifier_and_downloader.TestVerifierAndDownloader.test_downloader_preserves_existing_file_when_checksum_wrong) ... ok
+test_verifier_detects_model_version_mismatch (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_detects_model_version_mismatch) ... ok
+test_verifier_fails_on_summary_and_csv_mismatch (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_fails_on_summary_and_csv_mismatch) ... ok
+test_verifier_fails_when_metric_is_nan_or_inf (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_fails_when_metric_is_nan_or_inf) ... ok
+test_verifier_fails_when_required_file_missing (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_fails_when_required_file_missing) ... ok
+test_verifier_passes_even_when_model_scores_lower_than_dummy (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_passes_even_when_model_scores_lower_than_dummy) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 26.022s
+
+OK
+
+[5. CLI run_experiments.py (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=63.0887s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Scripts\python.exe scripts/run_experiments.py
+--- STDOUT ---
+Eksperimen end-to-end P14 selesai dalam 56.46 detik.
+Model terpilih : LogisticRegression (C=0.3, P12)
+Test Set Final : AP=0.8328, ROC-AUC=0.8938, F1@0.50=0.7171, Brier=0.1161
+--- STDERR ---
+(kosong)
+
+[6. Verifier Ketat + Kompatibilitas Model (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=28.8580s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Scripts\python.exe -c from pathlib import Path; from scripts.verify_project import verify_all; verify_all(project_root=Path('.'), strict_reports=True, run_unit_tests=True, check_notebooks=True, check_repro_logs=False)
+--- STDOUT ---
+Mengunduh arsip resmi UCI #697 dari: file:///C:/Users/Fadli/AppData/Local/Temp/tmpfddu_w00/bad_payload.zip
+NEEDS ATTENTION: Ketidakcocokan versi scikit-learn pada artefak model (artefak=1.8.0, runtime=1.9.1). Jangan memuat model lintas versi secara diam-diam. Gunakan Python 3.14.5 dan 'pip install -r requirements-lock.txt' lalu jalankan ulang 'python scripts/run_experiments.py'.
+VERIFY_PROJECT: LULUS seluruh validasi teknis reproduksibilitas, kompatibilitas model, konsistensi, dan integritas.
+VERIFY_PROJECT: LULUS seluruh validasi teknis reproduksibilitas, kompatibilitas model, konsistensi, dan integritas.
+--- STDERR ---
+test_checksum_and_schema (test_data.TestDataAndSplit.test_checksum_and_schema) ... ok
+test_data_dictionary_no_numeric_minmax_on_categoricals (test_data.TestDataAndSplit.test_data_dictionary_no_numeric_minmax_on_categoricals) ... ok
+test_locked_split_reproducible_and_disjoint (test_data.TestDataAndSplit.test_locked_split_reproducible_and_disjoint) ... ok
+test_target_mapping (test_data.TestDataAndSplit.test_target_mapping) ... ok
+test_eda_notebook_executes_fresh_kernel_cleanly (test_pipeline.TestPipelineAndMetrics.test_eda_notebook_executes_fresh_kernel_cleanly) ... C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+ok
+test_manual_confusion_verification_matches_sklearn (test_pipeline.TestPipelineAndMetrics.test_manual_confusion_verification_matches_sklearn) ... ok
+test_nested_cv_decision_tree_and_fold_config_column (test_pipeline.TestPipelineAndMetrics.test_nested_cv_decision_tree_and_fold_config_column) ... ok
+test_pipelines_fit_predict_and_reproducibility (test_pipeline.TestPipelineAndMetrics.test_pipelines_fit_predict_and_reproducibility) ... ok
+test_sensitivity_no_enrolled_uses_nested_cv_without_overlap (test_pipeline.TestPipelineAndMetrics.test_sensitivity_no_enrolled_uses_nested_cv_without_overlap) ... ok
+test_subgroup_records_wilson_ci_and_screening_status (test_pipeline.TestPipelineAndMetrics.test_subgroup_records_wilson_ci_and_screening_status) ... ok
+test_feature_guard_rejects_leakage_columns (test_preprocessing.TestPreprocessing.test_feature_guard_rejects_leakage_columns) ... ok
+test_preprocessor_handles_missing_and_unseen_categories (test_preprocessing.TestPreprocessing.test_preprocessor_handles_missing_and_unseen_categories) ... ok
+test_downloader_preserves_existing_file_when_checksum_wrong (test_verifier_and_downloader.TestVerifierAndDownloader.test_downloader_preserves_existing_file_when_checksum_wrong) ... ok
+test_verifier_detects_model_version_mismatch (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_detects_model_version_mismatch) ... ok
+test_verifier_fails_on_summary_and_csv_mismatch (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_fails_on_summary_and_csv_mismatch) ... ok
+test_verifier_fails_when_metric_is_nan_or_inf (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_fails_when_metric_is_nan_or_inf) ... ok
+test_verifier_fails_when_required_file_missing (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_fails_when_required_file_missing) ... ok
+test_verifier_passes_even_when_model_scores_lower_than_dummy (test_verifier_and_downloader.TestVerifierAndDownloader.test_verifier_passes_even_when_model_scores_lower_than_dummy) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 25.813s
+
+OK
+
+[7. Fresh-Kernel Notebook P14 (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=62.6458s | CWD=C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4\241730042_Fadli_Hifziansyah_Proyek_P14
+Perintah: C:\Users\Fadli\AppData\Local\Temp\p14_cleanroom_v4_venv\Scripts\python.exe -c import time, warnings, nbformat; from nbclient import NotebookClient; from pathlib import Path; p = Path('notebooks/241730042_Fadli_Hifziansyah_P14_TugasML.ipynb'); nb = nbformat.read(p, as_version=4); t0 = time.perf_counter(); w_ctx = warnings.catch_warnings(record=True); w_rec = w_ctx.__enter__(); warnings.simplefilter('always'); NotebookClient(nb, timeout=300, kernel_name='python3').execute(cwd=str(p.parent.resolve())); w_ctx.__exit__(None, None, None); dur = time.perf_counter() - t0; cc = [c for c in nb.cells if c.cell_type == 'code']; execs = [c.execution_count for c in cc]; errs = [o for c in cc for o in c.outputs if o.output_type == 'error']; print(f'nb_execs={execs}, errs={len(errs)}, dur={dur:.2f}s, warnings={len(w_rec)}'); assert not errs and execs == list(range(1, len(cc) + 1))
+--- STDOUT ---
+nb_execs=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], errs=0, dur=61.95s, warnings=1
+--- STDERR ---
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.

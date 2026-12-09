@@ -1,0 +1,22 @@
+# Python & environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter & caches
+.ipynb_checkpoints/
+.pytest_cache/
+*.tmp
+*.bak
+
+# Secrets & local OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Raw data policy for Git VCS (downloadable reproducibly via scripts/download_data.py)
+data/raw/*.csv

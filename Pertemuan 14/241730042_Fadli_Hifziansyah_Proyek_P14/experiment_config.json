@@ -1,0 +1,90 @@
+{
+  "project_name": "Prediksi Risiko Dropout Mahasiswa Berdasarkan Data Akhir Semester Pertama",
+  "author": {
+    "nama": "Fadli Hifziansyah",
+    "nim": "241730042",
+    "kelas": "5 INF B"
+  },
+  "seed": 42,
+  "cv_scheme": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "cv_n_splits": 5,
+  "test_size": 0.2,
+  "threshold_default": 0.5,
+  "repeated_timing_runs": 5,
+  "primary_metric": "average_precision",
+  "target_col": "Target",
+  "binary_target_col": "label_dropout",
+  "binary_mapping": {
+    "Dropout": 1,
+    "Graduate": 0,
+    "Enrolled": 0
+  },
+  "dataset": {
+    "uci_id": 697,
+    "uci_page_url": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success",
+    "uci_zip_url": "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip",
+    "doi": "10.24432/C5MC89",
+    "article_doi": "10.3390/data7110146",
+    "license": "CC BY 4.0",
+    "expected_lf_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71",
+    "raw_relative_path": "data/raw/dataset-asli.csv"
+  },
+  "features": {
+    "total_selected": 28,
+    "numeric": [
+      "Application order",
+      "Previous qualification (grade)",
+      "Admission grade",
+      "Age at enrollment",
+      "Unemployment rate",
+      "Inflation rate",
+      "GDP",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)"
+    ],
+    "binary": [
+      "Daytime/evening attendance",
+      "Displaced",
+      "Educational special needs",
+      "Gender",
+      "Scholarship holder",
+      "International"
+    ],
+    "nominal": [
+      "Marital status",
+      "Application mode",
+      "Course",
+      "Previous qualification",
+      "Nacionality",
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation"
+    ],
+    "excluded_sem2": [
+      "Curricular units 2nd sem (credited)",
+      "Curricular units 2nd sem (enrolled)",
+      "Curricular units 2nd sem (evaluations)",
+      "Curricular units 2nd sem (approved)",
+      "Curricular units 2nd sem (grade)",
+      "Curricular units 2nd sem (without evaluations)"
+    ],
+    "excluded_payment_ambiguous_time": [
+      "Debtor",
+      "Tuition fees up to date"
+    ]
+  },
+  "models_compared": [
+    "DummyClassifier (prior)",
+    "LogisticRegression (C=1.0, default)",
+    "LogisticRegression (C=0.3, P12)",
+    "DecisionTree (default)",
+    "DecisionTree (tuned Nested-CV)",
+    "MLPClassifier ((32,) ReLU, ES)"
+  ],
+  "selected_final_model": "LogisticRegression (C=0.3, solver=lbfgs, max_iter=2000)"
+}
