@@ -1,0 +1,189 @@
+{
+  "pipeline_mode": "verify-and-rebuild",
+  "full_ml_rerun_executed": false,
+  "os": "Windows 11",
+  "python": "3.14.5",
+  "total_duration_sec": 237.3059,
+  "removed_cache_entries": [
+    "output\\reproducibility\\.pytest_cache",
+    "output\\reproducibility\\__pycache__",
+    "output\\reproducibility\\src\\__pycache__",
+    "output\\reproducibility\\tests\\__pycache__",
+    "output\\scripts\\__pycache__"
+  ],
+  "clean_zip": null,
+  "phases": [
+    {
+      "phase": "PHASE_A1",
+      "title": "Dataset checksum verification",
+      "execution_mode": "EXECUTED",
+      "command": "python scripts/download_data.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:22.502298+00:00",
+      "finished_utc": "2026-12-12T16:05:25.000295+00:00",
+      "duration_sec": 2.498,
+      "outputs_verified": [
+        "output\\reproducibility\\data\\raw\\dataset-asli.csv"
+      ]
+    },
+    {
+      "phase": "PHASE_A2",
+      "title": "Unit tests (pytest)",
+      "execution_mode": "EXECUTED",
+      "command": "python -m pytest tests -v",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:25.000697+00:00",
+      "finished_utc": "2026-12-12T16:05:28.912064+00:00",
+      "duration_sec": 3.9114,
+      "outputs_verified": []
+    },
+    {
+      "phase": "PHASE_A3",
+      "title": "Environment preflight & technical verification",
+      "execution_mode": "EXECUTED",
+      "command": "python scripts/verify_reproduction.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:28.912181+00:00",
+      "finished_utc": "2026-12-12T16:05:35.359981+00:00",
+      "duration_sec": 6.4478,
+      "outputs_verified": []
+    },
+    {
+      "phase": "PHASE_B",
+      "title": "Main 5-Fold CV & OOF Calibration",
+      "execution_mode": "REUSE_OF_VERIFIED_ARTIFACTS",
+      "command": null,
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:35.360126+00:00",
+      "finished_utc": "2026-12-12T16:05:35.360126+00:00",
+      "duration_sec": 0.0,
+      "outputs_verified": [
+        "output\\experiments\\final\\cv_10_models_summary.csv",
+        "output\\experiments\\final\\cv_10_models_per_fold.csv",
+        "output\\experiments\\final\\oof_calibration_summary.csv",
+        "output\\experiments\\final\\logreg_coefficients_dev.csv"
+      ]
+    },
+    {
+      "phase": "PHASE_C",
+      "title": "Development-Only Timing Benchmark",
+      "execution_mode": "REUSE_OF_VERIFIED_ARTIFACTS",
+      "command": null,
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:35.360521+00:00",
+      "finished_utc": "2026-12-12T16:05:35.360521+00:00",
+      "duration_sec": 0.0,
+      "outputs_verified": [
+        "output\\experiments\\final\\timing_benchmark_dev_only.csv"
+      ]
+    },
+    {
+      "phase": "PHASE_D",
+      "title": "Harmonized 5x3 Nested-CV",
+      "execution_mode": "REUSE_OF_VERIFIED_ARTIFACTS",
+      "command": null,
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:35.360593+00:00",
+      "finished_utc": "2026-12-12T16:05:35.360593+00:00",
+      "duration_sec": 0.0,
+      "outputs_verified": [
+        "output\\experiments\\harmonized_nested_cv\\harmonized_cv_summary.csv",
+        "output\\experiments\\harmonized_nested_cv\\harmonized_cv_per_fold.csv"
+      ]
+    },
+    {
+      "phase": "PHASE_E",
+      "title": "MLP Termination & Warning Audit",
+      "execution_mode": "REUSE_OF_VERIFIED_ARTIFACTS",
+      "command": null,
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:35.360718+00:00",
+      "finished_utc": "2026-12-12T16:05:35.360718+00:00",
+      "duration_sec": 0.0,
+      "outputs_verified": [
+        "output\\experiments\\harmonized_nested_cv\\mlp_convergence_audit.csv",
+        "output\\experiments\\harmonized_nested_cv\\mlp_convergence_audit.json"
+      ]
+    },
+    {
+      "phase": "PHASE_F",
+      "title": "Build publication figures (fig01..fig05) & tables (tabel01..tabel09)",
+      "execution_mode": "EXECUTED",
+      "command": "python output/scripts/build_uas_figures_and_tables.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:05:35.360837+00:00",
+      "finished_utc": "2026-12-12T16:07:39.014232+00:00",
+      "duration_sec": 123.6534,
+      "outputs_verified": [
+        "output\\tables\\tabel01_perbandingan_5fold_cv_10_model.csv",
+        "output\\figures\\fig02_perbandingan_cv_10_model.png"
+      ]
+    },
+    {
+      "phase": "PHASE_G_H",
+      "title": "Build official UAS notebook from generator & execute fresh kernel",
+      "execution_mode": "EXECUTED",
+      "command": "python output/scripts/build_uas_notebook.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:07:39.014770+00:00",
+      "finished_utc": "2026-12-12T16:08:16.646397+00:00",
+      "duration_sec": 37.6316,
+      "outputs_verified": [
+        "05_UAS_Notebook_Artikel_Ilmiah_Pembelajaran_Mesin.ipynb"
+      ]
+    },
+    {
+      "phase": "PHASE_I_J",
+      "title": "Build manuscript Markdown & KONSTELASI DOCX from Template.docx",
+      "execution_mode": "EXECUTED",
+      "command": "python output/scripts/build_uas_manuscript.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:08:16.646720+00:00",
+      "finished_utc": "2026-12-12T16:08:22.301813+00:00",
+      "duration_sec": 5.6551,
+      "outputs_verified": [
+        "output\\manuscript\\Artikel_Ilmiah_UAS_Final.md",
+        "output\\manuscript\\Artikel_Ilmiah_UAS_Final.docx"
+      ]
+    },
+    {
+      "phase": "PHASE_K",
+      "title": "Export PDF via Microsoft Word COM",
+      "execution_mode": "EXECUTED",
+      "command": "powershell -ExecutionPolicy Bypass -File output/scripts/export_pdf_word.ps1",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:08:22.433326+00:00",
+      "finished_utc": "2026-12-12T16:08:36.116225+00:00",
+      "duration_sec": 13.6829,
+      "outputs_verified": [
+        "output\\manuscript\\Artikel_Ilmiah_UAS_Final.pdf"
+      ]
+    },
+    {
+      "phase": "PHASE_L",
+      "title": "Substantive Claim-Evidence validation",
+      "execution_mode": "EXECUTED",
+      "command": "python scripts/validate_claim_evidence.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:08:36.116648+00:00",
+      "finished_utc": "2026-12-12T16:08:40.884091+00:00",
+      "duration_sec": 4.7674,
+      "outputs_verified": [
+        "output\\audits\\CLAIM_EVIDENCE_VALIDATION.md"
+      ]
+    },
+    {
+      "phase": "PHASE_M",
+      "title": "Final corrective & cross-artifact validation",
+      "execution_mode": "EXECUTED",
+      "command": "python scripts/final_corrective_validation.py",
+      "exit_code": 0,
+      "started_utc": "2026-12-12T16:08:40.884476+00:00",
+      "finished_utc": "2026-12-12T16:09:19.757499+00:00",
+      "duration_sec": 38.873,
+      "outputs_verified": [
+        "output\\audits\\FINAL_CORRECTIVE_VALIDATION.md"
+      ]
+    }
+  ]
+}

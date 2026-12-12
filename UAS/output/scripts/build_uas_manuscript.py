@@ -50,20 +50,20 @@ AFFILIATION_TEXT = (
 EMAIL_TEXT = "241730042.fadlihifziansyah@uinbanten.ac.id"
 
 ABSTRAK_ID = (
-    "Putus studi pada perguruan tinggi menurunkan efisiensi pendidikan, tetapi model peringatan dini sering terkendala "
-    "kebocoran waktu akibat nilai semester lanjut. Penelitian ini membandingkan kinerja diskriminasi, kalibrasi "
-    "probabilitas, kestabilan validasi, keterjelasan, dan waktu pelatihan Regresi Logistik, pohon keputusan tunggal, "
+    "Putus studi perguruan tinggi menurunkan efisiensi pendidikan, tetapi model peringatan dini sering terkendala "
+    "kebocoran waktu nilai semester lanjut. Penelitian ini membandingkan diskriminasi, kalibrasi, "
+    "kestabilan validasi internal, keterjelasan, dan waktu pelatihan Regresi Logistik, pohon keputusan, "
     "ansambel pohon (*Random Forest* dan *Gradient Boosting*), serta *Multilayer Perceptron* (*MLP*) pada 28 fitur "
-    "akhir Semester Pertama dataset UCI ID 697 (4.424 mahasiswa: 1.421 *Dropout*, 2.209 *Graduate*, 794 *Enrolled*). "
-    "Prapemrosesan dibungkus dalam *pipeline* dan diuji melalui validasi silang berstrata lima lipatan di "
-    "*Development Set* (3.539 observasi) berprotokol *Nested Cross-Validation*, ditambah perbandingan deskriptif pada "
-    "partisi uji historis (885 observasi). Pada validasi silang, *Gradient Boosting* meraih rata-rata *Average Precision* "
-    "0,8226 ± 0,0229, sedikit di atas Regresi Logistik *C* = 0,3 (0,8219 ± 0,0218) tanpa uji inferensial "
-    "namun 22,2 kali lebih lambat pada uji waktu *Development*, diikuti *Random Forest* (0,8145 ± 0,0107), *MLP* "
-    "(0,7939 ± 0,0127), dan pohon tunggal (0,7492 ± 0,0232). Regresi Logistik *C* = 0,3 dipilih sebagai acuan karena "
-    "kompromi skor, kalibrasi (*slope* 0,9817; *ECE-10* 0,0165), kesenjangan terendah, efisiensi, dan "
-    "keterjelasan, serta meraih *AP* 0,8328 pada partisi historis. Mayoritas positif palsu (65,79%–83,33%) berasal "
-    "dari mahasiswa *Enrolled* tersensor kanan, sehingga model dibatasi untuk skrining akademik."
+    "akhir Semester Pertama UCI ID 697 (4.424 mahasiswa: 1.421 *Dropout*, 2.209 *Graduate*, 794 *Enrolled*). "
+    "Prapemrosesan dibungkus dalam *pipeline* di *Development Set* (3.539 observasi) memakai validasi "
+    "silang berstrata lima lipatan utama (*5×3 Nested-CV* khusus pohon), protokol seragam "
+    "*5×3 Nested-CV* lima keluarga (6–24 kandidat), dan perbandingan deskriptif partisi historis (885 observasi). "
+    "Pada validasi silang utama, *Gradient Boosting* meraih rata-rata *Average Precision* 0,8226 ± 0,0229, "
+    "sedikit di atas Regresi Logistik *C* = 0,3 (0,8219 ± 0,0218) tanpa uji inferensial namun median *fit* tunggal "
+    "*Development* 22,2 kali lebih lambat, diikuti *Random Forest* (0,8145 ± 0,0107), *MLP* (0,7939 ± 0,0127), dan pohon tunggal "
+    "(0,7492 ± 0,0232). Regresi Logistik *C* = 0,3 dipilih karena kompromi skor, kalibrasi (*slope* 0,9817; *ECE-10* 0,0165), "
+    "kesenjangan terkecil model pembelajar, kecepatan, dan keterjelasan (*AP* historis 0,8328). Karena 65,79%–83,33% positif palsu "
+    "berasal dari *Enrolled* tersensor kanan, model dibatasi untuk skrining akademik."
 )
 
 KATA_KUNCI_ID = (
@@ -72,18 +72,19 @@ KATA_KUNCI_ID = (
 
 ABSTRACT_EN = (
     "Student dropout reduces institutional efficiency, yet early warning models often suffer from temporal leakage "
-    "via later-semester grades. This study compares discrimination, probability calibration, validation stability, "
-    "interpretability, and training cost across Logistic Regression, Decision Trees, tree ensembles (Random Forest, "
+    "via later-semester grades. This study compares discrimination, probability calibration, internal validation "
+    "stability, interpretability, and training cost across Logistic Regression, Decision Trees, tree ensembles (Random Forest, "
     "Gradient Boosting), and Multilayer Perceptron (MLP) on 28 first-semester features from UCI dataset ID 697 "
-    "(4,424 students: 1,421 Dropout, 2,209 Graduate, 794 Enrolled). Preprocessing was encapsulated in pipelines and "
-    "evaluated via five-fold stratified cross-validation on the development set (3,539 observations) using Nested "
-    "Cross-Validation, plus descriptive comparison on a historical partition (885 observations). Tuned Gradient "
-    "Boosting achieved 0.8226 ± 0.0229 Average Precision versus 0.8219 ± 0.0218 for Logistic Regression (C = 0.3), "
-    "a +0.0008 descriptive difference without inferential testing while requiring 22.2 times longer single-fit runtime, "
-    "ahead of Random Forest (0.8145 ± 0.0107), MLP (0.7939 ± 0.0127), and Decision Trees (0.7492 ± 0.0232). Logistic "
-    "Regression (C = 0.3) was selected for balancing parity, calibration slope (0.9817), lowest gap, speed, and "
-    "interpretability, reaching 0.8328 AP on the historical partition. Since 65.79%–83.33% of false positives stemmed "
-    "from right-censored Enrolled students, only human-guided screening is recommended."
+    "(4,424 students: 1,421 Dropout, 2,209 Graduate, 794 Enrolled). Preprocessing used pipelines on the "
+    "development set (3,539 observations) via primary five-fold stratified CV (5x3 Nested-CV for trees), "
+    "a supplementary uniform 5x3 Nested-CV protocol across five families (6–24 candidates), and descriptive "
+    "comparison on a historical partition (885 observations). In primary CV, Gradient Boosting reached 0.8226 ± 0.0229 "
+    "Average Precision versus 0.8219 ± 0.0218 for Logistic Regression (C = 0.3), a +0.0008 margin without "
+    "inferential testing while taking 22.2 times longer in median single-fit runtime (excluding Nested-CV search), ahead of Random Forest (0.8145 ± 0.0107), "
+    "MLP (0.7939 ± 0.0127), and Decision Trees (0.7492 ± 0.0232). Logistic Regression (C = 0.3) was selected for balancing "
+    "predictive performance, calibration slope (0.9817), stability, speed, and interpretability, "
+    "reaching 0.8328 AP on the historical partition. Since 65.79%–83.33% of false positives stemmed from right-censored "
+    "Enrolled students, human-guided screening is recommended."
 )
 
 KEYWORDS_EN = (
@@ -154,14 +155,14 @@ PENDAHULUAN_PARAS = [
         "dataset tersebut, sebanyak 17,95% mahasiswa masih berstatus *Enrolled* (aktif kuliah dan belum memiliki hasil akhir "
         "kelulusan maupun putus studi) ketika pengumpulan data ditutup, tetapi kerap digabungkan ke dalam kelas bukan-*dropout* "
         "tanpa pemeriksaan dampak kesalahan klasifikasi maupun kesetaraan prosedur *tuning*. Penelitian ini bertujuan untuk: "
-        "(1) membandingkan secara terkontrol kinerja diskriminasi, kalibrasi probabilitas *out-of-fold*, kestabilan "
-        "generalisasi, dan waktu pelatihan di atas *Development Set* antara *baseline* proporsi kelas, Regresi Logistik, "
+        "(1) membandingkan secara terkontrol kinerja diskriminasi, kalibrasi probabilitas *out-of-fold*, stabilitas kinerja "
+        "validasi internal antar-lipatan, dan waktu pelatihan di atas *Development Set* antara *baseline* proporsi kelas, Regresi Logistik, "
         "pohon keputusan tunggal, ansambel pohon (*Random Forest* dan *Gradient Boosting*), serta *MLP* pada 28 fitur terbatas "
         "akhir Semester Pertama, disertai uji keseragaman protokol *Nested Cross-Validation*; (2) mengevaluasi apakah peningkatan "
         "kompleksitas nonlinier memberi keunggulan yang konsisten atas model linear terregularisasi dalam pemilihan model "
         "berbasis *Development Set*; dan (3) mengaudit pola kesalahan lintas keluarga model, ketidakpastian subkelompok "
         "demografis dengan selang kepercayaan Wilson 95%, serta sensitivitas populasi tanpa kelas *Enrolled*. Kontribusi "
-        "penelitian ini dibatasi pada integrasi keseragaman evaluasi bebas kebocoran waktu, audit penyensoran kanan *Enrolled*, "
+        "penelitian ini dibatasi pada integrasi keseragaman evaluasi yang menekan risiko kebocoran temporal, audit penyensoran kanan *Enrolled*, "
         "dan pertukaran keterjelasan-komputasi pada skema fitur Semester Pertama tersebut."
     ),
 ]
@@ -237,12 +238,13 @@ METODE_SECTIONS = [
             (
                 "Dataset dibagi secara berstrata terhadap label asli menggunakan benih acak terkunci (`SEED = 42`) menjadi 80% "
                 "*Development Set* (`n = 3.539`; 1.137 *Dropout* [32,13%], 1.767 *Graduate*, 635 *Enrolled*) serta 20% partisi "
-                "uji (`n = 885`; 284 *Dropout* [32,09%], 442 *Graduate*, 159 *Enrolled*). Karena indeks partisi `n = 885` yang sama "
-                "pernah dievaluasi pada tahap pengembangan awal proyek ini (eksplorasi ambang linear P11 dan regularisasi P12), "
-                "seluruh penyetelan dan pemilihan model pada penelitian ini bertumpu murni pada validasi silang di *Development Set*, "
-                "sedangkan partisi `n = 885` dilaporkan sebagai perbandingan deskriptif historis (*historical held-out partition*), "
-                "bukan *blind test* independen maupun validasi eksternal lintas kampus [17]. Validasi eksternal pada kohort baru "
-                "belum dilakukan karena data eksternal tidak tersedia."
+                "uji (`n = 885`; 284 *Dropout* [32,09%], 442 *Graduate*, 159 *Enrolled*). Indeks partisi `n = 885` yang sama "
+                "pernah dievaluasi pada tahap pengembangan awal proyek ini (eksplorasi ambang linear P11 serta pemilihan awal kandidat "
+                "regularisasi `C = 0,3` pada P12), sehingga kandidat `LogisticRegression (C = 0,3)` tidak dapat diklaim sejak awal dipilih "
+                "murni tanpa keterlibatan partisi uji. Pada tahap UAS ini, evaluasi komparatif lintas keluarga, penyetelan *Nested-CV* "
+                "model pohon, serta pemeriksaan ulang internal *5×3 Nested-CV* dijalankan pada *Development Set*, sedangkan partisi `n = 885` "
+                "dilaporkan sebagai perbandingan deskriptif historis (*historical held-out partition*), bukan *blind test* independen maupun "
+                "validasi eksternal lintas kampus [17]. Validasi eksternal pada kohort baru belum dilakukan karena data eksternal tidak tersedia."
             ),
             (
                 "Pada *Development Set* (`n = 3.539`), sepuluh konfigurasi diuji melalui pembagian `StratifiedKFold(n_splits=5, "
@@ -309,7 +311,7 @@ HASIL_SECTIONS = [
         "3.1. Perbandingan Kinerja Validasi Silang, Overfitting, dan Biaya Komputasi",
         [
             (
-                "Hasil evaluasi adil sepuluh konfigurasi model pada `5-fold StratifiedKFold` di atas *Development Set* (`n = 3.539`) "
+                "Hasil perbandingan sepuluh konfigurasi model pada `5-fold StratifiedKFold` utama di atas *Development Set* (`n = 3.539`; hanya tiga model pohon yang menggunakan *5×3 Nested-CV*) "
                 "disajikan pada tabel 2 dan divisualisasikan pada gambar 2. *Baseline* `DummyClassifier (prior)` memperoleh *Mean CV "
                 "AP* sebesar 0,3213 ± 0,0007, *ROC-AUC* 0,5000, dan *Brier Score* 0,2181 yang merefleksikan prevalensi dasar kelas "
                 "*Dropout*. Seluruh sembilan konfigurasi pembelajar melampaui *baseline* tersebut secara konsisten di kelima lipatan, "
@@ -330,7 +332,9 @@ HASIL_SECTIONS = [
                 "Penggabungan ratusan pohon melalui *bagging* dan *boosting* memulihkan kelemahan pohon tunggal secara nyata. "
                 "`RandomForest (default, n = 200)` mengangkat *Mean CV AP* ke 0,8075 ± 0,0085 meskipun masih menghafal data latih "
                 "(*gap* +0,1925), sedangkan `RandomForest (tuned Nested-CV)` memperbaiki *Mean CV AP* menjadi 0,8145 ± 0,0107 "
-                "(*ROC-AUC* 0,8726 ± 0,0133; *Brier* 0,1237) dengan simpangan baku paling kecil. Ansambel sekuensial "
+                "(*ROC-AUC* 0,8726 ± 0,0133; *Brier* 0,1237) dengan simpangan baku *CV AP* sebesar 0,0107, yang merupakan nilai "
+                "terendah di antara tiga konfigurasi pohon yang menjalani penyetelan *Nested-CV* pada protokol utama (meskipun "
+                "simpangan baku `RandomForest` bawaan sebesar 0,0085 lebih rendah ketika seluruh konfigurasi prediktif diperhitungkan). Ansambel sekuensial "
                 "`GradientBoosting (tuned Nested-CV)` meraih angka *Mean CV AP* numerik tertinggi 0,8226 ± 0,0229 (*ROC-AUC* 0,8793 ± "
                 "0,0178; *Brier* 0,1194). Namun, bila diperiksa berpasangan per lipatan pada tabel 3 terhadap `LogisticRegression "
                 "(C = 0,3)` yang mencatat *Mean CV AP* 0,8219 ± 0,0218 (*ROC-AUC* 0,8792 ± 0,0156; *F1* 0,7137; *Brier* 0,1198), "
@@ -338,11 +342,12 @@ HASIL_SECTIONS = [
                 "`GradientBoosting` unggul pada 2 dari 5 lipatan sementara `LogisticRegression` unggul pada 3 dari 5 lipatan, dan "
                 "`RandomForest` maupun `MLPClassifier` (*CV AP* 0,7939 ± 0,0127) masing-masing unggul hanya pada 1 dari 5 lipatan. "
                 "Karena kelima lipatan validasi silang tidak saling bebas dan penelitian tidak melakukan uji inferensial formal, "
-                "perbedaan kecil ini tidak menyimpulkan keunggulan statistik. Pada keseragaman protokol *5×3 Nested-CV*, "
+                "perbedaan kecil ini tidak menyimpulkan keunggulan statistik. Pada keseragaman protokol *5×3 Nested-CV* (dengan anggaran kandidat berbeda: 6 hingga 24 kandidat per keluarga), "
                 "`LogisticRegression` memilih `C = 0,3` pada 4 dari 5 lipatan (*Mean CV AP* 0,8216 ± 0,0219), sejajar rapat "
                 "dengan `GradientBoosting` (0,8226 ± 0,0229). Sebaliknya, `MLP` tanpa *early stopping* memicu 125 `ConvergenceWarning` "
-                "di seluruh 125 *fit* kandidat dan *refit* pada batas `max_iter = 300` (bandingkan 0 peringatan dengan 24–35 iterasi "
-                "pada `MLP ES`), mengalami *overfitting* (*Train AP* 0,9955; *CV AP* 0,7898 ± 0,0195; *Brier* 0,1437), dan tidak "
+                "(120 pada *fit* kandidat dalam dan 5 pada *refit* luar) di batas `max_iter = 300` dengan status `MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING` "
+                "(berbeda dari `MLP ES` berstatus `EARLY_STOPPING_TRIGGERED` pada 24–35 iterasi tanpa peringatan, yang menandakan "
+                "penghentian validasi internal dan bukan bukti konvergensi matematis), mengalami *overfitting* (*Train AP* 0,9955; *CV AP* 0,7898 ± 0,0195; *Brier* 0,1437), dan tidak "
                 "diklaim mencapai *tuning* optimal."
             ),
             (
@@ -350,10 +355,10 @@ HASIL_SECTIONS = [
                 "yang berimbang: `GradientBoosting` mencatat *Brier Score* (0,1194 vs 0,1198) dan *ECE-10* (0,0121 vs 0,0165) sedikit "
                 "lebih rendah, sedangkan `LogisticRegression (C = 0,3)` mencatat *calibration slope* (0,9817 vs 1,0682) dan "
                 "*intercept* (-0,0128 vs +0,0527) yang lebih mendekati nilai ideal (bandingkan `RandomForest` *slope* 1,0973, `MLP` "
-                "1,0948, dan `DecisionTree` 0,3551). Pada *Dev-only benchmark* (`n_fit = 2.831, n_pred = 708`, nol akses *Test Set*), "
-                "`LogisticRegression (C = 0,3)` mencatat median waktu *fit* 0,1238 detik dengan *gap* terkecil (+0,0256), lebih cepat "
-                "dari `MLP` (0,6655 detik; 5,4 kali), `RandomForest` (1,3562 detik; 11,0 kali), dan `GradientBoosting` (2,7504 detik; "
-                "22,2 kali). Secara asosiatif non-kausal (gambar 5(b)), prediktor *log-odds* terbesar meliputi mata kuliah lulus Sem. 1 "
+                "1,0948, dan `DecisionTree` 0,3551). Pada *Development-only timing benchmark* (`n_fit = 2.831, n_pred = 708`, 5 pengulangan, `n_jobs = 1`, nol akses *Test Set*), "
+                "`LogisticRegression (C = 0,3)` mencatat median waktu *fitting* satu estimator sebesar 0,1238 detik dengan kesenjangan *Train–CV AP* terkecil di antara model pembelajar prediktif (+0,0256), lebih cepat "
+                "dibandingkan median waktu *fitting* satu estimator pada `MLP` (0,6655 detik; 5,4 kali), `RandomForest` (1,3562 detik; 11,0 kali), dan `GradientBoosting` (2,7504 detik; "
+                "22,2 kali, di luar total biaya pencarian *Nested-CV*). Secara asosiatif non-kausal (gambar 5(b)), prediktor *log-odds* terbesar meliputi mata kuliah lulus Sem. 1 "
                 "(`beta = -2,3337`, *OR* 0,0969), mata kuliah diambil (`beta = +0,8832`), mata kuliah diakui (`beta = +0,6997`), dan "
                 "penerima beasiswa (`beta = -0,5770`). Regresi Logistik dipertahankan sebagai model acuan karena memberi kompromi "
                 "antara diskriminasi, kestabilan, kalibrasi *slope*, keterjelasan [21], dan kecepatan, bukan sebagai klaim keunggulan "
@@ -400,11 +405,11 @@ HASIL_SECTIONS = [
             ),
             (
                 "Tabel 5 memperlihatkan kesepakatan kegagalan lintas arsitektur pada tingkat individu. Pada kasus `#801` (negatif "
-                "palsu berkeyakinan tinggi), mahasiswa pada akhirnya tercatat *Dropout*, tetapi selama Semester Pertama mengambil dan "
-                "melulusi seluruh 8 mata kuliah dengan nilai rata-rata 12,83; akibatnya, kelima keluarga algoritma tanpa kecuali "
-                "memberikan estimasi peluang risiko sangat rendah antara 0,0000 hingga 0,0694 (`Pred = 0`). Kasus tersebut menunjukkan "
-                "bahwa sebagian putus studi tidak meninggalkan jejak pada fitur akhir Semester Pertama; penyebabnya tidak dapat "
-                "ditelusuri dari data yang tersedia. Sebaliknya, pada kasus `#535` (mahasiswa berstatus *Enrolled* dengan 6 mata kuliah "
+                "palsu berkeyakinan tinggi), mahasiswa tercatat berstatus *Dropout* pada akhir periode pengamatan meskipun indikator "
+                "akademik Semester Pertama menunjukkan capaian relatif tinggi (mengambil dan melulusi seluruh 8 mata kuliah dengan "
+                "nilai rata-rata 12,83); berdasarkan fitur Semester Pertama tersebut, kelima keluarga algoritma memberikan estimasi "
+                "peluang risiko sangat rendah antara 0,0000 hingga 0,0694 (`Pred = 0`). Waktu terjadinya *dropout* dan penyebabnya "
+                "tidak dapat ditentukan dari data yang tersedia. Sebaliknya, pada kasus `#535` (mahasiswa berstatus *Enrolled* dengan 6 mata kuliah "
                 "diambil, 0 lulus, dan nilai rata-rata 0,00), kelima keluarga model memprediksi risiko sangat tinggi antara 0,9168 "
                 "hingga 0,9660 (`Pred = 1`). Karena mahasiswa masih aktif saat penutupan data dan hasil akhirnya belum teramati, "
                 "prediksi ini tercatat sebagai positif palsu berdasarkan definisi target operasional (*right-censoring*), bukan "
@@ -423,7 +428,7 @@ HASIL_SECTIONS = [
         [
             (
                 "Untuk mencegah klaim keadilan model yang semu dari skor agregat [22], kinerja `LogisticRegression (C = 0,3)` pada "
-                "partisi uji historis (`n = 885`, ambang 0,50) diaudit lintas sebelas segmen demografis menggunakan selang kepercayaan "
+                "evaluasi eksploratif-deskriptif partisi uji historis (`n = 885`, ambang operasional 0,50) diaudit lintas sebelas segmen demografis menggunakan selang kepercayaan "
                 "Wilson 95% sebagaimana dirinci pada tabel 6 dan gambar 4. Dua subkelompok berstatus `INSUFFICIENT_EVIDENCE` karena "
                 "`n_positive < 30`, yaitu penerima beasiswa (`n_total = 205`, `n_positive = 19`, *Recall* 0,3158 `[0,1536; 0,5399]`) "
                 "serta mahasiswa internasional (`n_total = 24`, `n_positive = 9`, *Recall* 0,4444 `[0,1888; 0,7333]`). Hal ini "
@@ -445,12 +450,12 @@ HASIL_SECTIONS = [
                 "0,9173 ± 0,0129 (*Test eksploratif AP* 0,9191), `LogisticRegression (C = 0,3)` mencapai 0,9109 ± 0,0128 (*Test "
                 "eksploratif AP* 0,9183), `RandomForest (tuned Nested-CV)` mencapai 0,9085 ± 0,0131 (*Test eksploratif AP* 0,9133), "
                 "`MLPClassifier` mencapai 0,9039 ± 0,0131 (*Test eksploratif AP* 0,9076), dan `DecisionTree (tuned Nested-CV)` "
-                "mencapai 0,8753 ± 0,0173 (*Test eksploratif AP* 0,8747). Kenaikan seragam di semua paradigma algoritma ini "
-                "mengindikasikan bahwa definisi populasi target dan penyensoran kanan *Enrolled* sangat memengaruhi besaran metrik "
-                "evaluasi, sekaligus memperlihatkan bahwa selisih antara Regresi Logistik dan *Gradient Boosting* tetap sangat tipis "
-                "baik dengan maupun tanpa kelas *Enrolled*. Sesuai disiplin metodologi, hasil tabel 7 diposisikan murni sebagai "
-                "analisis sensitivitas eksploratif terhadap perubahan definisi populasi dan bukan sebagai *blind test* baru maupun "
-                "bukti hubungan sebab-akibat."
+                "mencapai 0,8753 ± 0,0173 (*Test eksploratif AP* 0,8747). Perubahan *Average Precision* pada analisis tanpa *Enrolled* "
+                "harus ditafsirkan bersama perubahan prevalensi kelas positif (32,12% menjadi 39,15%, yang menaikkan *baseline* "
+                "`DummyClassifier` dari 0,3213 menjadi 0,3915 atau +0,0702 poin) serta perubahan definisi populasi evaluasi. Peningkatan "
+                "skor sebesar 0,09–0,13 poin tidak dapat diatribusikan seluruhnya pada peningkatan kemampuan diskriminasi model, karena "
+                "penghapusan *Enrolled* mengubah komposisi target dan mengurangi ambiguitas hasil pada kelompok aktif tanpa menghasilkan "
+                "validasi eksternal baru, sementara selisih Regresi Logistik dan *Gradient Boosting* tetap tipis."
             ),
         ],
         ("TBL6", "FIG4", "TBL7"),
@@ -472,16 +477,19 @@ HASIL_SECTIONS = [
                 "model bersumber dari penyensoran kanan *Enrolled*."
             ),
             (
-                "Keterbatasan metodologis utama meliputi enam aspek: (1) partisi uji (`n = 885`) pernah dipakai pada P11–P12 sehingga "
-                "bersifat deskriptif historis dan validasi eksternal belum dilakukan; (2) pengukuran waktu komputasi bergantung pada "
-                "perangkat (`AMD Ryzen 7 7435HS`, `scikit-learn 1.9.1`); (3) pada `Pipeline` `MLP (ES)`, penskalaan dipelajari pada "
-                "seluruh lipatan latih luar sebelum pemisahan 10% validasi internal, sedangkan varian `no-ES` gagal konvergen pada "
-                "`max_iter = 300` dan *overfit*; (4) keseragaman protokol *5×3 Nested-CV* tetap memakai jumlah kandidat dan *fit* yang "
-                "tidak sama antarkeluarga (6 hingga 24 kandidat); (5) ambang 0,50 bersifat evaluasi operasional dan belum disesuaikan "
-                "dengan kapasitas layanan konseling; dan (6) konteks Portugal memerlukan kalibrasi lokal sebelum diterapkan di Indonesia."
+                "Keterbatasan metodologis utama meliputi tujuh aspek: (1) partisi uji (`n = 885`) pernah dipakai pada P11–P12 sehingga "
+                "bersifat deskriptif historis dan validasi eksternal lintas institusi belum dilakukan; (2) dataset hanya memuat sepuluh "
+                "kombinasi unik indikator makroekonomi tanpa penanda kohort dan split terstrata belum menjadi *temporal holdout*; "
+                "(3) pengukuran waktu komputasi bergantung pada perangkat (`AMD Ryzen 7 7435HS`, `scikit-learn 1.9.1`); (4) pada `Pipeline` "
+                "`MLP (ES)`, penskalaan dipelajari pada seluruh lipatan latih luar sebelum pemisahan 10% validasi internal dan mekanisme "
+                "`early_stopping=True` hanya menandakan penghentian validasi internal (bukan konvergensi matematis), sedangkan varian `no-ES` "
+                "mencapai `max_iter = 300` dengan 125 peringatan dan *overfit*; (5) keseragaman protokol *5×3 Nested-CV* tetap memakai jumlah "
+                "kandidat dan *fit* yang tidak sama antarkeluarga (6 hingga 24 kandidat); (6) ambang 0,50 bersifat evaluasi operasional dan "
+                "belum disesuaikan dengan kapasitas layanan konseling; dan (7) konteks pendidikan tinggi Portugal memerlukan kalibrasi lokal "
+                "sebelum diterapkan di Indonesia."
             ),
             (
-                "Dari sisi etika, keberadaan mahasiswa berprestasi awal baik yang putus studi (`#801`), mahasiswa gagal awal Semester "
+                "Dari sisi etika, keberadaan mahasiswa yang pada akhir Semester Pertama memenuhi ambang lulus mata kuliah tetapi tetap putus studi (`#801`), mahasiswa gagal awal Semester "
                 "Pertama yang tercatat *Graduate* (`#117`), dan lebarnya selang kepercayaan subkelompok kecil (penerima beasiswa "
                 "`n_positive = 19`) membatasi sistem hanya sebagai prototipe pendukung keputusan berbasis manusia (*human-in-the-loop*) "
                 "untuk pendampingan belajar suportif serta sukarela [21], [22]. Prediksi model dilarang dipakai otomatis untuk sanksi "
@@ -498,22 +506,22 @@ HASIL_SECTIONS = [
 
 KESIMPULAN_PARAS = [
     (
-        "Evaluasi komparatif bebas kebocoran waktu pada 28 fitur terbatas akhir Semester Pertama dataset UCI ID 697 (`N = 4.424`) "
+        "Evaluasi komparatif yang menekan risiko kebocoran waktu pada 28 fitur terbatas akhir Semester Pertama dataset UCI ID 697 (`N = 4.424`) "
         "menjawab tujuan penelitian dengan menunjukkan bahwa model nonlinier kompleks tidak memberikan peningkatan kinerja yang "
-        "konsisten atas model linear terregularisasi. Pada *5-fold Stratified Cross-Validation* di *Development Set* (`n = 3.539`), "
+        "konsisten atas model linear terregularisasi. Pada *5-fold Stratified Cross-Validation* utama di *Development Set* (`n = 3.539`), "
         "seluruh model pembelajar melampaui *baseline* `DummyClassifier` (*Mean CV AP* 0,3213 ± 0,0007). *Gradient Boosting* "
         "meraih rata-rata *AP* sedikit lebih tinggi (0,8226 ± 0,0229) dibandingkan `LogisticRegression (C = 0,3)` (0,8219 ± 0,0218), "
         "tetapi selisih +0,0008 ± 0,0133 relatif kecil terhadap variasi antar-lipatan (unggul hanya pada 2 dari 5 lipatan) tanpa uji "
         "signifikansi inferensial, sedangkan *Random Forest* meraih 0,8145 ± 0,0107, *MLP* 0,7939 ± 0,0127 (varian tanpa *early "
-        "stopping* belum konvergen dalam 300 iterasi), dan pohon tunggal 0,7492 ± 0,0232. Regresi Logistik `C = 0,3` dipertahankan "
+        "stopping* mencapai batas `max_iter = 300` dengan 125 peringatan pada protokol seragam *5×3 Nested-CV*), dan pohon tunggal 0,7492 ± 0,0232. Regresi Logistik `C = 0,3` dipertahankan "
         "sebagai model acuan karena kompromi *AP*, kalibrasi *slope* 0,9817 (*Brier* 0,1198; berimbang dengan *GB ECE-10* 0,0121), "
-        "*gap Train-CV* terkecil (+0,0256), kecepatan *fit Dev-only* 22,2 kali lebih cepat daripada *GB*, serta bobot *log-odds*, "
+        "*gap Train-CV* terkecil di antara model pembelajar prediktif (+0,0256), median waktu *single-fit* *Dev-only* satu estimator terpilih 22,2 kali lebih cepat daripada *GB* (di luar biaya pencarian *Nested-CV*), serta bobot *log-odds*, "
         "dan mencatat *AP* 0,8328 pada perbandingan deskriptif di partisi uji historis (`n = 885`)."
     ),
     (
         "Analisis kesalahan menunjukkan 65,79% hingga 83,33% positif palsu berasal dari mahasiswa *Enrolled* tersensor kanan, dan "
-        "eksklusi eksploratif *Enrolled* menggeser *CV AP* ke 0,8753–0,9173. Mengingat pemakaian ulang partisi uji sejak P11–P12, "
-        "ketiadaan validasi eksternal, ambang 0,50 yang belum disesuaikan kuota konseling, lebar selang Wilson 95% pada subkelompok "
+        "eksklusi eksploratif *Enrolled* menggeser *CV AP* ke 0,8753–0,9173 yang turut dipengaruhi kenaikan prevalensi positif dari 32,12% ke 39,15% (`Dummy AP` 0,3213 ke 0,3915). Mengingat pemakaian ulang partisi uji sejak P11–P12, "
+        "ketiadaan validasi eksternal, ketiadaan *temporal holdout*, ambang 0,50 yang belum disesuaikan kuota konseling, lebar selang Wilson 95% pada subkelompok "
         "kecil, dan kekhususan Portugal, model hanya direkomendasikan sebagai prototipe skrining (`human-in-the-loop`) untuk "
         "pendampingan belajar suportif. Penelitian selanjutnya perlu menguji analisis kesintasan dan validasi eksternal di Indonesia."
     ),
@@ -589,7 +597,7 @@ TABLES_SPEC = {
             ["GradientBoosting (Nested-CV)", "0,8782", "0,8226 ± 0,0229", "+0,0555", "0,8793 ± 0,0178", "0,8116", "0,6455", "0,7184 ± 0,0294", "0,1194 ± 0,0077"],
             ["MLPClassifier ((32,) ReLU, ES)", "0,8348", "0,7939 ± 0,0127", "+0,0409", "0,8632 ± 0,0130", "0,7988", "0,5787", "0,6706 ± 0,0102", "0,1303 ± 0,0045"],
         ],
-        "footnote": "a Model utama terpilih berdasarkan keseimbangan Mean CV AP, slope kalibrasi & Brier, celah Train-CV terendah, efisiensi waktu, dan keterjelasan log-odds. Simpangan baku dihitung antar-5 lipatan (ddof = 1).",
+        "footnote": "a Model utama terpilih berdasarkan keseimbangan Mean CV AP, slope kalibrasi & Brier, celah Train-CV terendah di antara model pembelajar prediktif, efisiensi waktu single-fit, dan keterjelasan log-odds. Simpangan baku dihitung antar-5 lipatan (ddof = 1).",
     },
     "TBL3": {
         "num": "Tabel 3.",
@@ -616,7 +624,7 @@ TABLES_SPEC = {
         "widths_mm": [35, 20, 14, 14, 14, 15, 14, 33],
         "aligns": ["left", "center", "right", "right", "right", "right", "right", "left"],
         "rows": [
-            ["#801: Ambil 8, Lulus 8, Nilai 12,83", "Dropout (1)", "0,0232 (0)", "0,0000 (0)", "0,0694 (0)", "0,0588 (0)", "0,0298 (0)", "FN serempak: putus studi pasca-Sem. 1 tanpa sinyal akademik awal"],
+            ["#801: Ambil 8, Lulus 8, Nilai 12,83", "Dropout (1)", "0,0232 (0)", "0,0000 (0)", "0,0694 (0)", "0,0588 (0)", "0,0298 (0)", "FN serempak: tercatat Dropout di akhir pengamatan meski capaian Sem. 1 tinggi; waktu & penyebab tak teramati"],
             ["#535: Ambil 6, Lulus 0, Nilai 0,00", "Enrolled (0)", "0,9495 (1)", "0,9500 (1)", "0,9642 (1)", "0,9168 (1)", "0,9660 (1)", "FP target operasional (*right-censoring*): aktif, lulus 0 Sem. 1"],
             ["#117: Ambil 5, Lulus 0, Nilai 0,00", "Graduate (0)", "0,9403 (1)", "0,7273 (1)", "0,8491 (1)", "0,8038 (1)", "0,9674 (1)", "FP serempak: lulus 0 Sem. 1 namun tercatat Graduate; data lanjutan tidak teramati"],
             ["#38: Ambil 7, Lulus 6, Nilai 11,67", "Dropout (1)", "0,4999 (0)", "0,5185 (1)", "0,2589 (0)", "0,4173 (0)", "0,7994 (1)", "Kasus perbatasan: sensitivitas ambang potong biner di sekitar 0,50"],

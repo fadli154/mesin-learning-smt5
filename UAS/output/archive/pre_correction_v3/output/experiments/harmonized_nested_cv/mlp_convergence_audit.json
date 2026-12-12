@@ -1,0 +1,33 @@
+{
+  "dev_only": true,
+  "x_test_accessed": false,
+  "mlp_es_mean_cv_ap": 0.7939054988941714,
+  "mlp_es_ref_diff": 0.0,
+  "mlp_es_total_convergence_warnings": 0,
+  "mlp_es_n_iters_per_fold": [
+    24,
+    35,
+    30,
+    29,
+    30
+  ],
+  "mlp_noes_mean_cv_ap": 0.7897952035945088,
+  "mlp_noes_ref_diff": 0.0,
+  "mlp_noes_total_gridsearch_convergence_warnings": 125,
+  "mlp_noes_inner_candidate_rows": 40,
+  "mlp_noes_inner_candidate_warnings_total": 120,
+  "mlp_noes_best_estimator_converged_per_fold": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "mlp_noes_best_estimator_n_iter_per_fold": [
+    300,
+    300,
+    300,
+    300,
+    300
+  ]
+}

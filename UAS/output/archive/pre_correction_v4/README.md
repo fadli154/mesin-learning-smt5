@@ -1,0 +1,73 @@
+# Paket Penelitian & Artikel Ilmiah UAS Pembelajaran Mesin
+
+**Judul:** Analisis Komparatif Regresi Logistik, Ansambel Pohon, dan Multilayer Perceptron untuk Prediksi Dini Dropout Mahasiswa pada Fitur Terbatas Semester Pertama  
+**Penulis:** Fadli Hifziansyah (NIM `241730042`, Kelas `5 INF B`, Program Studi Informatika, UIN Sultan Maulana Hasanuddin Banten)  
+**Jurnal Sasaran:** *KONSTELASI: Konvergensi Teknologi dan Sistem Informasi* (`SINTA 4`, P-ISSN `2776-3102`, E-ISSN `2776-3374`)  
+**Status Editorial:** **`Draf penelitian / belum disubmit` (*Not submitted*)**
+
+---
+
+## Struktur Folder Utama
+
+```text
+UAS/
+├── Template.docx                                        templat resmi KONSTELASI (read-only)
+├── 05_UAS_Notebook_Artikel_Ilmiah_Pembelajaran_Mesin.ipynb   notebook pelaporan & verifikasi tereksekusi (30 sel, 0 error)
+└── output/
+    ├── README.md                                        berkas ini
+    ├── FINAL_CHANGELOG.md                               ringkasan perubahan revisi final
+    ├── FINAL_CORRECTION_CHANGELOG.md                    log perbaikan engineering & integritas ilmiah akhir
+    ├── REMAINING_AUTHOR_ACTIONS.md                      daftar butir [PERLU VERIFIKASI PENULIS]
+    ├── CORRECTIVE_ACTION_LOG.md                         log tindakan korektif tahap 1
+    ├── model_card.md                                    model card terpadu & tata kelola etika
+    ├── AI_USAGE_DISCLOSURE.md                           pengungkapan penggunaan AI (Antigravity & ChatGPT)
+    ├── CONTRIBUTION_STATEMENT.md                        pernyataan kontribusi penulis
+    ├── 01_WORKSPACE_AUDIT.md, 02_SKILL_USAGE_AUDIT.md, 03_TEMPLATE_STYLE_AUDIT.md
+    ├── 04_CLAIM_EVIDENCE_MATRIX.csv                     17 klaim artikel -> path bukti eksplisit relatif thd UAS/
+    ├── 05_REFERENCE_AUDIT.md & reference_audit.md       audit 25 rujukan + tabel klasifikasi verifikasi
+    ├── references_verified.csv & references.bib         metadata bibliografis & BibTeX IEEE
+    ├── archive/                                         arsip pra_correction & pre_refinement_v2 + SHA-256
+    ├── decision_log/FINAL_MODEL_SELECTION.md            berita acara pemilihan model & provenance C=0,3
+    ├── manuscript/                                      Artikel_Ilmiah_UAS_Final.{docx, pdf, md} (15 hlm Word COM)
+    ├── figures/                                         5 gambar berwarna 300 DPI (fig01 s.d. fig05)
+    ├── tables/                                          9 tabel CSV terverifikasi (tabel01 s.d. tabel09)
+    ├── experiments/
+    │   ├── original/                                    arsip beku 10 berkas eksperimen ekstensi awal
+    │   ├── final/                                       cv_10_models, timing_benchmark_dev_only, oof_cal, coefs
+    │   └── harmonized_nested_cv/                        5x3 Nested-CV + mlp_convergence_audit.{csv, json}
+    ├── reproducibility/                                 paket portabel ber-path relatif
+    │   ├── config/experiment_config.json, requirements-lock.txt, environment.json
+    │   ├── data/{README.md, checksums.sha256, raw/dataset-asli.csv}
+    │   ├── src/{config,data_loader,preprocessing,models,evaluation,reporting}.py
+    │   ├── scripts/{download_data,run_cv,run_benchmark,run_harmonized_nested_cv,audit_mlp_warnings,validate_claim_evidence,verify_reproduction,final_corrective_validation}.py
+    │   └── tests/{test_data,test_features,test_pipeline}.py
+    ├── scripts/                                         build gambar/tabel, naskah, notebook, & ekspor PDF Word
+    └── audits/                                          11 laporan audit (termasuk CLAIM_EVIDENCE_VALIDATION & FINAL_CORRECTIVE_VALIDATION)
+```
+
+---
+
+## Menjalankan Ulang Proyek (Path Relatif)
+
+Dari direktori `UAS/output/reproducibility/` pada lingkungan **Python `3.14.5`** (`requirements-lock.txt`, terverifikasi di Windows 11):
+
+```powershell
+python scripts\download_data.py
+pytest tests\ -v
+python scripts\run_cv.py
+python scripts\run_benchmark.py
+python scripts\run_harmonized_nested_cv.py
+python scripts\audit_mlp_warnings.py
+python scripts\validate_claim_evidence.py
+python scripts\verify_reproduction.py
+python scripts\final_corrective_validation.py
+```
+
+Meregenerasi figur, tabel, naskah Word/PDF, dan *notebook* resmi dari akar workspace:
+
+```powershell
+python UAS\output\scripts\build_uas_figures_and_tables.py
+python UAS\output\scripts\build_uas_manuscript.py
+powershell -ExecutionPolicy Bypass -File UAS\output\scripts\export_pdf_word.ps1
+python UAS\output\scripts\build_uas_notebook.py
+```

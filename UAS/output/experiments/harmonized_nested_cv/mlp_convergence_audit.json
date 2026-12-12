@@ -1,33 +1,81 @@
 {
   "dev_only": true,
   "x_test_accessed": false,
-  "mlp_es_mean_cv_ap": 0.7939054988941714,
-  "mlp_es_ref_diff": 0.0,
-  "mlp_es_total_convergence_warnings": 0,
-  "mlp_es_n_iters_per_fold": [
-    24,
-    35,
-    30,
-    29,
-    30
-  ],
-  "mlp_noes_mean_cv_ap": 0.7897952035945088,
-  "mlp_noes_ref_diff": 0.0,
-  "mlp_noes_total_gridsearch_convergence_warnings": 125,
-  "mlp_noes_inner_candidate_rows": 40,
-  "mlp_noes_inner_candidate_warnings_total": 120,
-  "mlp_noes_best_estimator_converged_per_fold": [
-    false,
-    false,
-    false,
-    false,
-    false
-  ],
-  "mlp_noes_best_estimator_n_iter_per_fold": [
-    300,
-    300,
-    300,
-    300,
-    300
-  ]
+  "terminology_note": "early_stopping_triggered dipisahkan tegas dari konvergensi optimizer; total warning dipisah antara inner_candidate_fits dan outer_refit.",
+  "mlp_es": {
+    "early_stopping_enabled": true,
+    "max_iter": 500,
+    "mean_cv_ap": 0.7939054988941714,
+    "ref_diff": 0.0,
+    "outer_refit_warning_count_total": 0,
+    "total_warning_count": 0,
+    "n_iter_per_fold": [
+      24,
+      35,
+      30,
+      29,
+      30
+    ],
+    "early_stopping_triggered_per_fold": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "max_iter_reached_per_fold": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "termination_status_per_fold": [
+      "EARLY_STOPPING_TRIGGERED",
+      "EARLY_STOPPING_TRIGGERED",
+      "EARLY_STOPPING_TRIGGERED",
+      "EARLY_STOPPING_TRIGGERED",
+      "EARLY_STOPPING_TRIGGERED"
+    ]
+  },
+  "mlp_noes": {
+    "early_stopping_enabled": false,
+    "max_iter": 300,
+    "mean_train_ap": 0.9954590739381801,
+    "mean_cv_ap": 0.7897952035945088,
+    "mean_cv_brier": 0.14368314746748728,
+    "ref_diff": 0.0,
+    "inner_candidate_rows": 40,
+    "inner_warning_count_total": 120,
+    "outer_refit_warning_count_total": 5,
+    "total_warning_count": 125,
+    "n_iter_per_fold": [
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "max_iter_reached_per_fold": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "convergence_warning_present_per_fold": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "termination_status_per_fold": [
+      "MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING",
+      "MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING",
+      "MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING",
+      "MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING",
+      "MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING"
+    ]
+  }
 }

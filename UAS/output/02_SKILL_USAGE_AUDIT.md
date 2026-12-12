@@ -8,17 +8,17 @@
 
 ## 1. Inventarisasi Skill di Lingkungan Proyek & Sistem
 
-Pemeriksaan dilakukan terhadap `.agents/skills/`, pusat pengetahuan lokal `Skill Advisor` (`C:\fadli\Antigravity-Skill-Brain`), serta plugin sistem yang terpasang di Antigravity:
+Pemeriksaan dilakukan terhadap `.agents/skills/`, pusat pengetahuan lokal `Skill Advisor` (`<local-skill-brain>/Antigravity-Skill-Brain`), serta plugin sistem yang terpasang di Antigravity:
 
 | No | Nama Skill / Resep | Lokasi Berkas Instruksi | Status | Relevansi terhadap Artikel Ilmiah UAS |
 |---:|---|---|---|---|
 | 1 | **`anti-ai-writing`** | `.agents/skills/anti-ai-writing/SKILL.md` beserta `references/academic-writing.md`, `references/technical-writing.md`, `references/pattern-catalog.md`, `references/sources-and-provenance.md`, dan `CHATGPT-INSTRUCTIONS.md` | **Wajib & Digunakan** | Pengendalian mutu penulisan ilmiah Bahasa Indonesia & Inggris (*Abstract*), pemisahan fakta teramati vs. interpretasi, serta penyaringan 50 pola klise tanpa mengubah angka maupun istilah teknis ML. |
 | 2 | **`humanizer`** | `.agents/skills/humanizer/SKILL.md` | **Wajib & Digunakan** | Pemeriksaan struktural kalimat (*not-X-but-Y*, penutup satu baris dramatis, triade paksaan, tanda pisah berlebih, pembuka panggung, label tebal dekoratif) dengan menjaga register akademik formal. |
-| 3 | **`skill-advisor` & Resep `Academic-Scientific-Writing`** | `C:\Users\Fadli\.gemini\config\skills\skill-advisor\SKILL.md` & `C:\fadli\Antigravity-Skill-Brain\Vault_Skill_Brain\04-Recipes\Academic-Scientific-Writing.md` | **Wajib & Digunakan** | Menetapkan alur 6 tahap penulisan ilmiah terverifikasi: penguncian ruang lingkup, pencarian & sintesis literatur per tema, penulisan draf *evidence-first*, audit pola klise, revisi manusiawi, dan verifikasi sitasi. |
-| 4 | **`literature-search-openalex`** | `C:\Users\Fadli\.gemini\config\plugins\scientific-literature\skills\literature_search_openalex\SKILL.md` | **Digunakan** | Pencarian dan resolusi metadata artikel jurnal primer (penulis, tahun, nama jurnal, volume, nomor, halaman, dan DOI asli) melalui CLI resmi `openalex_cli.py` menggunakan `uv`. |
-| 5 | **`citation-checker` & `citation-check-viewer`** | `C:\Users\Fadli\.gemini\config\plugins\scientific-literature\skills\citation_checker\SKILL.md` & `citation_check_viewer/SKILL.md` | **Digunakan** | Pemeriksaan eksistensi metadata daftar pustaka terhadap CrossRef dan OpenAlex guna memastikan nol referensi fiktif, nol DOI keliru, dan nol referensi yatim. |
-| 6 | **`uv`** | `C:\Users\Fadli\.gemini\config\plugins\scientific-literature\skills\uv\SKILL.md` | **Digunakan** | Prasyarat eksekusi skrip PEP 723 pada `scientific-literature` (`uv 0.13.0` terverifikasi aktif). |
-| 7 | `project-rules-gate`, `flutter-*`, `vercel-react-*`, `supabase-*`, `artemis`, `ui-ux-pro-max` | `.agents/skills/` & `C:\Users\Fadli\.gemini\config\skills\` | Tidak Digunakan | Spesifik untuk pengembangan aplikasi mobile/web/database sehingga tidak relevan untuk penulisan artikel ilmiah eksperimen *machine learning*. |
+| 3 | **`skill-advisor` & Resep `Academic-Scientific-Writing`** | `<antigravity-config>/skills/skill-advisor/SKILL.md` & `<local-skill-brain>/Vault_Skill_Brain/04-Recipes/Academic-Scientific-Writing.md` | **Wajib & Digunakan** | Menetapkan alur 6 tahap penulisan ilmiah terverifikasi: penguncian ruang lingkup, pencarian & sintesis literatur per tema, penulisan draf *evidence-first*, audit pola klise, revisi manusiawi, dan verifikasi sitasi. |
+| 4 | **`literature-search-openalex`** | `<antigravity-config>/plugins/scientific-literature/skills/literature_search_openalex/SKILL.md` | **Digunakan** | Pencarian dan resolusi metadata artikel jurnal primer (penulis, tahun, nama jurnal, volume, nomor, halaman, dan DOI asli) melalui CLI resmi `openalex_cli.py` menggunakan `uv`. |
+| 5 | **`citation-checker` & `citation-check-viewer`** | `<antigravity-config>/plugins/scientific-literature/skills/citation_checker/SKILL.md` & `citation_check_viewer/SKILL.md` | **Digunakan** | Pemeriksaan eksistensi metadata daftar pustaka terhadap CrossRef dan OpenAlex guna memastikan nol referensi fiktif, nol DOI keliru, dan nol referensi yatim. |
+| 6 | **`uv`** | `<antigravity-config>/plugins/scientific-literature/skills/uv/SKILL.md` | **Digunakan** | Prasyarat eksekusi skrip PEP 723 pada `scientific-literature` (`uv 0.13.0` terverifikasi aktif). |
+| 7 | `project-rules-gate`, `flutter-*`, `vercel-react-*`, `supabase-*`, `artemis`, `ui-ux-pro-max` | `.agents/skills/` & `<antigravity-config>/skills/` | Tidak Digunakan | Spesifik untuk pengembangan aplikasi mobile/web/database sehingga tidak relevan untuk penulisan artikel ilmiah eksperimen *machine learning*. |
 
 ---
 

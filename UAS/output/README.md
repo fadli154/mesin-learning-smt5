@@ -16,6 +16,7 @@ UAS/
 └── output/
     ├── README.md                                        berkas ini
     ├── FINAL_CHANGELOG.md                               ringkasan perubahan revisi final
+    ├── FINAL_CORRECTION_CHANGELOG.md                    log perbaikan engineering & integritas ilmiah akhir
     ├── REMAINING_AUTHOR_ACTIONS.md                      daftar butir [PERLU VERIFIKASI PENULIS]
     ├── CORRECTIVE_ACTION_LOG.md                         log tindakan korektif tahap 1
     ├── model_card.md                                    model card terpadu & tata kelola etika
@@ -25,30 +26,33 @@ UAS/
     ├── 04_CLAIM_EVIDENCE_MATRIX.csv                     17 klaim artikel -> path bukti eksplisit relatif thd UAS/
     ├── 05_REFERENCE_AUDIT.md & reference_audit.md       audit 25 rujukan + tabel klasifikasi verifikasi
     ├── references_verified.csv & references.bib         metadata bibliografis & BibTeX IEEE
-    ├── archive/                                         arsip pra_correction & pre_refinement_v2 + SHA-256
-    ├── decision_log/FINAL_MODEL_SELECTION.md            berita acara pemilihan model & provenance C=0,3
+    ├── provenance/                                      historical_experiment_provenance.md & 7 bukti CSV P11-P14 terbundel
+    ├── archive/                                         arsip pre_correction (v1..uas4) & legacy_experiments_stage1_root
+    ├── decision_log/FINAL_MODEL_SELECTION.md            berita acara pemilihan model & pengungkapan provenance C=0,3
     ├── manuscript/                                      Artikel_Ilmiah_UAS_Final.{docx, pdf, md} (15 hlm Word COM)
     ├── figures/                                         5 gambar berwarna 300 DPI (fig01 s.d. fig05)
     ├── tables/                                          9 tabel CSV terverifikasi (tabel01 s.d. tabel09)
     ├── experiments/
-    │   ├── original/                                    arsip beku 10 berkas eksperimen ekstensi awal
-    │   ├── final/                                       cv_10_models, timing_benchmark_dev_only, oof_cal, coefs
-    │   └── harmonized_nested_cv/                        5x3 Nested-CV + mlp_convergence_audit.{csv, json}
+    │   ├── README.md                                    pemisahan tegas sumber aktif (228 fitur Dev) vs arsip historis (214 param lama)
+    │   ├── final/                                       SUMBER AKTIF: cv_10_models, timing_benchmark_dev_only, oof_cal, logreg_coefficients_dev (228 baris)
+    │   ├── harmonized_nested_cv/                        SUMBER AKTIF: 5x3 Nested-CV + mlp_convergence_audit.{csv, json}
+    │   └── original/                                    ARSIP HISTORIS BEKU (dilengkapi README_HISTORICAL_ARCHIVE.md; tidak dipakai untuk naskah final)
     ├── reproducibility/                                 paket portabel ber-path relatif
-    │   ├── config/experiment_config.json, requirements-lock.txt, environment.json
+    │   ├── requirements-lock.txt (Python 3.14.5) & environment.json
+    │   ├── config/{experiment_config.json, requirements.txt (Python 3.11-3.14)}
     │   ├── data/{README.md, checksums.sha256, raw/dataset-asli.csv}
     │   ├── src/{config,data_loader,preprocessing,models,evaluation,reporting}.py
-    │   ├── scripts/{download_data,run_cv,run_benchmark,run_harmonized_nested_cv,audit_mlp_warnings,validate_claim_evidence,verify_reproduction}.py
+    │   ├── scripts/{download_data,run_cv,run_benchmark,run_harmonized_nested_cv,audit_mlp_warnings,validate_claim_evidence,verify_reproduction,final_corrective_validation,run_full_pipeline}.py
     │   └── tests/{test_data,test_features,test_pipeline}.py
     ├── scripts/                                         build gambar/tabel, naskah, notebook, & ekspor PDF Word
-    └── audits/                                          10 laporan audit (termasuk CLAIM_EVIDENCE_VALIDATION.md)
+    └── audits/                                          laporan audit ilmiah, provenance koefisien (214 vs 228), environment, & kualitas akhir
 ```
 
 ---
 
 ## Menjalankan Ulang Proyek (Path Relatif)
 
-Dari direktori `UAS/output/reproducibility/` pada lingkungan **Python `3.14.5`** (`requirements-lock.txt`, terverifikasi di Windows 11):
+Dari direktori `UAS/output/reproducibility/` pada lingkungan **Python `3.14.5` / `scikit-learn 1.9.1`** (`requirements-lock.txt` untuk reproduksi eksak di Windows 11; gunakan `pip install -r config/requirements.txt` apabila memakai lingkungan Python `3.11–3.13` / `scikit-learn 1.5–1.8`, dengan catatan variasi minor versi pustaka diproteksi oleh *preflight* `environment.json` dan memerlukan eksekusi ulang penuh):
 
 ```powershell
 python scripts\download_data.py
@@ -59,13 +63,15 @@ python scripts\run_harmonized_nested_cv.py
 python scripts\audit_mlp_warnings.py
 python scripts\validate_claim_evidence.py
 python scripts\verify_reproduction.py
+python scripts\final_corrective_validation.py
 ```
 
-Meregenerasi figur, tabel, naskah Word/PDF, dan *notebook* resmi dari akar workspace:
+Meregenerasi figur, tabel, *notebook* (beserta eksekusi *fresh kernel*), naskah Word/PDF, validasi, dan pembersihan *cache* melalui satu *orchestrator* terpadu dari `UAS/output/reproducibility/`:
 
 ```powershell
-python UAS\output\scripts\build_uas_figures_and_tables.py
-python UAS\output\scripts\build_uas_manuscript.py
-powershell -ExecutionPolicy Bypass -File UAS\output\scripts\export_pdf_word.ps1
-python UAS\output\scripts\build_uas_notebook.py
+# Memakai artefak CV berat yang telah terverifikasi (dicatat eksplisit sebagai REUSE_OF_VERIFIED_ARTIFACTS):
+python scripts\run_full_pipeline.py --mode verify-and-rebuild
+
+# Menghitung ulang SELURUH eksperimen CV/Nested-CV dari dataset mentah + me-rebuild seluruh dokumen:
+python scripts\run_full_pipeline.py --mode full-rerun
 ```

@@ -25,13 +25,13 @@
 
 ---
 
-## 3. Audit Terstruktur `ConvergenceWarning` & Konvergensi MLP (`mlp_convergence_audit.csv`)
+## 3. Audit Terstruktur `ConvergenceWarning` & Status Penghentian MLP (`mlp_convergence_audit.csv`)
 
-Pencatatan tanpa penindasan warning dijalankan oleh `reproducibility/scripts/audit_mlp_warnings.py` di *Development Set* (`n_jobs = 1`, nol akses `X_test`):
+Pencatatan tanpa penindasan warning dijalankan oleh `reproducibility/scripts/audit_mlp_warnings.py` di *Development Set* (`n_jobs = 1`, nol akses `X_test`). Logika status penghentian memisahkan berhentinya pelatihan akibat mekanisme *early stopping* (`EARLY_STOPPING_TRIGGERED`) dari kondisi mencapai batas iterasi dengan peringatan konvergensi (`MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING`):
 
-| Model | Lipatan 1–5 *Val AP* (Mean) | Total `ConvergenceWarning` | Konvergen (`n_iter < max_iter`)? | `n_iter_` Aktual (`max_iter`) | `Train AP` Mean | `Brier` Mean | Keterbatasan |
-|---|---:|---:|:---:|---|---:|---:|---|
-| `MLPClassifier ((32,) ReLU, ES)` | `0,7939` (`diff vs ref = 0,0`) | **`0` / 5 *fit*** | **Ya (5/5 lipatan)** | `24, 35, 30, 29, 30` (`500`) | `0,8348` | `0,1303` | Penskalaan lipatan latih luar dipelajari sebelum split validasi internal `10%` |
-| `MLPClassifier (5×3 Nested-CV, no-ES)` | `0,7898` (`diff vs ref = 0,0`) | **`125` / 125 *fit*** (`25` per fold: `24` inner + `1` refit) | **Tidak (0/5 *best estimator*)** | `300, 300, 300, 300, 300` (`300`) | `0,9955` | `0,1437` | `100%` kandidat & refit memicu `ConvergenceWarning`, *overfitting* berat; **tidak diklaim optimal** |
+| Model | Lipatan 1–5 *Val AP* (Mean) | `ConvergenceWarning` (Inner / Outer / Total) | Status Penghentian (`termination_status`) | `n_iter` (`max_iter`) | `Train AP` Mean | `Brier` Mean | Keterbatasan |
+|---|---:|---|---|---|---|---:|---|
+| `MLPClassifier ((32,) ReLU, ES)` | `0,7939` (`diff vs ref = 0,0`) | **`0` / `0` / `0`** (`5` fit) | `EARLY_STOPPING_TRIGGERED` (`5/5`; bukan bukti konvergensi matematis) | `24, 35, 30, 29, 30` (`500`) | `0,8348` | `0,1303` | Penskalaan lipatan latih luar dipelajari sebelum split validasi internal `10%` |
+| `MLPClassifier (5×3 Nested-CV, no-ES)` | `0,7898` (`diff vs ref = 0,0`) | **`120` inner + `5` outer = `125`** (`125` fit) | `MAX_ITER_REACHED_WITH_CONVERGENCE_WARNING` (`5/5` outer) | `300, 300, 300, 300, 300` (`300`) | `0,9955` | `0,1437` | `100%` kandidat & refit memicu `ConvergenceWarning`, *overfitting* berat; **tidak diklaim optimal** |
 
 Temuan negatif ini dipertahankan utuh di tabel, grafik, *notebook*, *Model Card*, dan naskah sesuai prinsip integritas ilmiah.

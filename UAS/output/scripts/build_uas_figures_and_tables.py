@@ -68,10 +68,10 @@ def main() -> None:
     oof_sum_df = pd.read_csv(EXP_FINAL_DIR / "oof_calibration_summary.csv")
     oof_bins_df = pd.read_csv(EXP_FINAL_DIR / "oof_calibration_bins.csv")
     coef_df = pd.read_csv(EXP_FINAL_DIR / "logreg_coefficients_dev.csv")
-    paired_df = pd.read_csv(EXP_ORIG_DIR / "04_uas_paired_fold_diff_vs_logreg.csv")
-    test_df = pd.read_csv(EXP_ORIG_DIR / "05_uas_final_test_all_families.csv")
-    case_df = pd.read_csv(EXP_ORIG_DIR / "06_uas_cross_family_case_comparison.csv")
-    sens_df = pd.read_csv(EXP_ORIG_DIR / "07_uas_sensitivity_no_enrolled_all_models.csv")
+    paired_df = pd.read_csv(TBL_DIR / "tabel02_selisih_berpasangan_per_fold_vs_logreg.csv")
+    test_df = pd.read_csv(TBL_DIR / "tabel04_evaluasi_test_set_lintas_keluarga.csv")
+    case_df = pd.read_csv(TBL_DIR / "tabel05_studi_kasus_kesalahan_lintas_keluarga.csv")
+    sens_df = pd.read_csv(TBL_DIR / "tabel07_sensitivitas_eksploratif_tanpa_enrolled.csv")
     sub_df = pd.read_csv(TBL_DIR / "tabel06_audit_subkelompok_wilson_95ci.csv")
 
     # =========================================================================

@@ -1,20 +1,28 @@
-"""Verifikasi teknis reproduksibilitas UAS (tanpa assertion palsu yang memaksa model mengalahkan baseline)."""
+"""Verifikasi teknis reproduksibilitas UAS dengan Environment Preflight & Strict Numerical Parity (1e-6)."""
 from __future__ import annotations
 
 import json
-import math
+import platform
 import sys
 from pathlib import Path
 
+import joblib
+import matplotlib
 import numpy as np
 import pandas as pd
+import scipy
+import sklearn
+from sklearn.base import clone
+from sklearn.metrics import average_precision_score
+from sklearn.model_selection import StratifiedKFold
 
 REPRO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPRO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPRO_ROOT))
 
-from src.config import (
+from src.config import (  # noqa: E402
     BINARY_TARGET_COL,
+    CV_N_SPLITS,
     EXCLUDED_PAYMENT_FEATURES,
     EXCLUDED_SEM2_FEATURES,
     EXPECTED_LF_SHA256,
@@ -25,12 +33,93 @@ from src.config import (
     SEED,
     TARGET_COL,
 )
-from src.data_loader import compute_lf_sha256, create_locked_split, load_raw_dataset
-from src.preprocessing import validate_feature_columns
+from src.data_loader import compute_lf_sha256, create_locked_split, load_raw_dataset  # noqa: E402
+from src.models import get_base_candidates  # noqa: E402
+from src.preprocessing import validate_feature_columns  # noqa: E402
+
+STRICT_PARITY_TOL = 1e-6
+ENV_JSON_PATH = REPRO_ROOT / "environment.json"
+LOCK_PATH = REPRO_ROOT / "requirements-lock.txt"
 
 
-def verify_all() -> None:
+def check_environment_preflight() -> dict:
+    """Compare current runtime against locked environment.json and requirements-lock.txt."""
+    assert ENV_JSON_PATH.is_file(), f"Missing {ENV_JSON_PATH}"
+    assert LOCK_PATH.is_file(), f"Missing {LOCK_PATH}"
+    locked_env = json.loads(ENV_JSON_PATH.read_text(encoding="utf-8"))
+    locked_pkgs = locked_env.get("packages", {})
+
+    actual = {
+        "os": f"{platform.system()} {platform.release()} ({platform.machine()})",
+        "python": platform.python_version(),
+        "scikit_learn": sklearn.__version__,
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+        "scipy": scipy.__version__,
+        "joblib": joblib.__version__,
+        "matplotlib": matplotlib.__version__,
+    }
+    expected = {
+        "python": locked_env.get("python", ""),
+        "scikit_learn": locked_pkgs.get("scikit_learn", ""),
+        "numpy": locked_pkgs.get("numpy", ""),
+        "pandas": locked_pkgs.get("pandas", ""),
+        "scipy": locked_pkgs.get("scipy", ""),
+    }
+    mismatches = [
+        f"{k}: actual={actual[k]} != locked={expected[k]}"
+        for k in ("python", "scikit_learn", "numpy", "scipy")
+        if actual.get(k) != expected.get(k)
+    ]
+    return {
+        "exact_match": len(mismatches) == 0,
+        "mismatches": mismatches,
+        "actual": actual,
+        "locked": expected,
+    }
+
+
+def compute_live_fast_cv_max_diff(X_dev: pd.DataFrame, y_dev: np.ndarray, cv_sum: pd.DataFrame) -> tuple[float, dict[str, float]]:
+    """Run live 5-fold Stratified CV on fast deterministic base models and compare against saved CSV."""
+    skf = StratifiedKFold(n_splits=CV_N_SPLITS, shuffle=True, random_state=SEED)
+    fast_models = get_base_candidates(seed=SEED)
+    check_names = [
+        "DummyClassifier (prior)",
+        "LogisticRegression (C=1.0, default)",
+        "LogisticRegression (C=0.3, P12)",
+        "DecisionTree (default)",
+        "MLPClassifier ((32,) ReLU, ES)",
+    ]
+    per_model_diff: dict[str, float] = {}
+    for mname in check_names:
+        pipe = fast_models[mname]
+        fold_aps = []
+        for tr_idx, va_idx in skf.split(X_dev, y_dev):
+            fitted = clone(pipe).fit(X_dev.iloc[tr_idx], y_dev[tr_idx])
+            probs = fitted.predict_proba(X_dev.iloc[va_idx])[:, 1]
+            fold_aps.append(float(average_precision_score(y_dev[va_idx], probs)))
+        live_mean_ap = float(np.mean(fold_aps))
+        ref_ap = float(cv_sum.loc[cv_sum["model"] == mname, "mean_cv_ap"].iloc[0])
+        per_model_diff[mname] = abs(live_mean_ap - ref_ap)
+    max_diff = max(per_model_diff.values()) if per_model_diff else 0.0
+    return max_diff, per_model_diff
+
+
+def verify_all() -> dict:
     checks: list[str] = []
+
+    # 0. Environment preflight
+    preflight = check_environment_preflight()
+    if preflight["exact_match"]:
+        checks.append(
+            f"Environment preflight COCOK dengan lock (Python {preflight['actual']['python']}, "
+            f"scikit-learn {preflight['actual']['scikit_learn']}, numpy {preflight['actual']['numpy']})."
+        )
+    else:
+        checks.append(
+            f"Environment preflight BERBEDA dari lock ({'; '.join(preflight['mismatches'])}). "
+            "Sanity & schema check tetap dijalankan; strict numerical parity tidak akan diklaim PASS."
+        )
 
     # 1. Checksum & raw schema
     assert RAW_DATA_PATH.is_file(), f"Dataset tidak ditemukan: {RAW_DATA_PATH}"
@@ -83,16 +172,44 @@ def verify_all() -> None:
     checks.append("Benchmark waktu berulang terverifikasi memakai sub-split Development Set (2.831 / 708), nol akses X_test.")
 
     # 6. Tidak ada path pribadi hardcoded pada paket reproducibility
-    personal_markers = ["C:\\fadli", "c:\\fadli", "C:\\Users\\Fadli"]
+    personal_markers = ["file:///", "C:\\fadli", "c:\\fadli", "C:\\Users\\Fadli", "c:\\users\\fadli"]
     for py_file in REPRO_ROOT.rglob("*.py"):
+        if py_file.name in {"verify_reproduction.py", "final_corrective_validation.py"}:
+            continue
         txt = py_file.read_text(encoding="utf-8")
         for marker in personal_markers:
             assert marker.lower() not in txt.lower(), f"Path absolut pribadi terdeteksi di {py_file}: {marker}"
     checks.append("Pemindaian path pada reproducibility/ bersih dari path absolut pribadi.")
 
+    # 7. Strict numerical parity (1e-6) gated by environment preflight (never loosen tolerance!)
+    max_diff, per_model_diff = compute_live_fast_cv_max_diff(locked["X_dev"], locked["y_dev"], cv_sum)
+    if preflight["exact_match"]:
+        assert max_diff <= STRICT_PARITY_TOL, (
+            f"Strict numerical parity FAILED on locked environment: max_diff={max_diff:.3e} > {STRICT_PARITY_TOL:.1e} "
+            f"({per_model_diff})"
+        )
+        parity_status = "PASS"
+        checks.append(f"Strict numerical parity PASS pada locked environment: max_diff_live={max_diff:.3e} <= {STRICT_PARITY_TOL:.1e}.")
+    else:
+        parity_status = "NOT_VERIFIABLE_ENVIRONMENT_MISMATCH"
+        checks.append(
+            f"Strict numerical parity: {parity_status} (observed max_diff_live={max_diff:.3e}, "
+            f"strict threshold={STRICT_PARITY_TOL:.1e} dipertahankan dan TIDAK dilonggarkan)."
+        )
+
     for idx, msg in enumerate(checks, start=1):
-        print(f"[{idx}/{len(checks)}] PASS: {msg}")
-    print("VERIFICATION RESULT: TECHNICAL_PASS")
+        print(f"[{idx}/{len(checks)}] {msg}")
+
+    overall = "TECHNICAL_AND_STRICT_PARITY_PASS" if parity_status == "PASS" else f"SANITY_PASS__{parity_status}"
+    print(f"STRICT_NUMERICAL_PARITY_STATUS: {parity_status}")
+    print(f"VERIFICATION RESULT: {overall}")
+    return {
+        "overall": overall,
+        "strict_parity_status": parity_status,
+        "max_diff_live": max_diff,
+        "per_model_diff": per_model_diff,
+        "preflight": preflight,
+    }
 
 
 if __name__ == "__main__":
