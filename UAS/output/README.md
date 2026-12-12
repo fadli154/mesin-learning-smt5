@@ -7,76 +7,61 @@
 
 ---
 
-## Struktur Folder Lengkap
+## Struktur Folder Utama
 
 ```text
 UAS/
 ├── Template.docx                                        templat resmi KONSTELASI (read-only)
-├── 05_UAS_Notebook_Artikel_Ilmiah_Pembelajaran_Mesin.ipynb   notebook resmi terisi & tereksekusi (30 sel, 0 error)
+├── 05_UAS_Notebook_Artikel_Ilmiah_Pembelajaran_Mesin.ipynb   notebook pelaporan & verifikasi tereksekusi (30 sel, 0 error)
 └── output/
     ├── README.md                                        berkas ini
-    ├── CORRECTIVE_ACTION_LOG.md                         log tindakan korektif pasca-audit independen
+    ├── FINAL_CHANGELOG.md                               ringkasan perubahan revisi final
+    ├── REMAINING_AUTHOR_ACTIONS.md                      daftar butir [PERLU VERIFIKASI PENULIS]
+    ├── CORRECTIVE_ACTION_LOG.md                         log tindakan korektif tahap 1
     ├── model_card.md                                    model card terpadu & tata kelola etika
     ├── AI_USAGE_DISCLOSURE.md                           pengungkapan penggunaan AI (Antigravity & ChatGPT)
-    ├── CONTRIBUTION_STATEMENT.md                        pernyataan kontribusi penulis tunggal & verifikasi
-    ├── 01_WORKSPACE_AUDIT.md                            inventaris workspace & sumber angka
-    ├── 02_SKILL_USAGE_AUDIT.md                          dokumentasi skill anti-ai-writing & humanizer
-    ├── 03_TEMPLATE_STYLE_AUDIT.md                       spesifikasi templat KONSTELASI
-    ├── 04_CLAIM_EVIDENCE_MATRIX.csv                     17 gugus klaim artikel -> bukti terukur (11 kolom valid)
-    ├── 05_REFERENCE_AUDIT.md & reference_audit.md       audit 25 pustaka (metadata vs teks penuh)
+    ├── CONTRIBUTION_STATEMENT.md                        pernyataan kontribusi penulis
+    ├── 01_WORKSPACE_AUDIT.md, 02_SKILL_USAGE_AUDIT.md, 03_TEMPLATE_STYLE_AUDIT.md
+    ├── 04_CLAIM_EVIDENCE_MATRIX.csv                     17 klaim artikel -> path bukti eksplisit relatif thd UAS/
+    ├── 05_REFERENCE_AUDIT.md & reference_audit.md       audit 25 rujukan + tabel klasifikasi verifikasi
     ├── references_verified.csv & references.bib         metadata bibliografis & BibTeX IEEE
-    ├── archive/pre_correction/                          arsip 45 berkas pra-koreksi + pre_correction_sha256.csv
-    ├── decision_log/FINAL_MODEL_SELECTION.md            berita acara pemilihan model di Development Set
-    ├── manuscript/
-    │   ├── Artikel_Ilmiah_UAS_Final.docx                naskah final (15 halaman, sinkron CSV)
-    │   ├── Artikel_Ilmiah_UAS_Final.pdf                 ekspor resmi Microsoft Word COM (15 halaman)
-    │   └── Artikel_Ilmiah_UAS_Final.md                  salinan Markdown naskah final
+    ├── archive/                                         arsip pra_correction & pre_refinement_v2 + SHA-256
+    ├── decision_log/FINAL_MODEL_SELECTION.md            berita acara pemilihan model & provenance C=0,3
+    ├── manuscript/                                      Artikel_Ilmiah_UAS_Final.{docx, pdf, md} (15 hlm Word COM)
     ├── figures/                                         5 gambar berwarna 300 DPI (fig01 s.d. fig05)
-    ├── tables/                                          9 tabel publikasi CSV (tabel01 s.d. tabel09)
+    ├── tables/                                          9 tabel CSV terverifikasi (tabel01 s.d. tabel09)
     ├── experiments/
-    │   ├── original/                                    salinan beku 10 berkas eksperimen ekstensi awal
-    │   ├── final/                                       keluaran run_cv, timing Dev-only, kalibrasi OOF, koefisien
-    │   └── harmonized_nested_cv/                        keluaran protokol penyetaraan 5x3 Nested-CV
-    ├── reproducibility/                                 paket portabel mandiri ber-path relatif
-    │   ├── README.md, requirements-lock.txt, environment.json
-    │   ├── config/experiment_config.json
+    │   ├── original/                                    arsip beku 10 berkas eksperimen ekstensi awal
+    │   ├── final/                                       cv_10_models, timing_benchmark_dev_only, oof_cal, coefs
+    │   └── harmonized_nested_cv/                        5x3 Nested-CV + mlp_convergence_audit.{csv, json}
+    ├── reproducibility/                                 paket portabel ber-path relatif
+    │   ├── config/experiment_config.json, requirements-lock.txt, environment.json
     │   ├── data/{README.md, checksums.sha256, raw/dataset-asli.csv}
     │   ├── src/{config,data_loader,preprocessing,models,evaluation,reporting}.py
-    │   ├── scripts/{download_data,run_cv,run_benchmark,run_harmonized_nested_cv,verify_reproduction}.py
+    │   ├── scripts/{download_data,run_cv,run_benchmark,run_harmonized_nested_cv,audit_mlp_warnings,validate_claim_evidence,verify_reproduction}.py
     │   └── tests/{test_data,test_features,test_pipeline}.py
     ├── scripts/                                         build gambar/tabel, naskah, notebook, & ekspor PDF Word
-    └── audits/                                          9 laporan audit (TEST_SET_USAGE, MODEL_COMPARABILITY,
-                                                         REPRODUCIBILITY, CITATION, LANGUAGE, FORMATTING,
-                                                         SCIENTIFIC, UAS_COMPLIANCE, FINAL_QUALITY_REPORT)
+    └── audits/                                          10 laporan audit (termasuk CLAIM_EVIDENCE_VALIDATION.md)
 ```
 
 ---
 
-## Menjalankan Ulang Proyek (Tanpa Path Absolut Pribadi)
+## Menjalankan Ulang Proyek (Path Relatif)
 
-Seluruh skrip aktif memakai resolusi path relatif terhadap lokasi folder proyek. Dari direktori akar `UAS/output/reproducibility/` pada lingkungan **Python `3.14.5`** dengan dependensi di `requirements-lock.txt` (`30` paket terkunci):
+Dari direktori `UAS/output/reproducibility/` pada lingkungan **Python `3.14.5`** (`requirements-lock.txt`, terverifikasi di Windows 11):
 
 ```powershell
-# 1. Verifikasi dataset UCI #697 & checksum SHA-256
 python scripts\download_data.py
-
-# 2. Jalankan unit test integritas data, fitur anti-leakage, pipeline, & Wilson CI
 pytest tests\ -v
-
-# 3. Jalankan eksperimen CV 10-model + kalibrasi OOF + koefisien LogReg (Dev n=3.539)
 python scripts\run_cv.py
-
-# 4. Jalankan benchmark waktu berulang murni di Development Set (n_fit=2.831, n_pred=708)
 python scripts\run_benchmark.py
-
-# 5. Jalankan protokol penyetaraan Harmonized 5x3 Nested-CV seluruh 5 keluarga model
 python scripts\run_harmonized_nested_cv.py
-
-# 6. Jalankan verifier teknis non-bias (7 pemeriksaan otomatis)
+python scripts\audit_mlp_warnings.py
+python scripts\validate_claim_evidence.py
 python scripts\verify_reproduction.py
 ```
 
-Untuk meregenerasi figur, tabel, naskah Word/PDF, dan notebook resmi terisi dari akar workspace:
+Meregenerasi figur, tabel, naskah Word/PDF, dan *notebook* resmi dari akar workspace:
 
 ```powershell
 python UAS\output\scripts\build_uas_figures_and_tables.py

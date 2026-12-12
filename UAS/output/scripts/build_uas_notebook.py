@@ -34,42 +34,41 @@ SUMMARY_200_300 = (
     "dan 9 kategorikal nominal) dari dataset UCI `#697` (*Predict Students' Dropout and Academic "
     "Success*, *N* = 4.424). Target biner ditetapkan sebagai `Dropout` (1; 32,12%) melawan gabungan "
     "`Graduate` dan `Enrolled` (0; 67,88%). Pertanyaan riset utama menguji: (1) bagaimana perbandingan "
-    "kinerja, kalibrasi probabilitas, stabilitas validasi, dan biaya komputasi antara *baseline* "
+    "kinerja diskriminasi, kalibrasi probabilitas, kestabilan validasi, dan biaya komputasi antara *baseline* "
     "`DummyClassifier`, Regresi Logistik, pohon keputusan tunggal, ansambel pohon (*Random Forest* "
-    "dan *Gradient Boosting*), serta *Multilayer Perceptron* (*MLP*) pada protokol *Nested "
-    "Cross-Validation*; (2) apakah model nonlinier kompleks memberi peningkatan konsisten atas model "
+    "dan *Gradient Boosting*), serta *Multilayer Perceptron* (*MLP*) berprotokol *Nested "
+    "Cross-Validation*; (2) apakah model nonlinier kompleks memberi keunggulan yang konsisten atas model "
     "linear terregularisasi; dan (3) bagaimana pola kesalahan lintas keluarga model, penyensoran kanan "
     "(*right-censoring*) kelas `Enrolled`, serta ketidakpastian subkelompok memengaruhi kelayakan etis. "
-    "Risiko salah prediksi mencakup alarm palsu yang dapat menimbulkan stigmatisasi mahasiswa aktif "
-    "dan negatif palsu yang berpotensi melewatkan mahasiswa berisiko tanpa pendampingan."
+    "Risiko salah prediksi mencakup alarm palsu operasional pada mahasiswa aktif serta negatif palsu."
 )
 
 CONCLUSION_300_500 = (
     "Evaluasi komparatif bebas kebocoran waktu di atas 28 fitur terbatas akhir Semester Pertama dataset "
     "UCI `#697` (*N* = 4.424) menunjukkan bahwa peningkatan kompleksitas model nonlinier tidak "
-    "menghasilkan keunggulan prediktif yang konsisten atas model linear terregularisasi. Berdasarkan bukti "
+    "menghasilkan keunggulan yang konsisten atas model linear terregularisasi. Berdasarkan bukti "
     "utama pada *5-Fold Stratified Cross-Validation* di *Development Set* (*n* = 3.539), seluruh model "
     "pembelajar melampaui *baseline* `DummyClassifier` (*Mean CV AP* = 0,3213 ± 0,0007). Penyetelan "
     "*Nested Cross-Validation* memulihkan pohon keputusan tunggal dari *overfitting* berat (0,5164 ± "
-    "0,0213 menjadi 0,7492 ± 0,0232), sementara *Random Forest* mencatat 0,8145 ± 0,0107, *MLP* satu "
-    "lapisan tersembunyi mencatat 0,7939 ± 0,0127, dan *Gradient Boosting* mencatat *Mean CV AP* numerik "
-    "tertinggi sebesar 0,8226 ± 0,0229. Meskipun demikian, `LogisticRegression (C = 0,3)` mencapai "
-    "0,8219 ± 0,0218 (selisih berpasangan hanya +0,0008 ± 0,0133 tanpa klaim signifikansi statistik "
-    "dan kalah pada 3 dari 5 lipatan untuk *Gradient Boosting*), dengan kesenjangan *Train–CV* lebih "
-    "rapat (+0,0256 vs. +0,0555), kemiringan kalibrasi *out-of-fold* mendekati ideal (0,9817; *Brier* = "
-    "0,1198; *ECE-10* = 0,0165), waktu *single-fit Dev-only* jauh lebih cepat (0,1238 detik vs. 2,7504 "
-    "detik pada *Gradient Boosting*), serta bobot *log-odds* yang dapat dijelaskan langsung. Ekstensi "
-    "*Harmonized 5×3 Nested-CV* menghasilkan temuan selaras (`LogReg` 0,8216 ± 0,0219). Pada "
-    "perbandingan deskriptif di partisi uji historis (*n* = 885; ambang 0,50), `LogisticRegression "
-    "(C = 0,3)` mencatat *AP* 0,8328, *ROC-AUC* 0,8938, *Recall* 0,6338, *F1* 0,7171, *Precision* "
-    "0,8257, dan *Brier* 0,1161. Analisis kesalahan lintas keluarga mengungkapkan bahwa 65,79% hingga "
-    "83,33% positif palsu berasal dari mahasiswa *Enrolled* yang tersensor kanan, dan eksklusi eksploratif "
-    "*Enrolled* menaikkan *CV AP* ke kisaran 0,8753–0,9173. Karena partisi uji pernah dipakai pada "
-    "Pertemuan 11–12, ketiadaan validasi eksternal, lebar selang kepercayaan Wilson 95% pada subkelompok "
-    "kecil (mis. penerima beasiswa *n_pos* = 19), dan kekhususan data pendidikan tinggi Portugal, "
-    "model ini hanya layak sebagai prototipe skrining pendukung keputusan dengan tinjauan manusia "
-    "(*human-in-the-loop*) untuk pendampingan akademik suportif, serta menuntut analisis kesintasan "
-    "dan validasi eksternal prospektif di Indonesia pada penelitian lanjutan."
+    "0,0213 menjadi 0,7492 ± 0,0232), sementara *Random Forest* mencatat 0,8145 ± 0,0107, *MLP* (`ES`) "
+    "mencatat 0,7939 ± 0,0127, dan *Gradient Boosting* mencatat *Mean CV AP* numerik tertinggi sebesar "
+    "0,8226 ± 0,0229. Meskipun demikian, `LogisticRegression (C = 0,3)` mencapai 0,8219 ± 0,0218 dengan "
+    "selisih rata-rata hanya +0,0008 ± 0,0133 relatif kecil terhadap variasi antar-lipatan (`GB` unggul "
+    "pada 2 dari 5 lipatan dan `LogReg` pada 3 dari 5 lipatan); tanpa uji inferensial formal karena "
+    "lipatan validasi silang tidak saling bebas, keunggulan statistik tidak disimpulkan. Kedua model "
+    "memiliki kualitas kalibrasi *out-of-fold* yang berimbang (*GB Brier* 0,1194 dan *ECE-10* 0,0121 vs. "
+    "`LogReg` *slope* 0,9817 dan *intercept* -0,0128), namun Regresi Logistik memiliki kesenjangan "
+    "*Train–CV* terendah (+0,0256), *fit Dev-only* jauh lebih cepat (0,1238 detik vs. 2,7504 detik pada "
+    "*GB*), serta bobot *log-odds*. Keseragaman protokol *5×3 Nested-CV* (dengan anggaran kandidat yang "
+    "berbeda antarkeluarga) memilih `C = 0,3` pada 4 dari 5 lipatan (`0,8216 ± 0,0219`), sedangkan `MLP` "
+    "tanpa *early stopping* memicu `ConvergenceWarning` pada `max_iter = 300` dan *overfit* (*Train AP* "
+    "0,9955; *CV AP* 0,7898 ± 0,0195). Pada perbandingan deskriptif di partisi uji historis (*n* = 885; "
+    "ambang evaluasi 0,50 yang belum dikalibrasi untuk kuota konseling), `LogReg` mencatat *AP* 0,8328 "
+    "dan *Brier* 0,1161, dengan 65,79%–83,33% positif palsu berasal dari mahasiswa *Enrolled* tersensor "
+    "kanan. Karena riwayat pemakaian partisi uji sejak P11–P12, ketiadaan validasi eksternal, dan "
+    "ketidakpastian Wilson 95% subkelompok kecil (`Beasiswa n_pos = 19`), model hanya layak sebagai "
+    "prototipe skrining pendukung keputusan (`human-in-the-loop`), dan menuntut analisis kesintasan "
+    "serta validasi eksternal di Indonesia."
 )
 
 
@@ -84,13 +83,17 @@ def build_notebook_cells():
     cells.append(md(
         "# UAS Individu Pembelajaran Mesin\n"
         "## Artikel Ilmiah dan Artefak Reproducibility\n\n"
-        "Notebook ini merupakan artefak pendukung resmi artikel UAS. Seluruh tabel, grafik, metrik, dan klaim pada "
-        "artikel ilmiah ditautkan ke eksekusi programatis di atas dataset UCI `#697` serta artefak tervalidasi di `UAS/output/`.\n\n"
-        "**Ketentuan utama yang dipenuhi dan diaudit:**\n"
-        "- Dikerjakan secara individu menggunakan data publik legal (`UCI ID #697`, lisensi `CC BY 4.0`).\n"
-        "- Bebas data pribadi (PII), token, kata sandi, maupun kredensial.\n"
+        "Notebook ini merupakan artefak pelaporan dan verifikasi resmi artikel UAS di atas dataset UCI `#697` serta keluaran skrip reproduksibilitas di `UAS/output/`. Sebagian eksperimen berdurasi panjang (penyetelan penuh *Nested-CV*, protokol keseragaman *5×3 Nested-CV*, audit warning *MLP*, dan *benchmark* 5 ulangan) dieksekusi oleh skrip eksternal terstruktur dan hasilnya diverifikasi silang di dalam notebook ini:\n\n"
+        "```powershell\n"
+        "# Satu blok perintah untuk meregenerasi seluruh tabel CSV & audit dari awal:\n"
+        "cd UAS/output/reproducibility\n"
+        "python scripts/run_cv.py; python scripts/run_benchmark.py; python scripts/run_harmonized_nested_cv.py; python scripts/audit_mlp_warnings.py; python scripts/validate_claim_evidence.py; python scripts/verify_reproduction.py\n"
+        "```\n\n"
+        "**Ketentuan utama yang dipenuhi dan diungkapkan secara jujur:**\n"
+        "- Dikerjakan menggunakan data publik legal (`UCI ID #697`, lisensi `CC BY 4.0`) tanpa data pribadi (PII) maupun kredensial.\n"
         "- Seluruh prapemrosesan dibungkus di dalam `Pipeline(ColumnTransformer)` tanpa *data leakage* fitur Semester Kedua.\n"
-        "- Riwayat penggunaan partisi uji historis (`n = 885`, dipakai sejak P11–P12) diungkapkan secara jujur sebagai perbandingan deskriptif historis, sementara pemilihan model bertumpu pada *5-Fold Stratified CV* di *Development Set* (`n = 3.539`)."
+        "- Peringatan konvergensi (`ConvergenceWarning`) tidak disembunyikan secara global; audit konvergensi *MLP* ditampilkan eksplisit.\n"
+        "- Riwayat penggunaan partisi uji historis (`n = 885`, dipakai sejak P11–P12) diungkapkan sebagai perbandingan deskriptif historis, sementara pemilihan model bertumpu pada *5-Fold Stratified CV* di *Development Set* (`n = 3.539`)."
     ))
 
     cells.append(md(
@@ -129,6 +132,7 @@ import pandas as pd
 import scipy
 import sklearn
 
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
@@ -192,8 +196,7 @@ from src.evaluation import compute_binary_metrics, manual_verify_confusion_metri
 from src.models import get_base_candidates
 from src.preprocessing import build_preprocessor, validate_feature_columns
 
-warnings.filterwarnings("ignore", category=UserWarning)
-np.random.seed(SEED)
+np.random.seed(SEED)  # Catatan: warning tidak disembunyikan agar ConvergenceWarning tetap tercatat transparan
 
 VERSIONS = {
     "python": sys.version.split()[0],
@@ -323,27 +326,32 @@ print("Skema CV utama:", CV)
 """))
 
     cells.append(md(
-        "## 9. Validasi dan perbandingan model\n\n"
-        "Sel di bawah memverifikasi langsung eksekusi *5-Fold Stratified CV* pada *Development Set* untuk model non-grid serta mencocokkannya dengan hasil lengkap 10 konfigurasi pada `experiments/final/cv_10_models_summary.csv`, termasuk selisih berpasangan per lipatan, celah *Train–CV*, dan *benchmark* waktu komputasi berulang murni di atas sub-split *Development Set* (`n_fit=2.831, n_pred=708`, nol akses ke `X_test`)."
+        "## 9. Validasi dan perbandingan model (eksekusi langsung & rekonsiliasi skrip)\n\n"
+        "Sel di bawah **menjalankan langsung secara *live*** *5-Fold Stratified CV* pada *Development Set* untuk 7 model non-grid (sambil merekam `ConvergenceWarning` tanpa penindasan), lalu mencocokkannya dengan hasil lengkap 10 konfigurasi dari `reproducibility/scripts/run_cv.py` (`experiments/final/cv_10_models_summary.csv`) serta *benchmark* waktu murni di *Development Set* (`run_benchmark.py`, `n_fit=2.831, n_pred=708`, nol akses `X_test`)."
     ))
 
     cells.append(code("""
-# Verifikasi live CV pada 7 model non-grid (memastikan notebook benar-benar menjalankan Pipeline CV)
+# Verifikasi live CV pada 7 model non-grid beserta pelacakan ConvergenceWarning
 live_rows = []
 for m_name, pipe in MODELS_FAST.items():
-    res = cross_validate(
-        clone(pipe), X_train, y_train, cv=CV,
-        scoring={"ap": "average_precision", "roc": "roc_auc"},
-        return_train_score=True, n_jobs=1
-    )
+    with warnings.catch_warnings(record=True) as cw:
+        warnings.simplefilter("always", ConvergenceWarning)
+        res = cross_validate(
+            clone(pipe), X_train, y_train, cv=CV,
+            scoring={"ap": "average_precision", "roc": "roc_auc"},
+            return_train_score=True, n_jobs=1
+        )
+    conv_n = sum(1 for w in cw if issubclass(w.category, ConvergenceWarning))
     live_rows.append({
         "model": m_name,
         "live_train_ap": float(res["train_ap"].mean()),
         "live_cv_ap": float(res["test_ap"].mean()),
         "live_sd_ap": float(res["test_ap"].std(ddof=1)),
         "live_roc_auc": float(res["test_roc"].mean()),
+        "live_conv_warnings": conv_n,
     })
 live_df = pd.DataFrame(live_rows)
+display(live_df.round(4))
 
 cv_sum_full = pd.read_csv(EXP_FINAL / "cv_10_models_summary.csv")
 cv_folds_full = pd.read_csv(EXP_FINAL / "cv_10_models_per_fold.csv")
@@ -373,17 +381,21 @@ plt.show()
 """))
 
     cells.append(md(
-        "## 10. Tuning hyperparameter, kalibrasi OOF, dan interpretabilitas\n\n"
-        "- **Pembedaan Status Tuning:** Pada protokol utama 10-model, `DummyClassifier`, `LogisticRegression (C=1,0)`, `DecisionTree (default)`, `RandomForest (default)`, dan `GradientBoosting (default)` merupakan model tanpa penyetelan; `LogisticRegression (C=0,3)` dan `MLPClassifier` memakai parameter tetap historis P12/P13; sedangkan `DecisionTree (Nested-CV)` (24 kombinasi), `RandomForest (Nested-CV)` (18 kombinasi), dan `GradientBoosting (Nested-CV)` (24 kombinasi) menjalani penyetelan `GridSearchCV` 3-lipatan di dalam setiap lipatan latih luar.\n"
-        "- **Harmonized 5×3 Nested-CV (`experiments/harmonized_nested_cv/`):** Seluruh 5 keluarga algoritma disetarakan melalui `5×3 Nested-CV` (`LogisticRegression` mencari `C` 6 nilai dan memilih `C=0,3` pada 4/5 lipatan dengan `Mean CV AP = 0,8216 ± 0,0219`; `MLP no-ES` mencari arsitektur/alpha 8 kombinasi tanpa kebocoran *early-stopping preprocessing*, mencapai `0,7898 ± 0,0195` disertai `ConvergenceWarning` di `max_iter=300` dan *overfitting* `Train AP = 0,9955`).\n"
-        "- **Pemilihan Model Utama di Development Set:** Mengacu pada `decision_log/FINAL_MODEL_SELECTION.md`, `LogisticRegression (C=0,3)` dipilih sebagai model acuan bukan karena menjuarai AP CV (`GradientBoosting` lebih tinggi +0,0008 poin AP), melainkan karena selisih sangat kecil tanpa uji signifikansi statistik, kalibrasi OOF mendekati ideal, kesenjangan *Train–CV* terendah (`+0,0256`), kecepatan `22,2×` lebih cepat dari GB pada *Dev-only benchmark*, dan keterjelasan *log-odds*."
+        "## 10. Tuning hyperparameter, kalibrasi OOF, audit konvergensi MLP, dan interpretabilitas\n\n"
+        "- **Pembedaan Status Tuning:** Pada protokol utama 10-model, `DummyClassifier`, `LogisticRegression (C=1,0)`, `DecisionTree (default)`, `RandomForest (default)`, dan `GradientBoosting (default)` tanpa penyetelan; `LogisticRegression (C=0,3)` berasal dari riwayat eksplorasi P12 (melibatkan partisi uji historis, sehingga tidak diklaim independen sejak awal) dan `MLPClassifier (ES)` memakai parameter tetap P13; sedangkan tiga model pohon (`Nested-CV`) menjalani `GridSearchCV` 3-lipatan dalam.\n"
+        "- **Keseragaman Protokol *5×3 Nested-CV* (`run_harmonized_nested_cv.py`):** Menyamakan `outer 5-fold`, `inner 3-fold`, *Pipeline*, dan metrik *AP*, tetapi **tidak** menyamakan jumlah kandidat (`6` vs `24` vs `18` vs `24` vs `8` kandidat). `LogisticRegression` memilih `C=0,3` pada 4/5 lipatan di *Development Set* (`0,8216 ± 0,0219`), sedangkan `MLP (no-ES)` memicu `ConvergenceWarning` di `max_iter=300` dan *overfit* (`Train AP = 0,9955`; `CV AP = 0,7898 ± 0,0195`; tidak diklaim optimal).\n"
+        "- **Kalibrasi Berimbang & Pemilihan Model (`decision_log/FINAL_MODEL_SELECTION.md`):** `GradientBoosting` sedikit lebih rendah pada *Brier Score* (`0,1194` vs `0,1198`) dan *ECE-10* (`0,0121` vs `0,0165`), sedangkan `LogisticRegression (C=0,3)` lebih dekat ke nilai ideal pada *slope* (`0,9817` vs `1,0682`) dan *intercept* (`-0,0128` vs `+0,0527`). `LogisticRegression (C=0,3)` dipertahankan sebagai acuan karena kompromi *AP* (`+0,0008` tanpa uji inferensial formal), kestabilan gap (`+0,0256`), kecepatan `22,2×`, dan keterjelasan *log-odds*."
     ))
 
     cells.append(code("""
 harm_sum = pd.read_csv(EXP_HARM / "harmonized_cv_summary.csv")
 harm_folds = pd.read_csv(EXP_HARM / "harmonized_cv_per_fold.csv")
-print("Ringkasan Harmonized 5x3 Nested-CV (Development Set):")
+print("Ringkasan Keseragaman Protokol 5x3 Nested-CV (Development Set, anggaran kandidat tidak sama):")
 display(harm_sum[["model", "mean_train_ap", "mean_cv_ap", "sd_cv_ap", "mean_cv_roc_auc", "mean_cv_brier"]].round(4))
+
+print("\\nAudit Konvergensi & Warning MLP (reproducibility/scripts/audit_mlp_warnings.py):")
+mlp_audit = pd.read_csv(EXP_HARM / "mlp_convergence_audit.csv")
+display(mlp_audit[mlp_audit["eval_level"] == "outer_fold"][["model", "fold", "warning_count", "warning_types", "best_estimator_converged", "best_estimator_n_iter", "best_estimator_max_iter", "train_ap", "val_ap", "val_brier"]].round(4))
 
 print("\\nParameter Terpilih per Outer Fold pada Harmonized Nested-CV:")
 display(harm_folds[harm_folds["model"] != "DummyClassifier (prior)"][["model", "fold", "konfigurasi", "inner_best_score_ap", "val_ap"]].round(4))
@@ -433,7 +445,7 @@ plt.show()
 
     cells.append(md(
         "## 12. Analisis kesalahan, audit subkelompok, dan sensitivitas\n\n"
-        "Menampilkan 4 studi kasus anonim lintas lima keluarga model (hanya berdasarkan fitur yang benar-benar terekam di dataset, tanpa mengarang penyebab putus studi), audit 11 subkelompok demografis + 2 kelas negatif dengan selang kepercayaan Wilson 95%, serta analisis sensitivitas eksploratif tanpa kelas `Enrolled`."
+        "Menampilkan 4 studi kasus anonim lintas lima keluarga model secara faktual (hanya berdasar fitur yang terekam; tanpa menebak penyebab putus studi `#801` maupun mengklaim pemulihan pasca-Sem. 1 pada `#117`, dan memaknai `#535` sebagai *False Positive* definisi target operasional di bawah *right-censoring*), audit 11 subkelompok demografis + 2 kelas negatif dengan 95% Wilson CI, serta analisis sensitivitas eksploratif tanpa kelas `Enrolled`."
     ))
 
     cells.append(code("""
@@ -506,17 +518,15 @@ display(claim_df[["Claim ID", "Article Section", "Claim Text", "Evidence File", 
     ))
 
     cells.append(md(
-        "## 18. Checklist pengumpulan final (pelaporan jujur)\n\n"
-        "- [x] Identitas penulis (NIM `241730042`) dan sumber data UCI `#697` lengkap (`CC BY 4.0`, DOI `10.24432/C5MC89`).\n"
-        "- [x] Notebook berjalan berurutan dari kernel bersih tanpa error dan tanpa penanda tugas yang belum selesai.\n"
-        "- [x] Tidak ada data pribadi (PII), token, kata sandi, atau kredensial.\n"
-        "- [x] Split 80/20 dan pembatasan 28 fitur akhir Semester Pertama mencegah kebocoran Semester Kedua.\n"
-        "- [ ] **Penyimpangan historis (`PARTIAL`):** Partisi *Test Set* (`n = 885`) pernah dipakai pada P11–P12 sehingga tidak dapat dipulihkan menjadi *blind test* murni; seluruh tuning dan *benchmark* waktu (`Dev-only`) kini terisolasi di *Development Set*, tetapi evaluasi `n = 885` tetap dilabeli jujur sebagai perbandingan deskriptif historis.\n"
-        "- [x] Seluruh *preprocessing* (`ColumnTransformer`) berada di dalam `Pipeline`.\n"
-        "- [x] Satu *baseline* dan empat keluarga algoritma (`LogReg`, `DT`, `RF`, `GB`, `MLP`) dibandingkan di atas data, lipatan, dan metrik (`AP`) yang sama, dilengkapi protokol *Harmonized 5×3 Nested-CV*.\n"
-        "- [x] Skor per lipatan, rata-rata ± SD, analisis kesalahan, audit subkelompok Wilson 95% CI, kalibrasi OOF, interpretabilitas koefisien, dan *Model Card* lengkap.\n"
-        "- [x] Setiap klaim artikel dipetakan ke berkas bukti di `04_CLAIM_EVIDENCE_MATRIX.csv`, bantuan AI dicatat, dan status naskah dilaporkan jujur (*Not submitted*).\n"
-        "- [ ] `[PERLU VERIFIKASI PENULIS]` Penulis mengonfirmasi peninjauan akhir seluruh baris kode, naskah, dan persetujuan pengumpulan.\n\n"
+        "## 18. Checklist pengumpulan final (pelaporan jujur sesuai `UAS_COMPLIANCE_AUDIT.md`)\n\n"
+        "- [ ] **`UAS-01` (`PARTIAL` — menunggu konfirmasi penulis):** Identitas mahasiswa lengkap (`NIM 241730042`), namun pernyataan integritas pribadi & kepengarangan pada `REMAINING_AUTHOR_ACTIONS.md` wajib dikonfirmasi langsung oleh mahasiswa.\n"
+        "- [x] **`UAS-02` (`PASS`):** Dataset publik legal UCI `#697` (`CC BY 4.0`, DOI `10.24432/C5MC89`), bebas PII, token, kata sandi, dan kredensial.\n"
+        "- [x] **`UAS-03` (`PASS`):** Notebook berjalan berurutan dari kernel bersih tanpa penindasan warning global, 0 error, dan 0 penanda tugas tertunda.\n"
+        "- [x] **`UAS-04` (`PASS`):** Split 80/20, pembatasan 28 fitur akhir Semester Pertama, dan enkapsulasi `Pipeline(ColumnTransformer)` mencegah kebocoran Semester Kedua.\n"
+        "- [ ] **`UAS-05` (`PARTIAL` — penyimpangan historis):** Partisi *Test Set* (`n = 885`) pernah dievaluasi pada P11–P12 sehingga bukan *blind test* murni; seluruh pemilihan model/tuning/timing diisolasi di *Development Set*, dan hasil `n = 885` disajikan deskriptif.\n"
+        "- [ ] **`UAS-06` (`PARTIAL` — keterbatasan perbandingan & MLP):** Protokol *5×3 Nested-CV* menyamakan skema validasi dan metrik, tetapi anggaran kandidat berbeda (`6..24`) dan `MLP no-ES` tidak konvergen dalam `max_iter = 300`; reproduksibilitas lolos `pytest` & `verify_reproduction.py`.\n"
+        "- [x] **`UAS-07` & `UAS-08` (`PASS`):** Analisis kesalahan faktual, audit subkelompok Wilson 95% CI, sensitivitas eksploratif, *Model Card*, `04_CLAIM_EVIDENCE_MATRIX.csv` tervalidasi otomatis, serta naskah 15 halaman sesuai `Template.docx` lengkap.\n"
+        "- [ ] **`UAS-09` (`PARTIAL` — menunggu konfirmasi kontribusi):** Pengungkapan AI (`Antigravity` & `ChatGPT`) lengkap, tetapi konfirmasi final kontribusi tunggal harus ditandatangani/disetujui penulis pada `REMAINING_AUTHOR_ACTIONS.md`.\n\n"
         "**Berkas notebook resmi:** `UAS/05_UAS_Notebook_Artikel_Ilmiah_Pembelajaran_Mesin.ipynb`"
     ))
 

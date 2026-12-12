@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import math
 import time
+import warnings
 from typing import Any
 
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -127,8 +129,14 @@ def evaluate_models_cv(
             X_va_f, y_va_f = X_dev.iloc[va_idx], y_dev[va_idx]
 
             t0_fit = time.perf_counter()
-            est.fit(X_tr_f, y_tr_f)
+            with warnings.catch_warnings(record=True) as caught_warnings:
+                warnings.simplefilter("always", ConvergenceWarning)
+                est.fit(X_tr_f, y_tr_f)
             fit_time = time.perf_counter() - t0_fit
+            conv_msgs = [str(w.message) for w in caught_warnings if issubclass(w.category, ConvergenceWarning)]
+            for w in caught_warnings:
+                if not issubclass(w.category, ConvergenceWarning):
+                    warnings.warn(w.message, w.category)
 
             t0_pred = time.perf_counter()
             prob_va = est.predict_proba(X_va_f)[:, 1]
@@ -175,6 +183,8 @@ def evaluate_models_cv(
                 "refit_time_sec": refit_sec,
                 "fit_time_sec": float(fit_time),
                 "predict_time_sec": float(pred_time),
+                "convergence_warning_count": len(conv_msgs),
+                "convergence_warning_sample": conv_msgs[0] if conv_msgs else "",
             })
 
     df_folds = pd.DataFrame(fold_rows)
