@@ -1,0 +1,477 @@
+File,Metrik,Hasil Workspace,Hasil Clean Room,Selisih
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_train_ap,0.3212771934,0.3212771934,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_ap,0.3212771398,0.3212771398,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: sd_cv_ap,0.0007152011,0.0007152011,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: gap_train_cv_ap,5.36e-08,5.36e-08,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_roc_auc,0.5,0.5,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: sd_cv_roc_auc,0,0,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_f1,0,0,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: sd_cv_f1,0,0,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_recall,0,0,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_precision,0,0,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_specificity,1,1,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_accuracy,0.6787228602,0.6787228602,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_balanced_acc,0.5,0.5,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: mean_cv_brier,0.2180583695,0.2180583695,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DummyClassifier (prior) :: sd_cv_brier,0.0002557034,0.0002557034,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_train_ap",0.8535028761,0.8535028761,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_ap",0.8220245803,0.8220245803,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: sd_cv_ap",0.0233300696,0.0233300696,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: gap_train_cv_ap",0.0314782959,0.0314782959,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_roc_auc",0.8782193462,0.8782193462,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: sd_cv_roc_auc",0.0169273128,0.0169273128,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_f1",0.7091774454,0.7091774454,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: sd_cv_f1",0.015600782,0.015600782,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_recall",0.6420125203,0.6420125203,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_precision",0.7930338597,0.7930338597,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_specificity",0.9200744976,0.9200744976,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_accuracy",0.830744612,0.830744612,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_balanced_acc",0.7810435089,0.7810435089,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: mean_cv_brier",0.1204986839,0.1204986839,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=1.0, default) :: sd_cv_brier",0.008526898,0.008526898,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_train_ap",0.8475060933,0.8475060933,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_ap",0.8218701901,0.8218701901,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: sd_cv_ap",0.0218372039,0.0218372039,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: gap_train_cv_ap",0.0256359032,0.0256359032,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_roc_auc",0.8791646008,0.8791646008,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: sd_cv_roc_auc",0.0156251693,0.0156251693,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_f1",0.7136743893,0.7136743893,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: sd_cv_f1",0.0191332327,0.0191332327,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_recall",0.6402426772,0.6402426772,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_precision",0.807157871,0.807157871,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_specificity",0.9271500347,0.9271500347,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_accuracy",0.8349815006,0.8349815006,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_balanced_acc",0.7836963559,0.7836963559,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_brier",0.1198329928,0.1198329928,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=LogisticRegression (C=0.3, P12) :: sd_cv_brier",0.0069347338,0.0069347338,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_train_ap,1,1,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_ap,0.5164099637,0.5164099637,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: sd_cv_ap,0.0212957879,0.0212957879,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: gap_train_cv_ap,0.4835900363,0.4835900363,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_roc_auc,0.7251917867,0.7251917867,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: sd_cv_roc_auc,0.0195908272,0.0195908272,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_f1,0.6260798115,0.6260798115,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: sd_cv_f1,0.0282950608,0.0282950608,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_recall,0.6164889095,0.6164889095,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_precision,0.6376727954,0.6376727954,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_specificity,0.8338946639,0.8338946639,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_accuracy,0.7640555702,0.7640555702,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_balanced_acc,0.7251917867,0.7251917867,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: mean_cv_brier,0.2359444298,0.2359444298,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (default) :: sd_cv_brier,0.0127994504,0.0127994504,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_train_ap,0.8294856214,0.8294856214,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_ap,0.7491820476,0.7491820476,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: sd_cv_ap,0.0231564399,0.0231564399,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: gap_train_cv_ap,0.0803035738,0.0803035738,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_roc_auc,0.8333619628,0.8333619628,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: sd_cv_roc_auc,0.0202382303,0.0202382303,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_f1,0.6819221959,0.6819221959,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: sd_cv_f1,0.0149835831,0.0149835831,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_recall,0.6262075895,0.6262075895,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_precision,0.7495633186,0.7495633186,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_specificity,0.900500693,0.900500693,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_accuracy,0.8123766372,0.8123766372,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_balanced_acc,0.7633541412,0.7633541412,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_brier,0.1413776815,0.1413776815,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,model=DecisionTree (tuned Nested-CV) :: sd_cv_brier,0.0082235815,0.0082235815,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_train_ap",0.8348244733,0.8348244733,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_ap",0.7939054989,0.7939054989,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: sd_cv_ap",0.0127372765,0.0127372765,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: gap_train_cv_ap",0.0409189744,0.0409189744,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_roc_auc",0.8632217501,0.8632217501,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: sd_cv_roc_auc",0.012974179,0.012974179,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_f1",0.6706108644,0.6706108644,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: sd_cv_f1",0.0101777304,0.0101777304,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_recall",0.5787155112,0.5787155112,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_precision",0.7988450472,0.7988450472,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_specificity",0.9300710326,0.9300710326,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_accuracy",0.8171844908,0.8171844908,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_balanced_acc",0.7543932719,0.7543932719,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_brier",0.1302961138,0.1302961138,0.000e+00
+outputs/tables/04_cv_model_comparison_summary.csv,"model=MLPClassifier ((32,) ReLU, ES) :: sd_cv_brier",0.0044571453,0.0044571453,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: ap,0.3209039548,0.3209039548,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: roc_auc,0.5,0.5,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: precision,0,0,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: recall,0,0,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: specificity,1,1,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: fpr,0,0,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: f1,0,0,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: accuracy,0.6790960452,0.6790960452,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: balanced_accuracy,0.5,0.5,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: brier,0.2179247459,0.2179247459,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: tp,0,0,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: fp,0,0,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: tn,601,601,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: fn,284,284,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,model=DummyClassifier (prior) :: n,885,885,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: ap",0.8328422575,0.8328422575,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: roc_auc",0.893838907,0.893838907,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: precision",0.8256880734,0.8256880734,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: recall",0.6338028169,0.6338028169,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: specificity",0.9367720466,0.9367720466,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: fpr",0.0632279534,0.0632279534,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: f1",0.7171314741,0.7171314741,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: accuracy",0.8395480226,0.8395480226,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: balanced_accuracy",0.7852874317,0.7852874317,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: brier",0.1161269926,0.1161269926,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: tp",180,180,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: fp",38,38,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: tn",563,563,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: fn",104,104,0.000e+00
+outputs/tables/06_final_test_evaluation_p14.csv,"model=LogisticRegression (C=0.3, P12) :: n",885,885,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_train_ap,0.3915289224,0.3915289224,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_cv_ap,0.3915288741,0.3915288741,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: sd_cv_ap,0.0008646371,0.0008646371,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_cv_roc_auc,0.5,0.5,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: sd_cv_roc_auc,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_cv_precision,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_cv_recall,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_cv_f1,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: mean_cv_brier,0.2382343514,0.2382343514,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: test_ap_eksploratif,0.391184573,0.391184573,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: test_roc_auc_eksploratif,0.5,0.5,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: test_precision_eksploratif,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: test_recall_eksploratif,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: test_f1_eksploratif,0,0,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DummyClassifier (prior) :: test_brier_eksploratif,0.2381593214,0.2381593214,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_train_ap",0.9274281032,0.9274281032,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_ap",0.9109473217,0.9109473217,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: sd_cv_ap",0.0127974508,0.0127974508,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_roc_auc",0.9191151955,0.9191151955,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: sd_cv_roc_auc",0.0097567886,0.0097567886,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_precision",0.8753873955,0.8753873955,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_recall",0.7695571528,0.7695571528,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_f1",0.8189391312,0.8189391312,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: mean_cv_brier",0.0993073813,0.0993073813,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: test_ap_eksploratif",0.9182809383,0.9182809383,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: test_roc_auc_eksploratif",0.9338314958,0.9338314958,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: test_precision_eksploratif",0.8821138211,0.8821138211,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: test_recall_eksploratif",0.764084507,0.764084507,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: test_f1_eksploratif",0.8188679245,0.8188679245,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=LogisticRegression (C=0.3, P12) :: test_brier_eksploratif",0.0944983444,0.0944983444,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_train_ap,0.9110052707,0.9110052707,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_ap,0.8753193753,0.8753193753,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: sd_cv_ap,0.0172791016,0.0172791016,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_roc_auc,0.887923456,0.887923456,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: sd_cv_roc_auc,0.0112331962,0.0112331962,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_precision,0.8532566327,0.8532566327,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_recall,0.7510820002,0.7510820002,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_f1,0.798849721,0.798849721,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: mean_cv_brier,0.1160269697,0.1160269697,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: test_ap_eksploratif,0.874720099,0.874720099,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: test_roc_auc_eksploratif,0.8950234211,0.8950234211,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: test_precision_eksploratif,0.8623481781,0.8623481781,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: test_recall_eksploratif,0.75,0.75,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: test_f1_eksploratif,0.802259887,0.802259887,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,model=DecisionTree (tuned Nested-CV) :: test_brier_eksploratif,0.1129932821,0.1129932821,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_train_ap",0.9408512985,0.9408512985,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_ap",0.9038543612,0.9038543612,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: sd_cv_ap",0.0130704132,0.0130704132,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_roc_auc",0.913636889,0.913636889,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: sd_cv_roc_auc",0.0083591049,0.0083591049,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_precision",0.8626327381,0.8626327381,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_recall",0.7616315017,0.7616315017,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_f1",0.8088926077,0.8088926077,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: mean_cv_brier",0.1044642893,0.1044642893,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: test_ap_eksploratif",0.907603158,0.907603158,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: test_roc_auc_eksploratif",0.9272194251,0.9272194251,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: test_precision_eksploratif",0.8537549407,0.8537549407,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: test_recall_eksploratif",0.7605633803,0.7605633803,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: test_f1_eksploratif",0.8044692737,0.8044692737,0.000e+00
+outputs/tables/10_sensitivity_no_enrolled.csv,"model=MLPClassifier ((32,) ReLU, ES) :: test_brier_eksploratif",0.0999094756,0.0999094756,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: n_total,570,570,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: n_positive,139,139,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: n_negative,431,431,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: TP,77,77,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: FP,22,22,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: TN,409,409,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: FN,62,62,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: ap,0.756692045,0.756692045,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: roc_auc,0.8762957152,0.8762957152,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: precision,0.7777777778,0.7777777778,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: recall,0.5539568345,0.5539568345,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: recall_ci_lower,0.4709760059,0.4709760059,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: recall_ci_upper,0.6340355231,0.6340355231,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: specificity,0.9489559165,0.9489559165,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: fpr,0.0510440835,0.0510440835,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: fpr_ci_lower,0.0339473611,0.0339473611,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: fpr_ci_upper,0.0760731024,0.0760731024,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: f1,0.6470588235,0.6470588235,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=0 (Perempuan) :: brier,0.1089758706,0.1089758706,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: n_total,315,315,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: n_positive,145,145,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: n_negative,170,170,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: TP,103,103,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: FP,16,16,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: TN,154,154,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: FN,42,42,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: ap,0.8946964734,0.8946964734,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: roc_auc,0.9002839757,0.9002839757,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: precision,0.8655462185,0.8655462185,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: recall,0.7103448276,0.7103448276,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: recall_ci_lower,0.6318419704,0.6318419704,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: recall_ci_upper,0.7779900783,0.7779900783,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: specificity,0.9058823529,0.9058823529,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: fpr,0.0941176471,0.0941176471,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: fpr_ci_lower,0.0587643589,0.0587643589,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: fpr_ci_upper,0.1474088927,0.1474088927,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: f1,0.7803030303,0.7803030303,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Gender | subgroup_value=1 (Laki-laki) :: brier,0.1290671182,0.1290671182,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: n_total,680,680,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: n_positive,265,265,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: n_negative,415,415,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: TP,174,174,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: FP,35,35,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: TN,380,380,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: FN,91,91,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: ap,0.8546192246,0.8546192246,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: roc_auc,0.8823096158,0.8823096158,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: precision,0.8325358852,0.8325358852,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: recall,0.6566037736,0.6566037736,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: recall_ci_lower,0.5975610617,0.5975610617,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: recall_ci_upper,0.7111710823,0.7111710823,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: specificity,0.9156626506,0.9156626506,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: fpr,0.0843373494,0.0843373494,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: fpr_ci_lower,0.0612645506,0.0612645506,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: fpr_ci_upper,0.1150347561,0.1150347561,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: f1,0.7341772152,0.7341772152,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=0 (Tidak) :: brier,0.1308133514,0.1308133514,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: n_total,205,205,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: n_positive,19,19,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: n_negative,186,186,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: TP,6,6,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: FP,3,3,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: TN,183,183,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: FN,13,13,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: ap,0.4830815781,0.4830815781,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: roc_auc,0.8650254669,0.8650254669,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: precision,0.6666666667,0.6666666667,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: recall,0.3157894737,0.3157894737,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: recall_ci_lower,0.1536437909,0.1536437909,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: recall_ci_upper,0.5398959232,0.5398959232,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: specificity,0.9838709677,0.9838709677,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: fpr,0.0161290323,0.0161290323,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: fpr_ci_lower,0.0055002292,0.0055002292,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: fpr_ci_upper,0.0463401795,0.0463401795,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: f1,0.4285714286,0.4285714286,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Scholarship holder | subgroup_value=1 (Ya) :: brier,0.0674112659,0.0674112659,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: n_total,180,180,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: n_positive,58,58,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: n_negative,122,122,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: TP,38,38,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: FP,6,6,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: TN,116,116,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: FN,20,20,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: ap,0.8011056893,0.8011056893,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: roc_auc,0.8636235161,0.8636235161,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: precision,0.8636363636,0.8636363636,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: recall,0.6551724138,0.6551724138,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: recall_ci_lower,0.5266777657,0.5266777657,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: recall_ci_upper,0.7643891067,0.7643891067,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: specificity,0.9508196721,0.9508196721,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: fpr,0.0491803279,0.0491803279,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: fpr_ci_lower,0.0227321702,0.0227321702,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: fpr_ci_upper,0.1031520891,0.1031520891,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: f1,0.7450980392,0.7450980392,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=21-25 tahun :: brier,0.1272490281,0.1272490281,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: n_total,490,490,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: n_positive,107,107,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: n_negative,383,383,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: TP,54,54,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: FP,16,16,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: TN,367,367,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: FN,53,53,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: ap,0.7401760358,0.7401760358,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: roc_auc,0.8775286108,0.8775286108,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: precision,0.7714285714,0.7714285714,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: recall,0.5046728972,0.5046728972,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: recall_ci_lower,0.411432599,0.411432599,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: recall_ci_upper,0.597589296,0.597589296,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: specificity,0.9582245431,0.9582245431,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: fpr,0.0417754569,0.0417754569,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: fpr_ci_lower,0.025875377,0.025875377,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: fpr_ci_upper,0.066776168,0.066776168,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: f1,0.6101694915,0.6101694915,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=<=20 tahun :: brier,0.1026916544,0.1026916544,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: n_total,215,215,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: n_positive,119,119,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: n_negative,96,96,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: TP,88,88,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: FP,16,16,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: TN,80,80,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: FN,31,31,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: ap,0.9115430246,0.9115430246,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: roc_auc,0.8907563025,0.8907563025,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: precision,0.8461538462,0.8461538462,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: recall,0.7394957983,0.7394957983,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: recall_ci_lower,0.6540299347,0.6540299347,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: recall_ci_upper,0.8099827898,0.8099827898,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: specificity,0.8333333333,0.8333333333,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: fpr,0.1666666667,0.1666666667,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: fpr_ci_lower,0.1052738237,0.1052738237,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: fpr_ci_upper,0.2537099015,0.2537099015,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: f1,0.7892376682,0.7892376682,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Kelompok Usia | subgroup_value=>25 tahun :: brier,0.1374355943,0.1374355943,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: n_total,401,401,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: n_positive,149,149,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: n_negative,252,252,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: TP,103,103,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: FP,18,18,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: TN,234,234,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: FN,46,46,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: ap,0.8798840005,0.8798840005,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: roc_auc,0.9144295302,0.9144295302,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: precision,0.8512396694,0.8512396694,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: recall,0.6912751678,0.6912751678,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: recall_ci_lower,0.6130717323,0.6130717323,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: recall_ci_upper,0.7598637294,0.7598637294,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: specificity,0.9285714286,0.9285714286,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: fpr,0.0714285714,0.0714285714,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: fpr_ci_lower,0.0456563989,0.0456563989,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: fpr_ci_upper,0.1100707417,0.1100707417,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: f1,0.762962963,0.762962963,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=0 (Tidak) :: brier,0.1125023347,0.1125023347,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: n_total,484,484,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: n_positive,135,135,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: n_negative,349,349,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: TP,77,77,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: FP,20,20,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: TN,329,329,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: FN,58,58,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: ap,0.7752096815,0.7752096815,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: roc_auc,0.8694895469,0.8694895469,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: precision,0.793814433,0.793814433,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: recall,0.5703703704,0.5703703704,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: recall_ci_lower,0.486059737,0.486059737,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: recall_ci_upper,0.6507869957,0.6507869957,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: specificity,0.9426934097,0.9426934097,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: fpr,0.0573065903,0.0573065903,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: fpr_ci_lower,0.0374001011,0.0374001011,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: fpr_ci_upper,0.086852471,0.086852471,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: f1,0.6637931034,0.6637931034,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Displaced | subgroup_value=1 (Ya) :: brier,0.1191300667,0.1191300667,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: n_total,861,861,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: n_positive,275,275,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: n_negative,586,586,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: TP,176,176,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: FP,38,38,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: TN,548,548,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: FN,99,99,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: ap,0.8340634338,0.8340634338,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: roc_auc,0.8955072913,0.8955072913,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: precision,0.8224299065,0.8224299065,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: recall,0.64,0.64,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: recall_ci_lower,0.581699089,0.581699089,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: recall_ci_upper,0.6944434916,0.6944434916,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: specificity,0.9351535836,0.9351535836,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: fpr,0.0648464164,0.0648464164,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: fpr_ci_lower,0.0476063149,0.0476063149,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: fpr_ci_upper,0.087754565,0.087754565,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: f1,0.7198364008,0.7198364008,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=0 (Tidak) :: brier,0.1150811733,0.1150811733,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: n_total,24,24,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: n_positive,9,9,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: n_negative,15,15,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: TP,4,4,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: FP,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: TN,15,15,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: FN,5,5,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: ap,0.8587483017,0.8587483017,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: roc_auc,0.8740740741,0.8740740741,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: precision,1,1,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: recall,0.4444444444,0.4444444444,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: recall_ci_lower,0.1887785211,0.1887785211,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: recall_ci_upper,0.7333487065,0.7333487065,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: specificity,1,1,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: fpr,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: fpr_ci_lower,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: fpr_ci_upper,0.203883301,0.203883301,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: f1,0.6153846154,0.6153846154,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Internasional | subgroup_value=1 (Ya) :: brier,0.1536457597,0.1536457597,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: n_total,284,284,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: n_positive,284,284,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: n_negative,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: TP,180,180,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: FP,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: TN,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: FN,104,104,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: ap,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: roc_auc,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: precision,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: recall,0.6338028169,0.6338028169,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: recall_ci_lower,0.5763332466,0.5763332466,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: recall_ci_upper,0.6877009906,0.6877009906,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: specificity,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: fpr,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: fpr_ci_lower,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: fpr_ci_upper,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: f1,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Dropout :: brier,0.2359937195,0.2359937195,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: n_total,159,159,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: n_positive,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: n_negative,159,159,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: TP,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: FP,25,25,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: TN,134,134,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: FN,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: ap,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: roc_auc,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: precision,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: recall,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: recall_ci_lower,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: recall_ci_upper,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: specificity,0.8427672956,0.8427672956,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: fpr,0.1572327044,0.1572327044,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: fpr_ci_lower,0.1088267834,0.1088267834,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: fpr_ci_upper,0.2218105077,0.2218105077,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: f1,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Enrolled :: brier,0.1369451802,0.1369451802,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: n_total,442,442,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: n_positive,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: n_negative,442,442,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: TP,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: FP,13,13,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: TN,429,429,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: FN,0,0,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: ap,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: roc_auc,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: precision,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: recall,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: recall_ci_lower,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: recall_ci_upper,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: specificity,0.9705882353,0.9705882353,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: fpr,0.0294117647,0.0294117647,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: fpr_ci_lower,0.017267539,0.017267539,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: fpr_ci_upper,0.0496653544,0.0496653544,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: f1,,,0.000e+00
+outputs/tables/09_subgroup_audit_test.csv,subgroup_name=Status Asli Target (Audit Enrolled/Right-Censoring) | subgroup_value=Graduate :: brier,0.0316196572,0.0316196572,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.ap,0.832842257473,0.832842257473,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.roc_auc,0.893838906986,0.893838906986,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.precision,0.825688073394,0.825688073394,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.recall,0.633802816901,0.633802816901,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.specificity,0.936772046589,0.936772046589,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.fpr,0.063227953411,0.063227953411,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.f1,0.717131474104,0.717131474104,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.accuracy,0.839548022599,0.839548022599,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.balanced_accuracy,0.785287431745,0.785287431745,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.brier,0.116126992636,0.116126992636,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.tp,180,180,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.fp,38,38,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.tn,563,563,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.fn,104,104,0.000e+00
+outputs/logs/run_summary.json,test_metrics_final.n,885,885,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.ap,0.320903954802,0.320903954802,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.roc_auc,0.5,0.5,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.precision,0,0,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.recall,0,0,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.specificity,1,1,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.fpr,0,0,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.f1,0,0,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.accuracy,0.679096045198,0.679096045198,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.balanced_accuracy,0.5,0.5,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.brier,0.217924745904,0.217924745904,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.tp,0,0,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.fp,0,0,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.tn,601,601,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.fn,284,284,0.000e+00
+outputs/logs/run_summary.json,test_metrics_dummy.n,885,885,0.000e+00

@@ -1,6 +1,7 @@
 """Unit test pemuatan dataset, skema, pemetaan target, dan pembagian data terkunci."""
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -37,7 +38,8 @@ class TestDataAndSplit(unittest.TestCase):
         self.assertIn("Daytime/evening attendance", self.df.columns)
 
     def test_data_dictionary_no_numeric_minmax_on_categoricals(self) -> None:
-        dd = build_data_dictionary(self.df)
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            dd = build_data_dictionary(self.df, save_path=Path(tmp_dir) / "data_dictionary.csv")
         self.assertEqual(len(dd), 37)
         for req_col in ["Feature", "Variable Type", "Data Type", "Description", "Role", "Used/Excluded", "Reason", "min_val", "max_val", "mean_val", "mode_val", "categories"]:
             self.assertIn(req_col, dd.columns)

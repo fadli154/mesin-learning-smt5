@@ -1,0 +1,28 @@
+=== EXTERNAL CLEAN-ROOM VERIFICATION RECEIPT FOR EXACT FINAL ZIP ===
+Timestamp       : 2026-12-09T13:42:30.998216
+OS/Platform     : Windows-11-10.0.26300-SP0
+ZIP File        : 241730042_Fadli_Hifziansyah_Proyek_P14.zip
+File Count      : 60
+Byte Size       : 3330057
+SHA-256 (Exact) : 6f6be0925003f6fc39abb6c36c062ae75ae1fcef4a9925fbc36ee236b3da3a1f
+SHA-256 Match   : IDENTICAL before & after full 8-step test (ZIP untouched)
+Metrics Checked : 476 metrics vs workspace | MaxDiff = 0.000e+00
+Total Duration  : 575.4364s
+Final Status    : PASS
+========================================================================
+[1. Extract Final ZIP] Status=PASS | ExitCode=0 | Durasi=0.1966s
+  Perintah: python -c "import zipfile; zipfile.ZipFile('<ARCHIVE_DIR>/241730042_Fadli_Hifziansyah_Proyek_P14.zip').extractall('<TEMP_DIR>/p14_final_zip_receipt_dir')"
+[2. Create Clean Venv] Status=PASS | ExitCode=0 | Durasi=10.1251s
+  Perintah: python -m venv <TEMP_DIR>/p14_final_zip_receipt_venv
+[3. Install requirements-lock.txt] Status=PASS | ExitCode=0 | Durasi=194.2942s
+  Perintah: <CLEAN_VENV>/Scripts/python.exe -m pip install --no-cache-dir -r requirements-lock.txt -q
+[4. Verify Venv Versions] Status=PASS | ExitCode=0 | Durasi=16.2389s
+  Perintah: <CLEAN_VENV>/Scripts/python.exe -c "import platform, numpy, pandas, sklearn, ..."
+[5. Unit Tests (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=60.1916s
+  Perintah: <CLEAN_VENV>/Scripts/python.exe -m unittest discover -s tests -v
+[6. CLI run_experiments.py (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=120.6798s
+  Perintah: <CLEAN_VENV>/Scripts/python.exe scripts/run_experiments.py
+[7. Verifier Ketat --strict-reports (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=56.2795s
+  Perintah: <CLEAN_VENV>/Scripts/python.exe scripts/verify_project.py --strict-reports
+[8. Fresh-Kernel Notebook P14 (Clean Venv)] Status=PASS | ExitCode=0 | Durasi=117.4307s
+  Perintah: <CLEAN_VENV>/Scripts/python.exe -c "NotebookClient(241730042_Fadli_Hifziansyah_P14_TugasML.ipynb).execute()"

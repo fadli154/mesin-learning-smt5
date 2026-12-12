@@ -112,10 +112,10 @@ python -c "import nbformat; from nbclient import NotebookClient; from pathlib im
 ```
 
 ## 7. Lokasi Output Utama
-* **Tabel hasil eksperimen:** `outputs/tables/01_...csv` sampai `10_sensitivity_no_enrolled.csv`
+* **Tabel hasil eksperimen:** `outputs/tables/01_...csv` sampai `11_sensitivity_no_enrolled_per_fold.csv`
 * **Grafik 300 DPI:** `outputs/figures/01_...png` sampai `04_subgroup_and_error_profile.png`
-* **Model terlatih & log:** `outputs/models/final_logreg_pipeline.joblib`, `outputs/logs/run_summary.json`
-* **Laporan tata kelola & artikel:** `reports/model_card.md`, `reports/evidence_map.csv`, `reports/decision_log.md`, `reports/article_draft_metode_hasil.md`, `reports/FINAL_AUDIT_P14.md`
+* **Model terlatih & log:** `outputs/models/final_logreg_pipeline.joblib`, `outputs/models/final_logreg_pipeline_meta.json`, `outputs/logs/run_summary.json`
+* **Laporan tata kelola, artikel, & log reproduksibilitas:** `reports/model_card.md`, `reports/evidence_map.csv`, `reports/decision_log.md`, `reports/article_draft_metode_hasil.md`, `reports/FINAL_AUDIT_P14.md`, serta `reports/reproducibility/` (termasuk `clean_room_test.log` dan `clean_room_artifact_comparison.csv`)
 
 ## 8. Ringkasan Hasil Utama, Seed, dan Skema Validasi
 * **Random Seed & Split Terpusat (`SEED = 42`):** `80%` *Development Set* (`n = 3.539`, `Dropout 32,13%`) dan `20%` *Test Set* (`n = 885`, `Dropout 32,09%`, identik dengan P11–P13).

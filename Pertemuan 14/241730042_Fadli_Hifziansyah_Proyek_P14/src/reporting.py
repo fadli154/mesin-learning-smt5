@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import importlib.metadata
 import os
 import platform
 import subprocess
@@ -18,8 +19,6 @@ import scipy
 import seaborn as sns
 import sklearn
 import joblib
-import nbformat
-import nbclient
 from sklearn.metrics import average_precision_score, confusion_matrix, precision_recall_curve, roc_auc_score, roc_curve
 
 from .config import EXPECTED_LF_SHA256, FIGURES_DIR, PROJECT_ROOT, SEED, TARGET_COL
@@ -42,6 +41,14 @@ def detect_cpu_name() -> str:
     return cpu_nama
 
 
+def _optional_pkg_version(pkg_name: str) -> str:
+    """Mengembalikan versi paket opsional jika terpasang, tanpa memaksa dependensi runtime."""
+    try:
+        return importlib.metadata.version(pkg_name)
+    except importlib.metadata.PackageNotFoundError:
+        return "not installed"
+
+
 def collect_environment_info(output_path: Path | None = None, experiment_note: str = "") -> Path:
     """Mencatat spesifikasi perangkat, versi Python/pustaka, seed, dan hash dataset ke environment_info.txt."""
     target = output_path or (PROJECT_ROOT / "environment_info.txt")
@@ -59,8 +66,8 @@ def collect_environment_info(output_path: Path | None = None, experiment_note: s
         f"Matplotlib         : {matplotlib.__version__}",
         f"Seaborn            : {sns.__version__}",
         f"Joblib             : {joblib.__version__}",
-        f"nbformat           : {nbformat.__version__}",
-        f"nbclient           : {nbclient.__version__}",
+        f"nbformat           : {_optional_pkg_version('nbformat')}",
+        f"nbclient           : {_optional_pkg_version('nbclient')}",
         f"Global SEED        : {SEED}",
         f"Dataset LF SHA-256 : {EXPECTED_LF_SHA256}",
     ]

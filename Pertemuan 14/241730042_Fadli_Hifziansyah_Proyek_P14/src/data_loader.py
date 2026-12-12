@@ -207,7 +207,9 @@ def build_data_dictionary(df: pd.DataFrame, save_path: Path | None = None) -> pd
 
     dd_df = pd.DataFrame(rows)
     target = save_path or DATA_DICTIONARY_PATH
-    dd_df.to_csv(target, index=False)
+    csv_text = dd_df.to_csv(index=False, lineterminator="\n")
+    if not target.exists() or target.read_text(encoding="utf-8").replace("\r\n", "\n") != csv_text:
+        target.write_text(csv_text, encoding="utf-8")
     return dd_df
 
 

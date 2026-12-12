@@ -76,6 +76,7 @@ REQUIRED_REPORTS = [
     "reports/reproducibility/verifier_execution.log",
     "reports/reproducibility/notebook_p14_execution.log",
     "reports/reproducibility/clean_room_test.log",
+    "reports/reproducibility/clean_room_artifact_comparison.csv",
     "reports/reproducibility/reproducibility_summary.md",
 ]
 

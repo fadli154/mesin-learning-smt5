@@ -1,19 +1,19 @@
-Timestamp  : 2026-12-09 11:57:41
-Lokasi     : c:\fadli\smt5\mesin-learning\Pertemuan 14\241730042_Fadli_Hifziansyah_Proyek_P14
+Timestamp  : 2026-12-09 16:17:09
+Lokasi     : <PROJECT_ROOT>
 Python     : 3.14.5 | scikit-learn=1.9.1
 
 --- Notebook: 01_exploratory_data_analysis.ipynb ---
-Working Dir: C:\fadli\smt5\mesin-learning\Pertemuan 14\241730042_Fadli_Hifziansyah_Proyek_P14\notebooks
+Working Dir: <PROJECT_ROOT>\notebooks
 Exec Counts: [1, 2, 3]
-Durasi     : 3.9178 detik
+Durasi     : 5.8043 detik
 Error Count: 0
 Warnings   : 1 (RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.)
 Status     : PASS
 
 --- Notebook: 241730042_Fadli_Hifziansyah_P14_TugasML.ipynb ---
-Working Dir: C:\fadli\smt5\mesin-learning\Pertemuan 14\241730042_Fadli_Hifziansyah_Proyek_P14\notebooks
+Working Dir: <PROJECT_ROOT>\notebooks
 Exec Counts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-Durasi     : 61.7456 detik
+Durasi     : 102.2930 detik
 Error Count: 0
 Warnings   : 0 (tidak ada)
 Status     : PASS

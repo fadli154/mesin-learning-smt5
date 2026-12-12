@@ -1,8 +1,8 @@
 Timestamp  : 2026-12-09 11:54:08
-Lokasi     : c:\fadli\smt5\mesin-learning\Pertemuan 14\241730042_Fadli_Hifziansyah_Proyek_P14
+Lokasi     : <PROJECT_ROOT>
 Python     : 3.14.5
 Versions   : numpy=2.4.4, pandas=3.0.6, scikit-learn=1.9.1
-Perintah   : C:\Users\Fadli\AppData\Local\Programs\Python\Python314\python.exe scripts/run_experiments.py
+Perintah   : <USER_HOME>\AppData\Local\Programs\Python\Python314\python.exe scripts/run_experiments.py
 Exit Code  : 0
 Durasi     : 81.0034 detik
 Status     : PASS
