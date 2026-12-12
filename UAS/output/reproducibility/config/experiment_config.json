@@ -1,0 +1,88 @@
+{
+  "project_name": "Analisis Komparatif Regresi Logistik, Ansambel Pohon, dan Multilayer Perceptron untuk Prediksi Dini Dropout Mahasiswa pada Fitur Terbatas Semester Pertama",
+  "author": {
+    "name": "Fadli Hifziansyah",
+    "nim": "241730042",
+    "class": "5 INF B",
+    "program": "Informatika",
+    "institution": "UIN Sultan Maulana Hasanuddin Banten"
+  },
+  "seed": 42,
+  "split_scheme": {
+    "test_size": 0.20,
+    "stratify": "Target",
+    "n_total": 4424,
+    "n_dev": 3539,
+    "n_test_historical": 885,
+    "historical_note": "Partisi Test Set (n=885) pernah digunakan pada eksperimen P11 dan P12 serta analisis lanjutan UAS; perbandingan utama menggunakan 5-fold CV pada Development Set."
+  },
+  "cv_scheme": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "inner_cv_scheme": "StratifiedKFold(n_splits=3, shuffle=True, random_state=42)",
+  "primary_metric": "average_precision",
+  "threshold_default": 0.50,
+  "repeated_timing_runs": 5,
+  "timing_protocol": "Dev-only 80/20 stratified sub-split (n_fit=2831, n_pred=708, random_state=42), n_jobs=1, ZERO access to X_test",
+  "target_mapping": {
+    "Dropout": 1,
+    "Graduate": 0,
+    "Enrolled": 0
+  },
+  "dataset": {
+    "uci_id": 697,
+    "doi": "10.24432/C5MC89",
+    "article_doi": "10.3390/data7110146",
+    "license": "CC BY 4.0",
+    "expected_lf_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71",
+    "raw_relative_path": "data/raw/dataset-asli.csv"
+  },
+  "features_28": {
+    "numeric_13": [
+      "Application order",
+      "Previous qualification (grade)",
+      "Admission grade",
+      "Age at enrollment",
+      "Unemployment rate",
+      "Inflation rate",
+      "GDP",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)"
+    ],
+    "binary_6": [
+      "Daytime/evening attendance",
+      "Displaced",
+      "Educational special needs",
+      "Gender",
+      "Scholarship holder",
+      "International"
+    ],
+    "nominal_9": [
+      "Marital status",
+      "Application mode",
+      "Course",
+      "Previous qualification",
+      "Nacionality",
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation"
+    ]
+  },
+  "excluded_features": {
+    "sem2_temporal_leakage_6": [
+      "Curricular units 2nd sem (credited)",
+      "Curricular units 2nd sem (enrolled)",
+      "Curricular units 2nd sem (evaluations)",
+      "Curricular units 2nd sem (approved)",
+      "Curricular units 2nd sem (grade)",
+      "Curricular units 2nd sem (without evaluations)"
+    ],
+    "payment_ambiguous_time_2": [
+      "Debtor",
+      "Tuition fees up to date"
+    ]
+  }
+}

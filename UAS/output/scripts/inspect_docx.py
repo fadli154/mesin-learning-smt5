@@ -1,7 +1,9 @@
 import re
+from pathlib import Path
 import docx
 
-d = docx.Document(r"c:\fadli\smt5\mesin-learning\UAS\output\manuscript\Artikel_Ilmiah_UAS_Final.docx")
+DOCX_PATH = Path(__file__).resolve().parents[1] / "manuscript" / "Artikel_Ilmiah_UAS_Final.docx"
+d = docx.Document(str(DOCX_PATH))
 for s in d.sections:
     print("page", round(s.page_width.mm, 1), round(s.page_height.mm, 1),
           "margins", [round(x.mm, 1) for x in (s.top_margin, s.bottom_margin, s.left_margin, s.right_margin)])

@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-12T14:40:50.356295",
+  "cpu": "AMD Ryzen 7 7435HS",
+  "python": "3.14.5",
+  "scikit_learn": "1.9.1",
+  "protocol": "Stratified 80/20 sub-split INSIDE Development Set (n_fit=2831, n_pred=708, random_state=42), ZERO X_test access"
+}

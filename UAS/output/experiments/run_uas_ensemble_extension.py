@@ -15,16 +15,17 @@ from sklearn.base import clone
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 
-WORKSPACE_ROOT = Path(r"c:\fadli\smt5\mesin-learning")
+WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
+UAS_OUT_DIR = Path(__file__).resolve().parents[1]
 P14_ROOT = WORKSPACE_ROOT / "Pertemuan 14" / "241730042_Fadli_Hifziansyah_Proyek_P14"
-UAS_OUT_DIR = WORKSPACE_ROOT / "UAS" / "output"
+REPRO_ROOT = UAS_OUT_DIR / "reproducibility"
 EXP_DIR = UAS_OUT_DIR / "experiments"
 EXP_DIR.mkdir(parents=True, exist_ok=True)
 
-if str(P14_ROOT) not in sys.path:
-    sys.path.insert(0, str(P14_ROOT))
+if str(UAS_OUT_DIR) not in sys.path:
+    sys.path.insert(0, str(UAS_OUT_DIR))
 
-from src.config import (
+from reproducibility.src.config import (
     BINARY_TARGET_COL,
     CV_N_SPLITS,
     FEATURES_28,
@@ -34,15 +35,15 @@ from src.config import (
     TARGET_COL,
     THRESHOLD_DEFAULT,
 )
-from src.data_loader import create_locked_split, create_no_enrolled_split, load_raw_dataset
-from src.evaluation import (
-    benchmark_repeated_timing,
+from reproducibility.src.data_loader import create_locked_split, create_no_enrolled_split, load_raw_dataset
+from reproducibility.src.evaluation import (
+    benchmark_repeated_timing_dev_only,
     compute_binary_metrics,
     evaluate_models_cv,
     manual_verify_confusion_metrics,
 )
-from src.models import build_decision_tree_nested_cv, build_pipeline, get_base_candidates
-from src.reporting import detect_cpu_name
+from reproducibility.src.models import build_decision_tree_nested_cv, build_pipeline, get_base_candidates
+from reproducibility.src.reporting import detect_cpu_name
 
 
 def build_rf_nested_cv(seed: int = SEED, inner_splits: int = 3) -> GridSearchCV:
@@ -121,13 +122,12 @@ def main() -> None:
     }
 
     print("Running 5-fold CV for Random Forest & Gradient Boosting (default + Nested-CV)...", flush=True)
-    df_ens_folds, df_ens_sum = evaluate_models_cv(
+    df_ens_folds, df_ens_sum, _ = evaluate_models_cv(
         models_dict=ensemble_models,
         X_dev=X_dev,
         y_dev=y_dev,
         cv=cv_outer,
         threshold=THRESHOLD_DEFAULT,
-        interpretability_notes=ens_notes,
     )
 
     # Combine P14 models + new Tree Ensemble models in logical family order
@@ -204,13 +204,13 @@ def main() -> None:
         "GradientBoosting (tuned, refit single-fit)": clone(gb_gs_full.best_estimator_),
         "MLPClassifier ((32,) ReLU, ES)": base_cands["MLPClassifier ((32,) ReLU, ES)"],
     }
-    print("\nRunning repeated timing benchmark (5 repeats, single thread)...", flush=True)
-    df_timing = benchmark_repeated_timing(
+    print("\nRunning repeated timing benchmark (5 repeats, single thread, Dev-only)...", flush=True)
+    df_timing = benchmark_repeated_timing_dev_only(
         models_dict=timing_models,
-        X_fit=X_dev,
-        y_fit=y_dev,
-        X_pred=X_test,
+        X_dev=X_dev,
+        y_dev=y_dev,
         n_repeats=REPEATED_TIMING_RUNS,
+        seed=SEED,
     )
     df_timing.to_csv(EXP_DIR / "03_uas_repeated_timing_all_models.csv", index=False)
     print(df_timing[["model", "fit_median_sec", "fit_mean_sec", "predict_median_sec"]].to_string(index=False), flush=True)
@@ -300,7 +300,7 @@ def main() -> None:
         "RandomForest (tuned Nested-CV)": build_rf_nested_cv(seed=SEED, inner_splits=3),
         "GradientBoosting (tuned Nested-CV)": build_gb_nested_cv(seed=SEED, inner_splits=3),
     }
-    df_sens_ens_folds, df_sens_ens_sum = evaluate_models_cv(
+    df_sens_ens_folds, df_sens_ens_sum, _ = evaluate_models_cv(
         models_dict=sens_ens_models,
         X_dev=X_dev_ne,
         y_dev=y_dev_ne,

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-12T14:48:40.362792",
+  "python": "3.14.5",
+  "scikit_learn": "1.9.1",
+  "seed": 42,
+  "outer_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "inner_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=42)",
+  "scoring": "average_precision",
+  "mlp_early_stopping": false,
+  "search_configs_per_model": {
+    "DummyClassifier (prior)": 1,
+    "LogisticRegression (Harmonized Nested-CV)": 6,
+    "DecisionTree (Harmonized Nested-CV)": 24,
+    "RandomForest (Harmonized Nested-CV)": 18,
+    "GradientBoosting (Harmonized Nested-CV)": 24,
+    "MLPClassifier (Harmonized Nested-CV, no-ES)": 8
+  },
+  "total_runtime_sec": 361.2792840000002
+}

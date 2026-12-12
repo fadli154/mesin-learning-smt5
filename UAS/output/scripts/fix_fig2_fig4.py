@@ -6,10 +6,9 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-WORKSPACE = Path(r"c:\fadli\smt5\mesin-learning")
-P14_ROOT = WORKSPACE / "Pertemuan 14" / "241730042_Fadli_Hifziansyah_Proyek_P14"
-UAS_OUT = WORKSPACE / "UAS" / "output"
-EXP_DIR = UAS_OUT / "experiments"
+UAS_OUT = Path(__file__).resolve().parents[1]
+EXP_FINAL_DIR = UAS_OUT / "experiments" / "final"
+TBL_DIR = UAS_OUT / "tables"
 FIG_DIR = UAS_OUT / "figures"
 
 plt.rcParams.update({
@@ -33,9 +32,9 @@ def fmt_id(val: float, digits: int = 4) -> str:
 def comma_formatter(decimals: int = 2):
     return mticker.FuncFormatter(lambda x, _pos: f"{x:.{decimals}f}".replace(".", ","))
 
-cv_sum = pd.read_csv(EXP_DIR / "01_uas_cv_all_models_summary.csv")
-timing_df = pd.read_csv(EXP_DIR / "03_uas_repeated_timing_all_models.csv")
-sub_df = pd.read_csv(P14_ROOT / "outputs" / "tables" / "09_subgroup_audit_test.csv")
+cv_sum = pd.read_csv(EXP_FINAL_DIR / "cv_10_models_summary.csv")
+timing_df = pd.read_csv(EXP_FINAL_DIR / "timing_benchmark_dev_only.csv")
+sub_df = pd.read_csv(TBL_DIR / "tabel06_audit_subkelompok_wilson_95ci.csv")
 
 # --- FIX FIGURE 2 ---
 short_labels = {

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-12T14:44:01.694098",
+  "python": "3.14.5",
+  "scikit_learn": "1.9.1",
+  "seed": 42,
+  "n_dev": 3539,
+  "max_ap_diff_vs_original": 4.08800771012352e-11,
+  "runtime_sec": 245.17542279999907
+}

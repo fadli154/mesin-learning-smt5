@@ -1,7 +1,6 @@
-"""Menghasilkan 4 gambar publikasi berwarna 300 DPI (ukuran 1:1 lebar cetak A4 KONSTELASI, palet ramah buta warna, panel (a)/(b)/(c), koma desimal) dan 7 tabel CSV siap publikasi di UAS/output/."""
+"""Menghasilkan 5 gambar publikasi berwarna 300 DPI (berbasis path relatif, panel (a)/(b)/(c), koma desimal, timing Dev-only) dan 9 tabel CSV siap publikasi di UAS/output/."""
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -17,17 +16,17 @@ from sklearn.metrics import confusion_matrix, precision_recall_curve, roc_curve
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.tree import DecisionTreeClassifier
 
-WORKSPACE = Path(r"c:\fadli\smt5\mesin-learning")
-P14_ROOT = WORKSPACE / "Pertemuan 14" / "241730042_Fadli_Hifziansyah_Proyek_P14"
-UAS_OUT = WORKSPACE / "UAS" / "output"
-EXP_DIR = UAS_OUT / "experiments"
+UAS_OUT = Path(__file__).resolve().parents[1]
+REPRO_ROOT = UAS_OUT / "reproducibility"
+EXP_ORIG_DIR = UAS_OUT / "experiments" / "original"
+EXP_FINAL_DIR = UAS_OUT / "experiments" / "final"
 FIG_DIR = UAS_OUT / "figures"
 TBL_DIR = UAS_OUT / "tables"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 TBL_DIR.mkdir(parents=True, exist_ok=True)
 
-if str(P14_ROOT) not in sys.path:
-    sys.path.insert(0, str(P14_ROOT))
+if str(REPRO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPRO_ROOT))
 
 from src.config import CV_N_SPLITS, RAW_DATA_PATH, SEED, TARGET_COL, THRESHOLD_DEFAULT
 from src.data_loader import create_locked_split, load_raw_dataset
@@ -64,13 +63,16 @@ def main() -> None:
     X_dev, X_test = locked["X_dev"], locked["X_test"]
     y_dev, y_test = locked["y_dev"], locked["y_test"]
 
-    cv_sum = pd.read_csv(EXP_DIR / "01_uas_cv_all_models_summary.csv")
-    timing_df = pd.read_csv(EXP_DIR / "03_uas_repeated_timing_all_models.csv")
-    paired_df = pd.read_csv(EXP_DIR / "04_uas_paired_fold_diff_vs_logreg.csv")
-    test_df = pd.read_csv(EXP_DIR / "05_uas_final_test_all_families.csv")
-    case_df = pd.read_csv(EXP_DIR / "06_uas_cross_family_case_comparison.csv")
-    sens_df = pd.read_csv(EXP_DIR / "07_uas_sensitivity_no_enrolled_all_models.csv")
-    sub_df = pd.read_csv(P14_ROOT / "outputs" / "tables" / "09_subgroup_audit_test.csv")
+    cv_sum = pd.read_csv(EXP_FINAL_DIR / "cv_10_models_summary.csv")
+    timing_df = pd.read_csv(EXP_FINAL_DIR / "timing_benchmark_dev_only.csv")
+    oof_sum_df = pd.read_csv(EXP_FINAL_DIR / "oof_calibration_summary.csv")
+    oof_bins_df = pd.read_csv(EXP_FINAL_DIR / "oof_calibration_bins.csv")
+    coef_df = pd.read_csv(EXP_FINAL_DIR / "logreg_coefficients_dev.csv")
+    paired_df = pd.read_csv(EXP_ORIG_DIR / "04_uas_paired_fold_diff_vs_logreg.csv")
+    test_df = pd.read_csv(EXP_ORIG_DIR / "05_uas_final_test_all_families.csv")
+    case_df = pd.read_csv(EXP_ORIG_DIR / "06_uas_cross_family_case_comparison.csv")
+    sens_df = pd.read_csv(EXP_ORIG_DIR / "07_uas_sensitivity_no_enrolled_all_models.csv")
+    sub_df = pd.read_csv(TBL_DIR / "tabel06_audit_subkelompok_wilson_95ci.csv")
 
     # =========================================================================
     # FIGURE 1: Distribusi Kelas Asli & Sebaran Mata Kuliah Lulus Semester 1
@@ -406,6 +408,84 @@ def main() -> None:
     plt.close(fig)
 
     # =========================================================================
+    # FIGURE 5: Kalibrasi OOF Development Set & Top Koefisien LogReg (C=0.3)
+    # =========================================================================
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.25), gridspec_kw={"width_ratios": [1.0, 1.25]}, constrained_layout=True)
+
+    ax_cal = axes[0]
+    ax_cal.plot([0, 1], [0, 1], linestyle="--", color="#7F8C8D", linewidth=1.0, label="Ideal (y=x)")
+    cal_styles = [
+        ("LogisticRegression (C=0.3, P12)", "LogReg C=0,3*", "-", "#1B4F72", "o", 1.8),
+        ("GradientBoosting (tuned Nested-CV)", "GB (Nested-CV)", "-.", "#1E8449", "^", 1.4),
+        ("RandomForest (tuned Nested-CV)", "RF (Nested-CV)", ":", "#D35400", "s", 1.4),
+        ("MLPClassifier ((32,) ReLU, ES)", "MLP ((32,))", "--", "#8E44AD", "d", 1.4),
+        ("DecisionTree (tuned Nested-CV)", "DT (Nested-CV)", (0, (3, 1, 1, 1)), "#B7950B", "v", 1.2),
+    ]
+    for m_key, m_lbl, ls, col, mk, lw in cal_styles:
+        sub_b = oof_bins_df[(oof_bins_df["model"] == m_key) & (oof_bins_df["n_samples"] > 0)]
+        ece_v = float(oof_sum_df.loc[oof_sum_df["model"] == m_key, "oof_ece_10bin"].iloc[0])
+        ax_cal.plot(
+            sub_b["mean_pred_prob"],
+            sub_b["observed_dropout_rate"],
+            linestyle=ls,
+            color=col,
+            marker=mk,
+            markersize=3.6,
+            linewidth=lw,
+            label=f"{m_lbl} ({fmt_id(ece_v, 3)})",
+        )
+    ax_cal.set_xlim(0.0, 1.0)
+    ax_cal.set_ylim(0.0, 1.0)
+    ax_cal.xaxis.set_major_formatter(comma_formatter(1))
+    ax_cal.yaxis.set_major_formatter(comma_formatter(1))
+    ax_cal.set_xlabel("Rata-rata Probabilitas Prediksi")
+    ax_cal.set_ylabel("Proporsi Dropout Teramati")
+    ax_cal.set_title("(a) Diagram Reliabilitas OOF Dev (n=3.539)", fontweight="bold", fontsize=9.1)
+    ax_cal.legend(loc="upper left", fontsize=5.7, handlelength=1.6, labelspacing=0.28, title="Model (ECE-10)", title_fontsize=5.8, frameon=True)
+    ax_cal.grid(True, linestyle="--", alpha=0.4)
+
+    ax_coef = axes[1]
+    top_nb = coef_df[coef_df["scale_group"] != "nominal_onehot_indicator"].head(10).copy()
+    top_nb = top_nb.iloc[::-1].reset_index(drop=True)
+    short_feat = {
+        "Curricular units 1st sem (approved)": "MK Lulus Sem. 1 (num)",
+        "Curricular units 1st sem (enrolled)": "MK Diambil Sem. 1 (num)",
+        "Curricular units 1st sem (grade)": "Nilai Rata-rata Sem. 1 (num)",
+        "Age at enrollment": "Usia Pendaftaran (num)",
+        "Scholarship holder": "Penerima Beasiswa (bin)",
+        "Gender": "Gender Laki-laki=1 (bin)",
+        "Daytime/evening attendance": "Kuliah Siang=1 (bin)",
+        "Displaced": "Status Pindahan (bin)",
+        "Curricular units 1st sem (credited)": "MK Kredit Diakui S1 (num)",
+        "Curricular units 1st sem (without evaluations)": "MK Tanpa Evaluasi S1 (num)",
+        "Previous qualification (grade)": "Nilai Kualifikasi Sblm (num)",
+        "Admission grade": "Nilai Ujian Masuk (num)",
+        "Unemployment rate": "Tingkat Pengangguran (num)",
+        "GDP": "Pertumbuhan PDB (num)",
+        "Application order": "Urutan Pilihan (num)",
+    }
+    f_labels = [short_feat.get(f, f[:24]) for f in top_nb["feature_clean"]]
+    y_c = np.arange(len(top_nb))
+    c_bars = ["#C0392B" if b > 0 else "#2E86C1" for b in top_nb["beta_log_odds"]]
+    ax_coef.barh(y_c, top_nb["beta_log_odds"], color=c_bars, edgecolor="#1F2937", linewidth=0.8, height=0.64)
+    ax_coef.axvline(0.0, color="#1F2937", linewidth=0.9)
+    for idx_b, b_val in enumerate(top_nb["beta_log_odds"]):
+        ha = "left" if b_val >= 0 else "right"
+        dx = 0.05 if b_val >= 0 else -0.05
+        ax_coef.text(b_val + dx, idx_b, fmt_id(float(b_val), 3), va="center", ha=ha, fontsize=7.2)
+    ax_coef.set_yticks(y_c)
+    ax_coef.set_yticklabels(f_labels, fontsize=7.6)
+    ax_coef.set_xlim(-3.18, 1.50)
+    ax_coef.xaxis.set_major_formatter(comma_formatter(1))
+    ax_coef.set_xlabel("Koefisien Log-Odds (beta, Fit Dev n=3.539)")
+    ax_coef.set_title("(b) Top-10 Prediktor Numerik/Biner (Non-Kausal)", fontweight="bold", fontsize=9.1)
+    ax_coef.grid(axis="x", linestyle="--", alpha=0.4)
+    ax_coef.set_axisbelow(True)
+
+    fig.savefig(FIG_DIR / "fig05_kalibrasi_oof_dan_koefisien_logreg.png", bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+
+    # =========================================================================
     # EXPORT PUBLICATION TABLES TO UAS/output/tables/
     # =========================================================================
     cv_sum.to_csv(TBL_DIR / "tabel01_perbandingan_5fold_cv_10_model.csv", index=False)
@@ -415,8 +495,10 @@ def main() -> None:
     case_df.to_csv(TBL_DIR / "tabel05_studi_kasus_kesalahan_lintas_keluarga.csv", index=False)
     sub_df.to_csv(TBL_DIR / "tabel06_audit_subkelompok_wilson_95ci.csv", index=False)
     sens_df.to_csv(TBL_DIR / "tabel07_sensitivitas_eksploratif_tanpa_enrolled.csv", index=False)
+    coef_df.to_csv(TBL_DIR / "tabel08_interpretabilitas_koefisien_logreg.csv", index=False)
+    oof_sum_df.to_csv(TBL_DIR / "tabel09_kalibrasi_oof_development.csv", index=False)
 
-    print("Successfully built 4 publication figures and 7 publication CSV tables!")
+    print("Successfully built 5 publication figures and 9 publication CSV tables!")
 
 
 if __name__ == "__main__":
