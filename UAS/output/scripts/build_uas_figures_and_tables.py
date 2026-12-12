@@ -1,4 +1,4 @@
-"""Menghasilkan 4 gambar publikasi 300 DPI (ukuran 1:1 lebar cetak A4 KONSTELASI, ramah cetak hitam-putih, panel (a)/(b)/(c), koma desimal) dan 5 tabel CSV siap publikasi di UAS/output/."""
+"""Menghasilkan 4 gambar publikasi berwarna 300 DPI (ukuran 1:1 lebar cetak A4 KONSTELASI, palet ramah buta warna, panel (a)/(b)/(c), koma desimal) dan 7 tabel CSV siap publikasi di UAS/output/."""
 from __future__ import annotations
 
 import json
@@ -82,11 +82,12 @@ def main() -> None:
     keys = ["Graduate", "Dropout", "Enrolled"]
     counts = [int((df[TARGET_COL] == k).sum()) for k in keys]
     pcts = [c / len(df) * 100.0 for c in counts]
-    colors_c = ["#d9d9d9", "#333333", "#8c8c8c"]
-    hatches_c = ["", "//", ".."]
-    bars = ax0.bar(cats, counts, color=colors_c, edgecolor="#111111", linewidth=1.0, width=0.58)
+    colors_c = ["#2A9D8F", "#C0392B", "#E9A825"]
+    hatches_c = ["", "", "//"]
+    bars = ax0.bar(cats, counts, color=colors_c, edgecolor="#1F2937", linewidth=0.95, width=0.58)
     for b, h, c, pct in zip(bars, hatches_c, counts, pcts):
-        b.set_hatch(h)
+        if h:
+            b.set_hatch(h)
         ax0.text(
             b.get_x() + b.get_width() / 2,
             c + 45,
@@ -95,11 +96,12 @@ def main() -> None:
             va="bottom",
             fontsize=8.2,
             fontweight="bold",
+            color="#111111",
         )
     ax0.set_ylim(0, 2650)
     ax0.set_ylabel("Jumlah Mahasiswa")
     ax0.set_title("(a) Distribusi Target Asli (N = 4.424)", fontweight="bold")
-    ax0.grid(axis="y", linestyle="--", alpha=0.45)
+    ax0.grid(axis="y", linestyle="--", alpha=0.4)
     ax0.set_axisbelow(True)
 
     ax1 = axes[1]
@@ -110,15 +112,17 @@ def main() -> None:
         tick_labels=["Graduate", "Dropout", "Enrolled*"],
         patch_artist=True,
         widths=0.48,
-        medianprops={"color": "#000000", "linewidth": 1.8},
-        boxprops={"edgecolor": "#111111", "linewidth": 1.0},
-        whiskerprops={"color": "#111111", "linewidth": 1.0},
-        capprops={"color": "#111111", "linewidth": 1.0},
-        flierprops={"marker": "o", "markersize": 2.5, "alpha": 0.35},
+        medianprops={"color": "#111111", "linewidth": 1.8},
+        boxprops={"edgecolor": "#1F2937", "linewidth": 0.95},
+        whiskerprops={"color": "#1F2937", "linewidth": 0.95},
+        capprops={"color": "#1F2937", "linewidth": 0.95},
+        flierprops={"marker": "o", "markersize": 2.5, "alpha": 0.4, "markeredgecolor": "#4B5563"},
     )
     for patch, col, h in zip(bp["boxes"], colors_c, hatches_c):
         patch.set_facecolor(col)
-        patch.set_hatch(h)
+        patch.set_alpha(0.85)
+        if h:
+            patch.set_hatch(h)
     ax1.set_ylabel("SKS / Mata Kuliah Lulus Sem. 1")
     ax1.set_title("(b) Capaian Lulus Semester 1 per Kelas", fontweight="bold")
     ax1.grid(axis="y", linestyle="--", alpha=0.45)
@@ -144,22 +148,35 @@ def main() -> None:
     }
     cv_sorted = cv_sum.sort_values("mean_cv_ap", ascending=True).reset_index(drop=True)
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.35, 3.65), gridspec_kw={"width_ratios": [1.32, 1.0]}, constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.65), gridspec_kw={"width_ratios": [1.38, 1.0]}, constrained_layout=True)
+
+    family_bar_colors = {
+        "DummyClassifier (prior)": "#95A5A6",
+        "DecisionTree (default)": "#F7DC6F",
+        "DecisionTree (tuned Nested-CV)": "#D4AC0D",
+        "MLPClassifier ((32,) ReLU, ES)": "#8E44AD",
+        "RandomForest (default, n=200)": "#F0B27A",
+        "RandomForest (tuned Nested-CV)": "#D35400",
+        "GradientBoosting (default)": "#7DCEA0",
+        "GradientBoosting (tuned Nested-CV)": "#1E8449",
+        "LogisticRegression (C=1.0, default)": "#5DADE2",
+        "LogisticRegression (C=0.3, P12)": "#1B4F72",
+    }
 
     ax0 = axes[0]
     y_pos = np.arange(len(cv_sorted))
     lbls = [short_labels[m] for m in cv_sorted["model"]]
-    bar_colors = ["#222222" if "C=0.3" in m else "#b8b8b8" for m in cv_sorted["model"]]
+    bar_colors = [family_bar_colors[m] for m in cv_sorted["model"]]
     ax0.barh(
         y_pos,
         cv_sorted["mean_cv_ap"],
         xerr=cv_sorted["sd_cv_ap"],
         height=0.62,
         color=bar_colors,
-        edgecolor="#111111",
-        linewidth=0.9,
+        edgecolor="#1F2937",
+        linewidth=0.85,
         capsize=2.5,
-        error_kw={"elinewidth": 1.0, "ecolor": "#111111"},
+        error_kw={"elinewidth": 1.0, "ecolor": "#1F2937"},
         label="Mean CV AP (±1 SD)",
     )
     ax0.scatter(
@@ -167,73 +184,76 @@ def main() -> None:
         y_pos,
         marker="D",
         s=24,
-        facecolor="#ffffff",
-        edgecolor="#111111",
-        linewidth=1.1,
+        facecolor="#FFFFFF",
+        edgecolor="#C0392B",
+        linewidth=1.25,
         zorder=4,
         label="Mean Train AP",
     )
     for idx, row in cv_sorted.iterrows():
+        right_edge = max(float(row["mean_cv_ap"] + row["sd_cv_ap"]), float(row["mean_train_ap"]))
         ax0.text(
-            min(row["mean_cv_ap"] + row["sd_cv_ap"] + 0.012, 0.90),
+            right_edge + 0.022,
             idx,
             fmt_id(row["mean_cv_ap"], 4),
             va="center",
             ha="left",
             fontsize=7.6,
             fontweight="bold" if "C=0.3" in row["model"] else "normal",
+            color="#1B4F72" if "C=0.3" in row["model"] else "#111111",
         )
     ax0.set_yticks(y_pos)
-    ax0.set_yticklabels(lbls, fontsize=8.2)
-    ax0.set_xlim(0.25, 1.08)
+    ax0.set_yticklabels(lbls, fontsize=8.1)
+    ax0.set_xlim(0.25, 1.19)
     ax0.xaxis.set_major_formatter(comma_formatter(2))
     ax0.set_xlabel("Average Precision (AP)")
-    ax0.set_title("(a) 5-Fold CV vs Train AP (n = 3.539)", fontweight="bold")
-    ax0.grid(axis="x", linestyle="--", alpha=0.45)
+    ax0.set_title("(a) 5-Fold CV vs Train AP (n = 3.539)", fontweight="bold", fontsize=9.5)
+    ax0.grid(axis="x", linestyle="--", alpha=0.4)
     ax0.set_axisbelow(True)
-    ax0.legend(loc="lower right", frameon=True, fontsize=7.6)
+    ax0.legend(loc="lower right", frameon=True, fontsize=7.3)
 
     # Panel (b): Brier Score vs Median Single-Fit Time (log scale) for tuned/representative models
     ax1 = axes[1]
     rep_map = [
-        ("DummyClassifier (prior)", "DummyClassifier (prior)", "Dummy", "x"),
-        ("LogisticRegression (C=0.3, P12)", "LogisticRegression (C=0.3, P12)", "LogReg (C=0,3)*", "*"),
-        ("DecisionTree (tuned Nested-CV)", "DecisionTree (tuned, refit single-fit)", "DT (tuned)", "v"),
-        ("RandomForest (tuned Nested-CV)", "RandomForest (tuned, refit single-fit)", "RF (tuned)", "s"),
-        ("GradientBoosting (tuned Nested-CV)", "GradientBoosting (tuned, refit single-fit)", "GB (tuned)", "^"),
-        ("MLPClassifier ((32,) ReLU, ES)", "MLPClassifier ((32,) ReLU, ES)", "MLP ((32,))", "o"),
+        ("DummyClassifier (prior)", "DummyClassifier (prior)", "Dummy", "x", "#7F8C8D"),
+        ("LogisticRegression (C=0.3, P12)", "LogisticRegression (C=0.3, P12)", "LogReg (C=0,3)*", "*", "#1B4F72"),
+        ("DecisionTree (tuned Nested-CV)", "DecisionTree (tuned, refit single-fit)", "DT (tuned)", "v", "#D4AC0D"),
+        ("RandomForest (tuned Nested-CV)", "RandomForest (tuned, refit single-fit)", "RF (tuned)", "s", "#D35400"),
+        ("GradientBoosting (tuned Nested-CV)", "GradientBoosting (tuned, refit single-fit)", "GB (tuned)", "^", "#1E8449"),
+        ("MLPClassifier ((32,) ReLU, ES)", "MLPClassifier ((32,) ReLU, ES)", "MLP ((32,))", "o", "#8E44AD"),
     ]
     offsets = {
-        "Dummy": (5, -10),
-        "LogReg (C=0,3)*": (6, -3),
+        "Dummy": (6, -9),
+        "LogReg (C=0,3)*": (7, -3),
         "DT (tuned)": (6, 4),
-        "RF (tuned)": (-48, 6),
-        "GB (tuned)": (-48, -11),
-        "MLP ((32,))": (-22, 7),
+        "MLP ((32,))": (-18, 8),
+        "RF (tuned)": (-14, 8),
+        "GB (tuned)": (-26, -12),
     }
-    for cv_m, tm_m, disp, mk in rep_map:
+    for cv_m, tm_m, disp, mk, fc in rep_map:
         brier_v = float(cv_sum.loc[cv_sum["model"] == cv_m, "mean_cv_brier"].iloc[0])
         fit_med = float(timing_df.loc[timing_df["model"] == tm_m, "fit_median_sec"].iloc[0])
-        sz = 85 if mk == "*" else 42
-        fc = "#111111" if "LogReg" in disp else "#777777"
-        ax1.scatter(fit_med, brier_v, marker=mk, s=sz, facecolor=fc, edgecolor="#111111", linewidth=1.0, zorder=4)
+        sz = 95 if mk == "*" else 46
+        kw = {"color": fc, "linewidth": 1.5} if mk == "x" else {"facecolor": fc, "edgecolor": "#1F2937", "linewidth": 0.9}
+        ax1.scatter(fit_med, brier_v, marker=mk, s=sz, zorder=4, **kw)
         dx, dy = offsets[disp]
         ax1.annotate(
             disp,
             (fit_med, brier_v),
             xytext=(dx, dy),
             textcoords="offset points",
-            fontsize=7.7,
+            fontsize=7.6,
             fontweight="bold" if "LogReg" in disp else "normal",
+            color="#1B4F72" if "LogReg" in disp else "#111111",
         )
     ax1.set_xscale("log")
-    ax1.set_xlim(0.03, 7.0)
-    ax1.set_ylim(0.112, 0.232)
+    ax1.set_xlim(0.03, 7.5)
+    ax1.set_ylim(0.111, 0.233)
     ax1.yaxis.set_major_formatter(comma_formatter(3))
-    ax1.set_xlabel("Median Waktu Fit Tunggal (detik, log)")
+    ax1.set_xlabel("Median Waktu Fit Tunggal (dtk, log)")
     ax1.set_ylabel("Mean CV Brier Score (↓ lebih baik)")
-    ax1.set_title("(b) Kalibrasi vs Biaya Waktu Fit", fontweight="bold")
-    ax1.grid(True, which="both", linestyle="--", alpha=0.45)
+    ax1.set_title("(b) Kalibrasi vs Biaya Waktu Fit", fontweight="bold", fontsize=9.5)
+    ax1.grid(True, which="both", linestyle="--", alpha=0.4)
     ax1.set_axisbelow(True)
 
     fig.savefig(FIG_DIR / "fig02_perbandingan_cv_10_model.png", bbox_inches="tight", pad_inches=0.05)
@@ -261,11 +281,11 @@ def main() -> None:
     ).fit(X_dev, y_dev).best_estimator_
 
     curve_specs = [
-        ("LogReg C=0,3*", clone(base_cands["LogisticRegression (C=0.3, P12)"]).fit(X_dev, y_dev), "-", "#111111", 1.9),
-        ("MLP (32,)", clone(base_cands["MLPClassifier ((32,) ReLU, ES)"]).fit(X_dev, y_dev), "--", "#333333", 1.4),
-        ("GB (tuned)", gb_best, "-.", "#555555", 1.4),
-        ("RF (tuned)", rf_best, ":", "#666666", 1.6),
-        ("DT (tuned)", dt_best, (0, (3, 1, 1, 1)), "#888888", 1.3),
+        ("LogReg C=0,3*", clone(base_cands["LogisticRegression (C=0.3, P12)"]).fit(X_dev, y_dev), "-", "#1B4F72", 2.0),
+        ("MLP (32,)", clone(base_cands["MLPClassifier ((32,) ReLU, ES)"]).fit(X_dev, y_dev), "--", "#8E44AD", 1.5),
+        ("GB (tuned)", gb_best, "-.", "#1E8449", 1.5),
+        ("RF (tuned)", rf_best, ":", "#D35400", 1.7),
+        ("DT (tuned)", dt_best, (0, (3, 1, 1, 1)), "#B7950B", 1.4),
     ]
 
     fig, axes = plt.subplots(1, 3, figsize=(6.35, 2.55), constrained_layout=True)
@@ -301,7 +321,7 @@ def main() -> None:
     ax_roc.grid(True, linestyle="--", alpha=0.4)
 
     cm = confusion_matrix(y_test, (lr_prob_test >= THRESHOLD_DEFAULT).astype(int), labels=[0, 1])
-    ax_cm.imshow([[0.15, 0.05], [0.10, 0.28]], cmap="Greys", vmin=0.0, vmax=0.6)
+    ax_cm.imshow([[0.42, 0.08], [0.16, 0.30]], cmap="Blues", vmin=0.0, vmax=0.75)
     cell_notes = [
         [f"TN = {cm[0,0]}\n(93,68%)", f"FP = {cm[0,1]}\n(25 Enrolled)"],
         [f"FN = {cm[1,0]}\n(36,62%)", f"TP = {cm[1,1]}\n(63,38%)"],
@@ -326,6 +346,7 @@ def main() -> None:
         "Gender": "Gender",
         "Scholarship holder": "Beasiswa",
         "Age group": "Usia",
+        "Kelompok Usia": "Usia",
         "Displaced": "Pindahan",
         "International": "Internasional",
     }
@@ -338,45 +359,45 @@ def main() -> None:
     demo_sub["disp_label"] = [make_sub_lbl(r) for _, r in demo_sub.iterrows()]
     demo_sub = demo_sub.iloc[::-1].reset_index(drop=True)
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.35, 3.55), sharey=True, constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.55), sharey=True, constrained_layout=True)
     y_idx = np.arange(len(demo_sub))
 
-    for ax, col_m, ci_l, ci_u, title_p, x_lbl in [
-        (axes[0], "recall", "recall_ci_lower", "recall_ci_upper", "(a) Recall per Subkelompok (95% Wilson CI)", "Recall (TP / [TP + FN])"),
-        (axes[1], "fpr", "fpr_ci_lower", "fpr_ci_upper", "(b) FPR per Subkelompok (95% Wilson CI)", "False Positive Rate (FP / [FP + TN])"),
+    for ax, col_m, ci_l, ci_u, title_p, x_lbl, ok_col in [
+        (axes[0], "recall", "recall_ci_lower", "recall_ci_upper", "(a) Recall (95% Wilson CI)", "Recall (TP / [TP + FN])", "#2E86C1"),
+        (axes[1], "fpr", "fpr_ci_lower", "fpr_ci_upper", "(b) FPR (95% Wilson CI)", "False Positive Rate (FP / [FP + TN])", "#CB4335"),
     ]:
         vals = demo_sub[col_m].to_numpy(dtype=float)
         err_low = np.maximum(0.0, vals - demo_sub[ci_l].to_numpy(dtype=float))
         err_high = np.maximum(0.0, demo_sub[ci_u].to_numpy(dtype=float) - vals)
-        cols = ["#d9d9d9" if st == "INSUFFICIENT_EVIDENCE" else "#595959" for st in demo_sub["evidence_status"]]
+        cols = ["#F5CBA7" if st == "INSUFFICIENT_EVIDENCE" else ok_col for st in demo_sub["evidence_status"]]
         bars = ax.barh(
             y_idx,
             vals,
             xerr=[err_low, err_high],
             height=0.60,
             color=cols,
-            edgecolor="#111111",
-            linewidth=0.9,
+            edgecolor="#1F2937",
+            linewidth=0.85,
             capsize=2.5,
-            error_kw={"elinewidth": 1.0, "ecolor": "#111111"},
+            error_kw={"elinewidth": 1.0, "ecolor": "#1F2937"},
         )
         for b, st in zip(bars, demo_sub["evidence_status"]):
             if st == "INSUFFICIENT_EVIDENCE":
                 b.set_hatch("//")
         ax.xaxis.set_major_formatter(comma_formatter(2))
-        ax.set_xlabel(x_lbl, fontsize=8.6)
-        ax.set_title(title_p, fontweight="bold", fontsize=9.1)
-        ax.grid(axis="x", linestyle="--", alpha=0.45)
+        ax.set_xlabel(x_lbl, fontsize=8.8)
+        ax.set_title(title_p, fontweight="bold", fontsize=9.4)
+        ax.grid(axis="x", linestyle="--", alpha=0.4)
         ax.set_axisbelow(True)
 
     axes[0].set_xlim(0.0, 1.02)
-    axes[1].set_xlim(0.0, 0.36)
+    axes[1].set_xlim(0.0, 0.35)
     axes[0].set_yticks(y_idx)
-    axes[0].set_yticklabels(demo_sub["disp_label"], fontsize=7.8)
+    axes[0].set_yticklabels(demo_sub["disp_label"], fontsize=8.0)
     fig.text(
         0.01,
-        -0.02,
-        "Keterangan: * = INSUFFICIENT_EVIDENCE (n_total < 50 atau n_positive < 30 atau n_negative < 30; arsiran miring).",
+        -0.025,
+        "Keterangan: * = INSUFFICIENT_EVIDENCE (n_total < 50 atau n_positive < 30 atau n_negative < 30; warna krem berarsir).",
         fontsize=7.6,
         style="italic",
     )

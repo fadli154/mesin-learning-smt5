@@ -22,7 +22,7 @@
 | 11 | Desimal koma pada teks berbahasa Indonesia | Teks dan tabel memakai koma (0,8219); Abstract berbahasa Inggris memakai titik | PASS |
 | 12 | Tabel: judul di atas, tiga garis horizontal 0,5 pt, tanpa garis vertikal | 7 tabel; 0 border vertikal ditemukan di XML | PASS |
 | 13 | Lebar tabel tidak melebihi area cetak (159,2 mm) | Ketujuh tabel tepat 159,0 mm | PASS |
-| 14 | Gambar terpusat, label panel (a)/(b)/(c), keterangan di bawah gambar | 4 gambar (145–150 mm), 300 DPI, aman untuk cetak abu-abu | PASS |
+| 14 | Gambar terpusat, label panel (a)/(b)/(c), keterangan di bawah gambar | 4 gambar berwarna (145–150 mm), 300 DPI, dengan marka/pola garis berbeda agar tetap terbaca bila dicetak abu-abu | PASS |
 | 15 | Sitasi IEEE berurutan kemunculan, ≥ 15 rujukan, ≥ 80% jurnal | [1]–[25] berurutan (dicek otomatis), 22/25 = 88,0% artikel jurnal | PASS |
 | 16 | Tidak ada halaman kosong atau judul yatim di dasar halaman | Tidak ditemukan pada inspeksi visual 15 halaman | PASS |
 

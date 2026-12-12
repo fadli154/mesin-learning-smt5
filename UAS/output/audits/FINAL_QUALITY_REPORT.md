@@ -10,8 +10,8 @@
 
 | Berkas | Ukuran | SHA-256 |
 |---|---:|---|
-| `manuscript/Artikel_Ilmiah_UAS_Final.docx` | 824.323 byte | `73F7AD2E0085232002E97649C067A628394122605448F5417231A7174FADED80` |
-| `manuscript/Artikel_Ilmiah_UAS_Final.pdf` | 920.166 byte | `50F90149853A5FF3F30C21F5C14220F283EEF0C7C6ABC48127F692796F0A5443` |
+| `manuscript/Artikel_Ilmiah_UAS_Final.docx` | 874.624 byte | `8FB147B4EB70B0726CA3B96C00F175E91598B4F8B74462EB7C08549931087B16` |
+| `manuscript/Artikel_Ilmiah_UAS_Final.pdf` | 942.494 byte | `EB5834CE6C18DEF0F733CBDE6509ACD8981B3A8E2298167FA5AACCE7C7C2B4C0` |
 | `manuscript/Artikel_Ilmiah_UAS_Final.md` | 60.125 byte | `C3CFE8B8591E8F6AE6F211AFA065CF0F1EF5BE359726FA06B94155C84122BFD3` |
 
 PDF diekspor langsung dari `.docx` melalui Microsoft Word 16.0 dan berjumlah 15 halaman.
@@ -39,6 +39,7 @@ PDF diekspor langsung dari `.docx` melalui Microsoft Word 16.0 dan berjumlah 15 
 4. Rasio waktu "seperdua puluh lima" diganti "sekitar seperdua puluh empat" sesuai Tabel 3.
 5. Baris CLM-12 di matriks klaim diperbaiki (kolom bergeser akibat koma tanpa kutip).
 6. Skrip build naskah, gambar, dan inspeksi disalin ke `scripts/` supaya hasil dapat dibangun ulang.
+7. Keempat grafik (`fig01`–`fig04`) diperbarui menjadi versi berwarna 300 DPI dengan palet kontras tinggi dan penanda/arsiran yang tetap terbaca saat dicetak abu-abu; `.docx` dan `.pdf` dibangun ulang (tetap 15 halaman).
 
 ## 4. Integritas sumber
 
