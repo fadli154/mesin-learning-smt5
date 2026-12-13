@@ -19,6 +19,6 @@
 2. **Bebas Pembuka Klise, *Em Dash* Dekoratif, & *Calque* Bahasa Inggris:** `0` kemunculan *em dash* (`—`) pada prosa naskah (`verify_text_constraints()`), `0` frasa klise (*"Di era digital"*, *"Seiring perkembangan zaman"*, *"bukan sekadar"*, *"sangat signifikan"*), serta pemakaian verba langsung EYD V.
 3. **Konsistensi Koma Desimal & Cetak Miring Istilah Asing:** Seluruh bilangan desimal teks dan tabel berbahasa Indonesia memakai koma desimal (`0,8219`, `0,1198`, `0,1238`), sedangkan *Abstract* berbahasa Inggris memakai titik desimal (`0.8219`, `0.1198`). Istilah asing teknis dicetak miring konsisten.
 4. **Batas Kata Abstrak & Kata Kunci (Terukur Saat Build `.docx` Akhir):**
-   - `Abstrak` (ID): `187` kata isi (`<= 200` kata), `5` kata kunci dipisahkan titik koma (`;`).
-   - `Abstract` (EN): `195` kata isi (`<= 200` kata), `5` *keywords* dipisahkan titik koma (`;`).
-   - Frasa `"balancing parity"`, `"bebas kebocoran waktu"`, `"kestabilan generalisasi"`, dan `"berprestasi awal baik"` dihapus atau diganti pernyataan metodologis yang proporsional (`"yang menekan risiko kebocoran waktu"`, `"stabilitas kinerja validasi internal antar-lipatan"`).
+   - `Abstrak` (ID): `196` kata isi (`<= 200` kata), `5` kata kunci dipisahkan titik koma (`;`), memisahkan secara tegas bukti seleksi *Development Set* dari hasil deskriptif terpisah partisi uji historis (`AP 0,8328`).
+   - `Abstract` (EN): `198` kata isi (`<= 200` kata), `5` *keywords* dipisahkan titik koma (`;`), ditulis dalam bahasa Inggris akademik natural bebas *translationese*.
+   - Frasa `"balancing parity"`, `"bebas kebocoran waktu"`, `"kestabilan generalisasi"`, `"berprestasi awal baik"`, `"mengungkap mengapa peningkatan kapasitas nonlinier"`, dan `"pola yang persis sama"` telah dihapus atau diganti pernyataan metodologis yang proporsional.

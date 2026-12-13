@@ -38,7 +38,7 @@ Setiap keluaran yang dihasilkan dengan bantuan AI diverifikasi melalui:
 1. Eksekusi langsung kode Python dan `nbclient` terhadap dataset mentah UCI ID `#697` yang diverifikasi *checksum* SHA-256 LF (`19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71`).
 2. Pengujian otomatis menggunakan `pytest` dan verifikator teknis `verify_reproduction.py`.
 3. Rekonsiliasi silang angka antara berkas CSV eksperimen, *Cell Output* notebook, teks artikel, dan tabel naskah.
-4. Pemeriksaan tautan DOI seluruh 25 rujukan terhadap metadata Crossref/penerbit serta inspeksi visual PDF hasil ekspor Microsoft Word.
+4. Pemeriksaan tautan DOI seluruh 30 rujukan terhadap metadata Crossref/penerbit (termasuk pembacaan teks penuh Open Access untuk 8 sumber utama) serta inspeksi visual PDF hasil ekspor Microsoft Word.
 
 ## 7. Bagian yang Diperiksa Sendiri oleh Penulis
 * `[PERLU VERIFIKASI PENULIS]` Penulis bertanggung jawab membaca ulang, menjalankan dari lingkungan bersih, memeriksa seluruh sel notebook `05_UAS_Notebook_Artikel_Ilmiah_Pembelajaran_Mesin.ipynb`, meninjau isi naskah akhir `Artikel_Ilmiah_UAS_Final.pdf`, serta memastikan kesesuaian seluruh pernyataan sebelum pengumpulan/submission.

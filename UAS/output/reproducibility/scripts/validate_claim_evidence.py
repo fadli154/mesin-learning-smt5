@@ -316,9 +316,9 @@ def _evaluate_claims(df_matrix: pd.DataFrame, blocks: dict[str, str], md_text: s
     _verify_placement(
         "CLM-15",
         ["65,79%", "83,33%", "#801", "#535", "#117", "#38"],
-        ["65,79%", "83,33%", "#801", "#535", "#117", "#38", "Waktu terjadinya"],
-        ["65,79%", "83,33%", "#801", "Waktu terjadinya"],
-        forbidden_phrases=[r"putus studi pasca-Sem\.\s*1"],
+        ["65,79%", "83,33%", "#801", "#535", "#117", "#38", "waktu terjadinya"],
+        ["65,79%", "83,33%", "#801", "waktu terjadinya"],
+        forbidden_phrases=[r"putus studi pasca-Sem\.\s*1", r"mengungkap mengapa peningkatan kapasitas nonlinier"],
     )
     out["CLM-15"] = ("MANUAL_REVIEW_REQUIRED", "All Enrolled FP ratios & 4 case rows verified (#801 timing unassumed); qualitative interpretation requires human review")
 

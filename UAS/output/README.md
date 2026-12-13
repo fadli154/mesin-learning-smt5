@@ -17,6 +17,7 @@ UAS/
     ├── README.md                                        berkas ini
     ├── FINAL_CHANGELOG.md                               ringkasan perubahan revisi final
     ├── FINAL_CORRECTION_CHANGELOG.md                    log perbaikan engineering & integritas ilmiah akhir
+    ├── FINAL_SCIENTIFIC_REFINEMENT_REPORT.md          laporan penyempurnaan ilmiah akhir & kesiapan pengumpulan (13 butir)
     ├── REMAINING_AUTHOR_ACTIONS.md                      daftar butir [PERLU VERIFIKASI PENULIS]
     ├── CORRECTIVE_ACTION_LOG.md                         log tindakan korektif tahap 1
     ├── model_card.md                                    model card terpadu & tata kelola etika
@@ -24,8 +25,8 @@ UAS/
     ├── CONTRIBUTION_STATEMENT.md                        pernyataan kontribusi penulis
     ├── 01_WORKSPACE_AUDIT.md, 02_SKILL_USAGE_AUDIT.md, 03_TEMPLATE_STYLE_AUDIT.md
     ├── 04_CLAIM_EVIDENCE_MATRIX.csv                     17 klaim artikel -> path bukti eksplisit relatif thd UAS/
-    ├── 05_REFERENCE_AUDIT.md & reference_audit.md       audit 25 rujukan + tabel klasifikasi verifikasi
-    ├── references_verified.csv & references.bib         metadata bibliografis & BibTeX IEEE
+    ├── REFERENCE_AUDIT.md & 05_REFERENCE_AUDIT.md     audit 30 rujukan IEEE (90,0% jurnal, 8 FULL_TEXT_VERIFIED)
+    ├── references_verified.csv & references.bib         metadata bibliografis 30 rujukan & BibTeX IEEE (sinkron 1-ke-1)
     ├── provenance/                                      historical_experiment_provenance.md & 7 bukti CSV P11-P14 terbundel
     ├── archive/                                         arsip pre_correction (v1..uas4) & legacy_experiments_stage1_root
     ├── decision_log/FINAL_MODEL_SELECTION.md            berita acara pemilihan model & pengungkapan provenance C=0,3

@@ -40,8 +40,16 @@ def _strip_md_formatting(text: str) -> str:
 
 def _strip_changelog_and_negations(text: str) -> str:
     kept = []
+    in_banned_list = False
     for line in text.splitlines():
         low = line.lower()
+        if "banned_phrases = [" in low or "forbidden_patterns = [" in low:
+            in_banned_list = True
+            continue
+        if in_banned_list:
+            if "]" in line:
+                in_banned_list = False
+            continue
         if any(m in low for m in [
             "dihapus", "diganti menjadi", "diubah menjadi", "tidak boleh", "tidak diklaim",
             "larangan", "bukan verifikasi semantik", "bukan pembuktian semantik", "jangan",
@@ -107,25 +115,36 @@ def main() -> int:
         f"inner={noes.get('inner_warning_count_total')}, outer={noes.get('outer_refit_warning_count_total')}, total={noes.get('total_warning_count')}",
     ))
 
-    # 3. Generator -> MD -> DOCX -> PDF Sync
+    # 3. Generator -> MD -> DOCX -> PDF Sync + 1-to-1 References Parity
     ms_gen = _load_module(MANUSCRIPT_GEN_PATH, "build_uas_manuscript")
     md_text = MD_PATH.read_text(encoding="utf-8")
     doc = docx.Document(DOCX_PATH)
     docx_full_text = "\n".join([p.text for p in doc.paragraphs] + [" | ".join(c.text.strip() for c in r.cells) for t in doc.tables for r in t.rows])
+    refs_df = pd.read_csv(OUT_DIR / "references_verified.csv")
+    refs_match = (
+        len(refs_df) == len(ms_gen.REFERENCES_IEEE) == 30
+        and all(
+            ms_gen.REFERENCES_IEEE[i].startswith(f"[{int(row['ref_num'])}]\t")
+            and str(int(row["year"])) in ms_gen.REFERENCES_IEEE[i]
+            and (pd.isna(row["doi"]) or str(row["doi"]).strip() == "" or str(row["doi"]).lower() in ms_gen.REFERENCES_IEEE[i].lower())
+            for i, (_, row) in enumerate(refs_df.iterrows())
+        )
+    )
     ok_sync = (
         ms_gen.ABSTRAK_ID in md_text
         and ms_gen.ABSTRACT_EN in md_text
         and _strip_md_formatting(ms_gen.ABSTRAK_ID) in docx_full_text
         and _strip_md_formatting(ms_gen.ABSTRACT_EN) in docx_full_text
         and len(doc.tables) == 7
+        and refs_match
         and PDF_PATH.is_file()
         and PDF_PATH.stat().st_size > 500_000
         and PDF_PATH.stat().st_mtime >= DOCX_PATH.stat().st_mtime - 1.0
     )
     results.append((
-        "3. Manuscript Generator -> MD -> DOCX -> PDF Sync",
+        "3. Manuscript Generator -> MD -> DOCX -> PDF Sync & 30-Ref 1-to-1 Parity",
         ok_sync,
-        f"ABSTRAK_ID/EN matched, docx_tables={len(doc.tables)}, pdf_size={PDF_PATH.stat().st_size}B",
+        f"ABSTRAK_ID/EN matched, docx_tables={len(doc.tables)}, refs_30_match={refs_match}, pdf_size={PDF_PATH.stat().st_size}B",
     ))
 
     # 4. Forbidden Claims & Contradictions Sweep (Generators + MD + DOCX + Audits)
@@ -147,6 +166,8 @@ def main() -> int:
         r"berprestasi awal baik",
         r"validasi semantik menyeluruh",
         r"validasi semantik otomatis",
+        r"mengungkap mengapa peningkatan kapasitas nonlinier",
+        r"pola yang persis sama",
         r"\bTabel\s+8\b",
     ]
     ms_gen_src = MANUSCRIPT_GEN_PATH.read_text(encoding="utf-8")
@@ -168,9 +189,11 @@ def main() -> int:
                 bad_hits.append(f"{label}:{pat}")
 
     has_positive_fixes = (
-        "tiga konfigurasi pohon yang menjalani penyetelan *Nested-CV* pada protokol utama" in md_text
+        "tiga konfigurasi pohon yang menjalani *Nested-CV* pada protokol utama" in md_text
         and "0,0085" in md_text
-        and "Waktu terjadinya *dropout* dan penyebabnya tidak dapat ditentukan dari data yang tersedia" in md_text
+        and "waktu terjadinya *dropout*" in md_text
+        and "tidak menghasilkan pola kesalahan yang identik" in md_text
+        and "tanpa memakai skor partisi uji historis" in md_text
         and "Harmonized 5×3 Nested Cross-Validation" in nb_gen_src
     )
     results.append((
