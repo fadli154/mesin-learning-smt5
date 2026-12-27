@@ -20,7 +20,7 @@ Alat AI **tidak** digunakan untuk:
 Setiap kode, tabel, dan angka yang disusun dengan bantuan AI diverifikasi melalui:
 1. Verifikasi checksum SHA-256 (LF-normalized) dataset UCI `#697` pada `scripts/download_data.py`.
 2. Eksekusi langsung skrip eksperimen (`scripts/run_experiments.py`, `scripts/evaluate.py`, `scripts/generate_reports.py`) dan pencocokan silang seluruh angka di laporan terhadap CSV keluaran.
-3. Pengujian otomatis menggunakan `pytest` pada seluruh 5 berkas uji di `tests/`.
+3. Pengujian otomatis menggunakan `pytest` pada seluruh 6 berkas uji (20 tes) di `tests/` (`reports/testing/pytest_report.txt`).
 4. Eksekusi ulang seluruh notebook di `notebooks/` dari *fresh kernel* tanpa *fallback* angka manual.
 5. Verifikasi DOI dan metadata 30 referensi terhadap penerbit dan Crossref (`docs/REFERENCES.md`), serta verifikasi profil jurnal sasaran langsung pada portal SINTA (`docs/SUBMISSION_STATUS.md`).
 

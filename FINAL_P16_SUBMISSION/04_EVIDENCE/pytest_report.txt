@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- <PYTHON_ENV>
+cachedir: .pytest_cache
+rootdir: <REPO_ROOT>
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.8, anyio-4.15.1
+collecting ... collected 20 items
+
+tests/test_config.py::test_default_yaml_loads_and_matches_schema PASSED  [  5%]
+tests/test_config.py::test_invalid_yaml_values_raise_value_error PASSED  [ 10%]
+tests/test_config.py::test_config_override_changes_experiment_parameters PASSED [ 15%]
+tests/test_config.py::test_manifest_verified_only_when_all_requirements_met PASSED [ 20%]
+tests/test_config.py::test_manifest_missing_metadata_returns_not_verified PASSED [ 25%]
+tests/test_config.py::test_manifest_wrong_output_hash_returns_failed PASSED [ 30%]
+tests/test_config.py::test_manifest_mismatched_run_id_returns_failed PASSED [ 35%]
+tests/test_config.py::test_manifest_missing_output_file_returns_failed PASSED [ 40%]
+tests/test_config.py::test_manifest_changed_config_returns_failed PASSED [ 45%]
+tests/test_config.py::test_manifest_changed_dataset_hash_returns_failed PASSED [ 50%]
+tests/test_data.py::test_raw_dataset_exists_and_checksum_matches PASSED  [ 55%]
+tests/test_data.py::test_raw_schema_dimensions_and_quality PASSED        [ 60%]
+tests/test_evaluation.py::test_binary_metrics_and_manual_confusion_verification PASSED [ 65%]
+tests/test_evaluation.py::test_wilson_interval_and_subgroup_audit_bounds PASSED [ 70%]
+tests/test_pipeline.py::test_validate_feature_columns_rejects_leakage PASSED [ 75%]
+tests/test_pipeline.py::test_pipeline_fits_only_on_train_and_outputs_valid_probabilities PASSED [ 80%]
+tests/test_reproducibility.py::test_default_yaml_config_matches_seed PASSED [ 85%]
+tests/test_reproducibility.py::test_deterministic_split_and_logreg_predictions PASSED [ 90%]
+tests/test_splits.py::test_locked_split_disjoint_and_stratified PASSED   [ 95%]
+tests/test_splits.py::test_no_enrolled_split_excludes_enrolled_cleanly PASSED [100%]
+
+============================= 20 passed in 3.77s ==============================
+

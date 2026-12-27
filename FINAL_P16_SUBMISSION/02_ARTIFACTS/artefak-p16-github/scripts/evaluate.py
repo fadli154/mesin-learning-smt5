@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from student_dropout_ml.config import ARTIFACTS_DIR, CONFIG_PATH, METRICS_DIR, RAW_DATA_PATH, TABLES_DIR, load_config
-from student_dropout_ml.data import create_locked_split, create_no_enrolled_split, load_raw_dataset
+from student_dropout_ml.data import compute_lf_sha256, create_locked_split, create_no_enrolled_split, load_raw_dataset
 from student_dropout_ml.evaluation import (
     compute_binary_metrics,
     compute_subgroup_wilson_audit,
@@ -24,7 +24,7 @@ from student_dropout_ml.evaluation import (
     manual_verify_confusion_metrics,
 )
 from student_dropout_ml.models import get_primary_10_models
-from student_dropout_ml.reporting import save_json
+from student_dropout_ml.reporting import build_evaluation_manifest, save_json
 from student_dropout_ml.validation import validate_feature_columns
 
 
@@ -150,11 +150,35 @@ def main() -> int:
     sens_sum.to_csv(TABLES_DIR / "sensitivity_no_enrolled.csv", index=False)
 
     elapsed = time.perf_counter() - t0
+    exp_manifest_path = METRICS_DIR / "experiment_manifest.json"
+    run_id = "unlinked-eval-run"
+    if exp_manifest_path.is_file():
+        import json as _json
+        run_id = _json.loads(exp_manifest_path.read_text(encoding="utf-8")).get("run_id", run_id)
+
+    eval_outputs = [
+        TABLES_DIR / "historical_test_evaluation.csv",
+        TABLES_DIR / "historical_test_predictions.csv",
+        TABLES_DIR / "subgroup_evaluation.csv",
+        TABLES_DIR / "error_analysis.csv",
+        TABLES_DIR / "sensitivity_no_enrolled.csv",
+    ]
+    eval_manifest = build_evaluation_manifest(
+        run_id=run_id,
+        config=cfg,
+        dataset_sha256=compute_lf_sha256(RAW_DATA_PATH),
+        output_files=eval_outputs,
+        historical_test_note="n=885 partition previously accessed in P11-P12; reported descriptively as historical held-out evaluation, not as independent blind test.",
+        execution_status="COMPLETED",
+    )
+    save_json(eval_manifest, METRICS_DIR / "evaluation_manifest.json")
+
     save_json({
+        "run_id": run_id,
         "status": "COMPLETED",
         "elapsed_sec": round(elapsed, 2),
         "config_sha256": cfg.config_sha256,
-        "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively, not as independent blind test.",
+        "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively as historical held-out evaluation, not as independent blind test.",
         "logreg_historical_ap": float(hist_df.loc[hist_df["model"].str.contains("C=0.3"), "ap"].iloc[0]),
         "logreg_fp_total": int(hist_df.loc[hist_df["model"].str.contains("C=0.3"), "fp"].iloc[0]),
         "logreg_fp_from_enrolled": int(hist_df.loc[hist_df["model"].str.contains("C=0.3"), "fp_from_enrolled"].iloc[0]),

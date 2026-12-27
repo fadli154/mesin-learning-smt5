@@ -3,24 +3,29 @@
   "evidence_validation": {
     "status": "VERIFIED",
     "run_id": "run-20261227T180413Z-f9394374",
+    "verification_scope": "10 experiment CSVs (experiment_manifest) + 5 evaluation CSVs (evaluation_manifest) + 5 article figures & quality CSVs",
     "checks": {
-      "manifest_present": true,
+      "exp_manifest_present": true,
+      "eval_manifest_present": true,
       "run_id_present": true,
+      "run_id_consistent": true,
       "dataset_sha256_valid": true,
       "config_sha256_valid": true,
       "seed_present": true,
       "model_parameters_present": true,
       "validation_strategy_present": true,
       "package_versions_present": true,
-      "output_files_present": true,
-      "output_file_hashes_valid": true
+      "exp_outputs_present": true,
+      "exp_output_hashes_valid": true,
+      "eval_outputs_present": true,
+      "eval_output_hashes_valid": true
     },
-    "checks_passed": 10,
-    "checks_total": 10,
+    "checks_passed": 14,
+    "checks_total": 14,
     "issues": []
   },
   "environment": {
-    "timestamp_utc": "2026-12-27T18:07:22.801673+00:00",
+    "timestamp_utc": "2026-12-27T18:29:20.497360+00:00",
     "python_version": "3.14.5",
     "os_platform": "Windows 11 (AMD64)",
     "logical_cpu_cores": 16,
@@ -89,10 +94,11 @@
     "mlp_no_es_outer_convergence_warnings": 5
   },
   "evaluation_meta": {
+    "run_id": "run-20261227T180413Z-f9394374",
     "status": "COMPLETED",
-    "elapsed_sec": 116.4,
+    "elapsed_sec": 136.96,
     "config_sha256": "356f950d3f519e2b70c1cffc003a332cfe613fcf1296ad249fe26517b9d4131b",
-    "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively, not as independent blind test.",
+    "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively as historical held-out evaluation, not as independent blind test.",
     "logreg_historical_ap": 0.8328422574728879,
     "logreg_fp_total": 38,
     "logreg_fp_from_enrolled": 25

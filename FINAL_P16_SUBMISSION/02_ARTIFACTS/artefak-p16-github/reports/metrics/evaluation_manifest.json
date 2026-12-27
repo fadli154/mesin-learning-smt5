@@ -1,0 +1,38 @@
+{
+  "run_id": "run-20261227T180413Z-f9394374",
+  "created_at": "2026-12-27T18:29:13.352494+00:00",
+  "dataset_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71",
+  "config_sha256": "356f950d3f519e2b70c1cffc003a332cfe613fcf1296ad249fe26517b9d4131b",
+  "seed": 42,
+  "threshold_default": 0.5,
+  "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively as historical held-out evaluation, not as independent blind test.",
+  "expected_output_count": 5,
+  "output_files": [
+    {
+      "path": "reports/tables/historical_test_evaluation.csv",
+      "sha256": "4fd4df3e0c81c93231da62ab9fcfa883983bdb665f35cd35ac7287edee8b2bb5",
+      "size_bytes": 1863
+    },
+    {
+      "path": "reports/tables/historical_test_predictions.csv",
+      "sha256": "0f56f6ec987e6f79c0c0811dfd4fa195aaed867cdd155dcf9c00db7272a7e314",
+      "size_bytes": 93968
+    },
+    {
+      "path": "reports/tables/subgroup_evaluation.csv",
+      "sha256": "372b9aca0cb39ca5ca530ee451164fa9ce28ad6d5acf6915589ba1a8b6b86a25",
+      "size_bytes": 2931
+    },
+    {
+      "path": "reports/tables/error_analysis.csv",
+      "sha256": "27825177408372fb687fe4fbc29902340cbe88ba1ff924a3112c680507fd71ea",
+      "size_bytes": 1584
+    },
+    {
+      "path": "reports/tables/sensitivity_no_enrolled.csv",
+      "sha256": "c9139064b881e9e342b4a9242a59126a19d2a8f611e31c586fcb851eca1a46fe",
+      "size_bytes": 1434
+    }
+  ],
+  "execution_status": "COMPLETED"
+}

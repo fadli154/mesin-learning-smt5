@@ -1,0 +1,6 @@
+filename,document_type,author,last_modified_by,created,modified,status,action_taken
+01_ARTICLE/classroom_author_version/ARTICLE_CLASSROOM_AUTHOR_VERSION.docx,DOCX,Fadli Hifziansyah,Fadli Hifziansyah,2026-12-27T18:27:40+00:00,2026-12-27T18:27:40+00:00,CLEAN,Replaced template author/dates with Fadli Hifziansyah & actual UTC timestamp
+01_ARTICLE/journal_anonymized_version/ARTICLE_JOURNAL_ANONYMIZED.docx,DOCX,Anonymous,Anonymous,2026-12-27T18:27:40+00:00,2026-12-27T18:27:40+00:00,CLEAN,Removed author/affiliation/email from body & metadata for double-blind review
+03_PERTEMUAN_16/241730042_Fadli_Hifziansyah_Refleksi_P16.docx,DOCX,Fadli Hifziansyah,Fadli Hifziansyah,2026-12-27T18:28:30+00:00,2026-12-27T18:28:30+00:00,CLEAN,Generated fresh with Fadli Hifziansyah metadata & 20-test sync
+03_PERTEMUAN_16/241730042_Fadli_Hifziansyah_Checklist_P16.docx,DOCX,Fadli Hifziansyah,Fadli Hifziansyah,2026-12-27T18:29:13+00:00,2026-12-27T18:29:13+00:00,CLEAN,Generated fresh with honest 12-item statuses
+03_PERTEMUAN_16/241730042_Fadli_Hifziansyah_Status_Artikel_dan_Revisi_P16.docx,DOCX,Fadli Hifziansyah,Fadli Hifziansyah,2026-12-27T18:29:13+00:00,2026-12-27T18:29:13+00:00,CLEAN,Generated fresh with NOT SUBMITTED status & updated repo paths

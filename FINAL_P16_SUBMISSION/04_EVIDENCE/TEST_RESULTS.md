@@ -8,13 +8,13 @@ Lingkungan: Windows 11 (AMD64), Python `3.14.5`, `scikit-learn 1.9.1`, `numpy 2.
 
 | Berkas Uji | Jumlah Test | Status | Cakupan |
 |---|---:|---|---|
-| `tests/test_config.py` | 4 | `PASS` | Load YAML `configs/default.yaml`, validasi skema & rentang, override konfigurasi, penolakan manifest hilang pada `validate_evidence_status()` |
+| `tests/test_config.py` | 10 | `PASS` | Load YAML `configs/default.yaml`, validasi skema & rentang, override konfigurasi, serta 7 skenario manifest ketat (`VERIFIED`, metadata hilang, hash salah, `run_id` tidak cocok, output hilang, config berubah, dataset berubah) |
 | `tests/test_data.py` | 2 | `PASS` | Keberadaan dataset mentah, LF SHA-256 UCI `#697`, dimensi 4.424×37, 0 missing, 0 duplikasi |
 | `tests/test_splits.py` | 2 | `PASS` | Disjoint split 80/20 (`3.539` / `885`), stratifikasi kelas, split tanpa `Enrolled` |
 | `tests/test_pipeline.py` | 2 | `PASS` | Pencegahan kebocoran kolom terlarang & isolasi `ColumnTransformer` dalam `Pipeline` |
 | `tests/test_evaluation.py` | 2 | `PASS` | Verifikasi manual matriks kebingungan & batas selang Wilson 95% CI |
 | `tests/test_reproducibility.py` | 2 | `PASS` | Konsistensi `SEED = 42` & determinisme probabilitas `LogReg (C=0.3)` (`max_abs_diff = 0.0`) |
-| **Total** | **14** | **`14 passed in 3.07s`** | **Seluruh 6 berkas uji lulus** |
+| **Total** | **20** | **`20 passed`** | **Seluruh 6 berkas uji lulus (lihat `reports/testing/pytest_report.txt`)** |
 
 ## 2. Eksekusi Pipeline Eksperimen & Laporan
 
@@ -23,7 +23,7 @@ Lingkungan: Windows 11 (AMD64), Python `3.14.5`, `scikit-learn 1.9.1`, `numpy 2.
 | 1. Unduh & checksum UCI `#697` | `python scripts/download_data.py` | `< 3 dtk` | `PASS` |
 | 2. Eksperimen CV, OOF, Timing, Harmonized Nested-CV | `python scripts/run_experiments.py` | `468,02 dtk` | `PASS` (`experiment_manifest.json` dibuat, `MLP no-ES warnings = 5` outer) |
 | 3. Evaluasi historical held-out, error, subgroup, sensitivitas | `python scripts/evaluate.py` | `116,40 dtk` | `PASS` (`historical_test_predictions.csv` & `logreg_c03_pipeline.joblib` dibuat) |
-| 4. Kualitas data, 5 gambar artikel & validasi bukti ketat | `python scripts/generate_reports.py` | `~2 dtk` | `PASS` (`status = VERIFIED`, `10/10` manifest checks, `18` CSV, `5` PNG `article_fig01..05.png`) |
+| 4. Kualitas data, 5 gambar artikel & validasi bukti ketat | `python scripts/generate_reports.py` | `~2 dtk` | `PASS` (`status = VERIFIED`, `14/14` cek manifest eksperimen + evaluasi, `18` CSV, `5` PNG `article_fig01..05.png`) |
 
 ## 3. Eksekusi *Fresh-Kernel* 4 Notebook (`nbclient`)
 

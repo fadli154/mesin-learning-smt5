@@ -1,8 +1,9 @@
 {
+  "run_id": "run-20261227T180413Z-f9394374",
   "status": "COMPLETED",
-  "elapsed_sec": 116.4,
+  "elapsed_sec": 136.96,
   "config_sha256": "356f950d3f519e2b70c1cffc003a332cfe613fcf1296ad249fe26517b9d4131b",
-  "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively, not as independent blind test.",
+  "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively as historical held-out evaluation, not as independent blind test.",
   "logreg_historical_ap": 0.8328422574728879,
   "logreg_fp_total": 38,
   "logreg_fp_from_enrolled": 25
