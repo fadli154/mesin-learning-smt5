@@ -21,7 +21,7 @@ UAS/
 │   ├── Daftar_Referensi_Terverifikasi.csv               30 rujukan IEEE terverifikasi
 │   └── Daftar_Referensi.bib                             Daftar pustaka format BibTeX
 ├── 02_Notebook/                               Notebook penelitian & tugas
-│   ├── 241730042_Fadli_Hifziansyah_Notebook_UAS.ipynb   Notebook resmi UAS (tereksekusi bersih)
+│   ├── 241730042_Fadli_Hifziansyah_UAS_Pembelajaran_Mesin.ipynb   Notebook resmi UAS (tereksekusi bersih)
 │   └── 04_TUGAS_P16_Pemeriksaan_Akhir_Artikel_dan_Bukti_Publikasi.ipynb  Templat tugas P16 dosen
 ├── 03_Data_dan_Kode/                          Dataset publik, kode sumber, & pengujian
 │   ├── data/                                            Dataset UCI #697 (CC BY 4.0) & checksum SHA-256
