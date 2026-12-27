@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "student-dropout-ml"
+version = "1.0.0"
+description = "Comparative ML pipeline for early student dropout risk prediction using first-semester features (UCI #697)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Fadli Hifziansyah" }
+]
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2,<4.0",
+    "scipy>=1.12,<2.0",
+    "scikit-learn>=1.5,<2.0",
+    "matplotlib>=3.8,<4.0",
+    "joblib>=1.3,<2.0",
+    "PyYAML>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

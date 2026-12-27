@@ -1,0 +1,29 @@
+project:
+  name: student_dropout_ml
+  seed: 42
+
+dataset:
+  uci_id: 697
+  name: "Predict Students' Dropout and Academic Success"
+  url: "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success"
+  zip_url: "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip"
+  doi: "10.24432/C5MC89"
+  license: "CC BY 4.0"
+  expected_lf_sha256: "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71"
+  delimiter: ";"
+  target_col: "Target"
+  binary_target_col: "label_dropout"
+
+split:
+  test_size: 0.20
+  stratify_col: "Target"
+  cv_n_splits: 5
+  inner_n_splits: 3
+  threshold_default: 0.50
+  repeated_timing_runs: 5
+
+selected_model:
+  name: "LogisticRegression (C=0.3, P12)"
+  C: 0.3
+  solver: "lbfgs"
+  max_iter: 2000

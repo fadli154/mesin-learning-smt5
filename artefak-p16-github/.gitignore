@@ -1,0 +1,43 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets & Environment Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw & Interim Datasets (acquired via scripts/download_data.py)
+data/raw/*.csv
+data/raw/*.zip
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Binary Model Artifacts & Logs
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.onnx
+!artifacts/.gitkeep
+!artifacts/README.md
+*.log
+*.tmp
+
+# OS Junk
+.DS_Store
+Thumbs.db

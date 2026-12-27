@@ -1,0 +1,72 @@
+{
+  "status": "VERIFIED",
+  "environment": {
+    "timestamp_utc": "2026-12-27T17:10:59.028611+00:00",
+    "python_version": "3.14.5",
+    "os_platform": "Windows 11 (AMD64)",
+    "logical_cpu_cores": 16,
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "seed": 42,
+    "dataset_expected_lf_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71"
+  },
+  "tables_generated": [
+    "baseline_comparison.csv",
+    "cv_model_comparison.csv",
+    "cv_model_per_fold.csv",
+    "data_quality_report.csv",
+    "dataset_summary.csv",
+    "error_analysis.csv",
+    "harmonized_nested_cv_per_fold.csv",
+    "harmonized_nested_cv_summary.csv",
+    "historical_test_evaluation.csv",
+    "logreg_coefficients_dev.csv",
+    "oof_calibration_bins.csv",
+    "oof_calibration_summary.csv",
+    "oof_predictions_dev.csv",
+    "sensitivity_no_enrolled.csv",
+    "subgroup_evaluation.csv",
+    "target_distribution.csv",
+    "timing_benchmark_dev_only.csv"
+  ],
+  "figures_generated": [
+    "fig01_target_distribution.png",
+    "fig02_cv_model_comparison.png",
+    "fig03_pr_and_roc_curves.png",
+    "fig04_confusion_matrix_historical_test.png",
+    "fig05_subgroup_wilson_ci.png"
+  ],
+  "experiments_meta": {
+    "status": "VERIFIED",
+    "elapsed_sec": 477.36,
+    "n_dev": 3539,
+    "n_test_historical": 885,
+    "environment": {
+      "timestamp_utc": "2026-12-27T17:06:38.775375+00:00",
+      "python_version": "3.14.5",
+      "os_platform": "Windows 11 (AMD64)",
+      "logical_cpu_cores": 16,
+      "numpy": "2.4.4",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "scikit_learn": "1.9.1",
+      "matplotlib": "3.10.9",
+      "joblib": "1.6.0",
+      "seed": 42,
+      "dataset_expected_lf_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71"
+    },
+    "mlp_no_es_outer_convergence_warnings": 5
+  },
+  "evaluation_meta": {
+    "status": "VERIFIED",
+    "elapsed_sec": 122.3,
+    "historical_test_note": "n=885 partition previously accessed in P11-P12; reported descriptively, not as independent blind test.",
+    "logreg_historical_ap": 0.8328422574728879,
+    "logreg_fp_total": 38,
+    "logreg_fp_from_enrolled": 25
+  }
+}

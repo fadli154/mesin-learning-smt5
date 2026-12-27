@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you reference this research artifact or codebase, please cite it using the metadata below."
+type: software
+title: "Early Student Dropout Risk Prediction Using First-Semester Features: Reproducible Comparative ML Artifact"
+authors:
+  - family-names: "Hifziansyah"
+    given-names: "Fadli"
+    affiliation: "Program Studi Informatika, Universitas Islam Negeri Sultan Maulana Hasanuddin Banten"
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - "student dropout prediction"
+  - "educational data mining"
+  - "machine learning"
+  - "reproducibility"
+  - "average precision"
+  - "calibration"
+references:
+  - type: dataset
+    title: "Predict Students' Dropout and Academic Success"
+    authors:
+      - family-names: "Realinho"
+        given-names: "Valentim"
+      - family-names: "Vieira Martins"
+        given-names: "Mónica"
+      - family-names: "Machado"
+        given-names: "Jorge"
+      - family-names: "Baptista"
+        given-names: "Luís"
+    year: 2021
+    doi: "10.24432/C5MC89"
+    url: "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success"
