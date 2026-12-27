@@ -1,0 +1,83 @@
+{
+  "run_id": "run-20261227T180413Z-f9394374",
+  "created_at": "2026-12-27T18:04:13.773020+00:00",
+  "seed": 42,
+  "dataset_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71",
+  "config_sha256": "356f950d3f519e2b70c1cffc003a332cfe613fcf1296ad249fe26517b9d4131b",
+  "python_version": "3.14.5",
+  "package_versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0"
+  },
+  "model_name": "LogisticRegression (C=0.3, P12)",
+  "model_parameters": {
+    "C": 0.3,
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "harmonized_search_candidates": {
+      "LogisticRegression": 6,
+      "DecisionTree": 24,
+      "RandomForest": 18,
+      "GradientBoosting": 24,
+      "MLP_no_ES": 8
+    }
+  },
+  "validation_strategy": "5-fold Stratified CV + Harmonized 5x3 Nested-CV (Dev n=3539)",
+  "output_files": [
+    {
+      "path": "reports/tables/cv_model_comparison.csv",
+      "sha256": "36fb078d005b5d3245b9e0814eca4475b98b7d390b6cb90f3886bdb2d227eec0",
+      "size_bytes": 4333
+    },
+    {
+      "path": "reports/tables/cv_model_per_fold.csv",
+      "sha256": "7e752f3e992fab35baef91a84672527f53eaf44b06939f9c243b649e8a8d5428",
+      "size_bytes": 21977
+    },
+    {
+      "path": "reports/tables/baseline_comparison.csv",
+      "sha256": "171e228f3a811775f34ab8f7a4353298fa08c21993d42c4da607c3e9846586d8",
+      "size_bytes": 1244
+    },
+    {
+      "path": "reports/tables/oof_calibration_summary.csv",
+      "sha256": "9294c8f6a376787dc63a7423fda9f7154ebd4b7cb7474a4b1522f00c18079d7d",
+      "size_bytes": 873
+    },
+    {
+      "path": "reports/tables/oof_calibration_bins.csv",
+      "sha256": "60c2804fd0c5a90231f07e616a04022750825a21189f63a55d32524b2a7eb095",
+      "size_bytes": 4860
+    },
+    {
+      "path": "reports/tables/oof_predictions_dev.csv",
+      "sha256": "88b8869693ef3413cde300c1fd54e1c4b2651100f02becc9a0d912214f9d41f6",
+      "size_bytes": 339537
+    },
+    {
+      "path": "reports/tables/logreg_coefficients_dev.csv",
+      "sha256": "0606567e4eb15f248d982e5c4500d3e7b87d3a1df1784795510b06dd3e82e85c",
+      "size_bytes": 93597
+    },
+    {
+      "path": "reports/tables/timing_benchmark_dev_only.csv",
+      "sha256": "ef316ed5d20fdfff341dd4d0fa63202650064be7dd247ec8d59ca6cc7d4af700",
+      "size_bytes": 1231
+    },
+    {
+      "path": "reports/tables/harmonized_nested_cv_summary.csv",
+      "sha256": "ba5ebdc3468d7b80a586a4b72068363ec45a45056d287f74c0ab9b1842928d7c",
+      "size_bytes": 2499
+    },
+    {
+      "path": "reports/tables/harmonized_nested_cv_per_fold.csv",
+      "sha256": "74e4b6d5fa6c56d3e9fdc3174ee0359c04bc94863a15dda6b39be66c788547c3",
+      "size_bytes": 15337
+    }
+  ],
+  "execution_status": "COMPLETED"
+}

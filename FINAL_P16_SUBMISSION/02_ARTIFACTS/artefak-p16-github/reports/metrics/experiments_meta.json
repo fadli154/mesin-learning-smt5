@@ -1,0 +1,25 @@
+{
+  "run_id": "run-20261227T180413Z-f9394374",
+  "status": "COMPLETED",
+  "elapsed_sec": 468.02,
+  "n_dev": 3539,
+  "n_test_historical": 885,
+  "environment": {
+    "timestamp_utc": "2026-12-27T18:04:13.774652+00:00",
+    "python_version": "3.14.5",
+    "os_platform": "Windows 11 (AMD64)",
+    "logical_cpu_cores": 16,
+    "package_versions": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.6",
+      "scipy": "1.17.1",
+      "scikit_learn": "1.9.1",
+      "matplotlib": "3.10.9",
+      "joblib": "1.6.0"
+    },
+    "seed": 42,
+    "dataset_expected_lf_sha256": "19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71",
+    "config_sha256": "356f950d3f519e2b70c1cffc003a332cfe613fcf1296ad249fe26517b9d4131b"
+  },
+  "mlp_no_es_outer_convergence_warnings": 5
+}

@@ -1,6 +1,7 @@
-# Laporan Audit Akhir Artefak Pertemuan 16
+# Laporan Audit Akhir Artefak Pertemuan 16 (Remediasi Final)
 
-Tanggal audit: `2026-12-27`  
+Tanggal audit: `2026-12-28`  
+Run ID eksperimen: `run-20261227T180413Z-f9394374`  
 Repositori: `artefak-p16-github/`  
 Mahasiswa: **Fadli Hifziansyah** (NIM `241730042`, Kelas `5 INF B`, Program Studi Informatika, UIN Sultan Maulana Hasanuddin Banten)
 
@@ -8,31 +9,24 @@ Mahasiswa: **Fadli Hifziansyah** (NIM `241730042`, Kelas `5 INF B`, Program Stud
 
 | Gate | Cakupan Pemeriksaan | Status | Bukti Aktual |
 |---|---|---|---|
-| **Gate A** | Kelengkapan struktur folder, konfigurasi, skrip, `docs/`, dan `deliverables/` | `PASS` | 29 berkas wajib terverifikasi tersedia. |
-| **Gate B** | Tidak ada berkas `LICENSE` yang dibuat tanpa pilihan penulis | `PASS` | `LICENSE` belum dibuat; dijelaskan di `README.md` Bagian 21. |
-| **Gate C** | Keempat notebook bebas *fallback* angka manual dan bebas error *fresh kernel* | `PASS` | `01_data_audit.ipynb` (`3,75s`), `02_experiment_reproduction.ipynb` (`2,28s`), `03_error_and_bias_analysis.ipynb` (`2,30s`), `04_p16_final_review.ipynb` (`2,24s`) — 0 error, 0 *fallback* DataFrame. |
-| **Gate D** | Seluruh tabel CSV dan grafik PNG berasal dari eksekusi aktual | `PASS` | `17` tabel CSV + `5` grafik PNG 300 DPI dibangkitkan langsung oleh `run_experiments.py` (`477,36s`), `evaluate.py` (`122,30s`), dan `generate_reports.py`. Seluruh 5 grafik telah diperiksa secara visual. |
-| **Gate E** | Nol path lokal pribadi (`C:\Users\`, `C:\fadli\`, `file:///`) dan nol rahasia/token | `PASS` | Pemindaian seluruh berkas teks di `artefak-p16-github/` menemukan 0 pelanggaran. |
-| **Gate F** | Kebersihan Git (`.gitignore` mengecualikan `data/raw/*.csv`, `artifacts/*.joblib`, `.venv/`, `__pycache__/`) | `PASS` | Aturan `.gitignore` terverifikasi; cache `__pycache__` dan `.pytest_cache` dibersihkan. |
+| **Gate A** | Kelengkapan struktur folder, konfigurasi YAML, skrip, `docs/`, `deliverables/`, dan manifest | `PASS` | `34` berkas wajib & `experiment_manifest.json` terverifikasi tersedia. |
+| **Gate B** | Tidak ada berkas `LICENSE` dibuat tanpa pilihan penulis | `PASS` | `LICENSE` belum dibuat; dijelaskan di `README.md` Bagian 21. |
+| **Gate C** | Keempat notebook bebas *fallback* angka manual dan bebas error *fresh kernel* | `PASS` | `4/4` notebook lulus eksekusi *fresh kernel* (`0` error, `0` *fallback* DataFrame). |
+| **Gate D** | Seluruh tabel CSV, 5 gambar artikel (`article_fig01..05.png`), dan status bukti berasal dari eksekusi aktual | `PASS` | `18` CSV + `5` PNG 300 DPI dibangkitkan oleh `run_experiments.py` (`468,02s`), `evaluate.py` (`116,40s`), dan `generate_reports.py` (`status = VERIFIED`, `10/10` cek manifest). |
+| **Gate E** | Nol path absolut lokal pribadi, nol API key, dan nol rahasia/token | `PASS` | Pemindaian seluruh berkas teks menemukan `0` pelanggaran. |
+| **Gate F** | Kebersihan Git (`.gitignore` mengecualikan `data/raw/*.csv`, `artifacts/*.joblib`, `.venv/`, `__pycache__/`) | `PASS` | Aturan `.gitignore` terverifikasi; cache dibersihkan sebelum pengemasan. |
 
-## 2. Verifikasi Pengujian Otomatis (`pytest`)
+## 2. Verifikasi Pengujian, Referensi, dan Klaim
 
-Perintah `pytest -v` dijalankan pada seluruh 5 berkas uji:
-- `tests/test_data.py` (`2/2 PASSED`)
-- `tests/test_splits.py` (`2/2 PASSED`)
-- `tests/test_pipeline.py` (`2/2 PASSED`)
-- `tests/test_evaluation.py` (`2/2 PASSED`)
-- `tests/test_reproducibility.py` (`2/2 PASSED`)
-- **Total:** `10 passed in 3.01s`.
+- **Unit & integrasi (`pytest -q`):** `14 passed in 3.07s` pada 6 berkas uji (`docs/TEST_RESULTS.md`).
+- **Pelacakan 5 gambar artikel:** `5/5 VERIFIED` (`docs/ARTICLE_FIGURE_TRACEABILITY.csv`).
+- **Audit 17 klaim artikel:** `15 VERIFIED`, `2 PARTIAL` (`CLM-04` & `CLM-14` terkait riwayat *historical held-out* `n = 885`, seluruh nomor halaman PDF dan fungsi Python aktual cocok; `docs/CLAIMS_EVIDENCE_MATRIX.csv`).
+- **Audit 30 referensi:** `29/29` DOI terverifikasi via OpenAlex API (+ 1 URL resmi JMLR tanpa DOI), `30/30` disitasi di badan artikel (`docs/REFERENCE_VERIFICATION.csv`).
+- **Metadata DOCX artikel:** Metadata warisan template telah dibersihkan menjadi `Fadli Hifziansyah` dan PDF diekspor ulang via Microsoft Word (`15` halaman).
 
-## 3. Verifikasi Luaran PDF Pertemuan 16
+## 3. Ringkasan Status Jujur Checklist 12 Kriteria P16
 
-- `deliverables/241730042_Fadli_Hifziansyah_Refleksi_P16.pdf`: 2 halaman, `1.052` kata (dalam rentang 800–1.200 kata), tata letak telah diperiksa secara visual.
-- `deliverables/241730042_Fadli_Hifziansyah_Checklist_P16.pdf`: 1 halaman A4, 12 kriteria pemeriksaan akhir, 5 kolom (`Kriteria Pemeriksaan Akhir`, `Status`, `Bukti Aktual`, `Lokasi Bukti`, `Catatan Perbaikan`), dengan distribusi status jujur: **`PASS = 9`**, **`PARTIAL = 2`** (Kriteria 4: riwayat penggunaan partisi uji `n = 885` pada P11–P12; Kriteria 10: persetujuan akhir co-author/dosen tertunda), **`NOT VERIFIED = 1`** (Kriteria 12: artikel berstatus `Not submitted`, belum memiliki bukti OJS), **`FAIL = 0`**.
-
-## 4. Item yang Tetap Terbuka (Keputusan Penulis)
-
-1. **Persetujuan kepengarangan:** Konfirmasi akhir pencantuman nama dan urutan penulis bersama dosen pengampu (**Ahmad Tabrani**) sebelum unggah OJS.
-2. **Submission artikel:** Pengunggahan naskah ke portal OJS *KONSTELASI* (SINTA 4) dan pengarsipan bukti konfirmasi *submission*.
-3. **Pemilihan lisensi kode:** Menentukan berkas `LICENSE` (misalnya MIT atau Apache-2.0) sebelum publikasi ke GitHub.
-4. **Publikasi GitHub:** Repositori belum di-`git push` ke remote mana pun sampai penulis menyetujui secara eksplisit.
+- **`PASS` (7/12):** Kriteria 1, 2, 3, 5, 6, 7, 9.
+- **`PARTIAL` (4/12):** Kriteria 4 (*historical held-out* P11–P12), Kriteria 8 (`Formal similarity verification not available in current evidence package`), Kriteria 10 (persetujuan co-author `Ahmad Tabrani` masih `PENDING`), Kriteria 11 (catatan perbedaan font 11pt template vs 12pt OJS & posisi Pendahuluan).
+- **`NOT VERIFIED` (1/12):** Kriteria 12 (`NOT SUBMITTED`, belum ada ID naskah OJS / LoA).
+- **`FAIL` (0/12).**

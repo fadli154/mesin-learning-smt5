@@ -1,41 +1,36 @@
-# Audit Data Leakage dan Riwayat Penggunaan Test Set
+# Audit Data Leakage, Historical Held-Out Evaluation, dan Mekanisme MLP
 
-Dokumen ini merangkum pemeriksaan kebocoran data (*data leakage*) lintas lima dimensi (duplikasi, tumpang tindih partisi, kebocoran target/fitur temporal, kebocoran prapemrosesan, dan riwayat penggunaan partisi uji historis).
+Dokumen ini merangkum pemeriksaan kebocoran data (*data leakage*), perlakuan terhadap partisi uji historis (*historical held-out evaluation*), perbedaan anggaran pencarian hyperparameter, serta mekanisme *early stopping* pada `MLPClassifier`.
 
 ## 1. Ringkasan Status Audit
 
 | Dimensi Audit | Status | Temuan dan Bukti |
 |---|---|---|
 | Duplikasi baris identik | `PASS` | 0 baris duplikat identik pada 4.424 observasi (`reports/tables/data_quality_report.csv`, `tests/test_data.py`). |
-| Tumpang tindih indeks *Dev* vs *Test* | `PASS` | `set(dev_idx) & set(test_idx) == set()`, total `3.539 + 885 = 4.424` (`tests/test_splits.py`). |
-| Kebocoran target dan fitur temporal | `PASS` | `Target`, 6 fitur Semester Kedua, serta `Debtor` dan `Tuition fees up to date` dikecualikan dari `FEATURES_28` (`src/student_dropout_ml/config.py`, `tests/test_data.py`). |
-| Kebocoran prapemrosesan (model utama) | `PASS` (dengan catatan MLP ES) | `SimpleImputer`, `StandardScaler`, dan `OneHotEncoder` dibungkus penuh dalam `sklearn.pipeline.Pipeline` di dalam setiap lipatan CV (`src/student_dropout_ml/preprocessing.py`, `tests/test_pipeline.py`). |
-| Independensi *Test Set* (`n = 885`) | `COMPROMISED (HISTORICAL REUSE)` | Partisi `n = 885` pernah dievaluasi pada Pertemuan 11 dan 12. Tidak diklaim sebagai *blind test* independen baru. |
+| Tumpang tindih indeks *Dev* vs *Historical Held-Out* | `PASS` | `set(dev_idx) & set(test_idx) == set()`, total `3.539 + 885 = 4.424` (`src/student_dropout_ml/data.py::create_locked_split`, `tests/test_splits.py`). |
+| Kebocoran target dan fitur temporal | `PASS` | `Target`, 6 fitur Semester Kedua, serta `Debtor` dan `Tuition fees up to date` dikeluarkan dari `FEATURES_28` (`src/student_dropout_ml/config.py`, `tests/test_data.py`). |
+| Kebocoran prapemrosesan (model utama) | `PASS` (dengan catatan MLP ES) | `SimpleImputer`, `StandardScaler`, dan `OneHotEncoder(handle_unknown="ignore")` dibungkus penuh dalam `sklearn.pipeline.Pipeline` (`src/student_dropout_ml/preprocessing.py::build_preprocessor`, `tests/test_pipeline.py`). |
+| Independensi partisi uji historis (`n = 885`) | `COMPROMISED (HISTORICAL HELD-OUT)` | Partisi `n = 885` pernah diakses pada Pertemuan 11–12. Tidak disebut *untouched* maupun *blind test*. |
 
-## 2. Mekanisme Pencegahan Kebocoran Prapemrosesan
+## 2. Pemisahan Validasi Internal vs Validasi Eksternal & Historical Held-Out
 
-Seluruh transformasi yang mempelajari parameter dari data ditempatkan di dalam `ColumnTransformer` di dalam `Pipeline`:
+1. **Validasi internal (*Development Set*, `n = 3.539`):** Seluruh perbandingan model, *5-Fold Stratified CV*, *Harmonized 5×3 Nested-CV*, kalibrasi OOF, dan *benchmark* waktu tunggal dijalankan murni pada `Development Set` (`n = 3.539`). Estimasi *Nested-CV* tetap merupakan estimasi validasi internal dari satu institusi (Polytechnic Institute of Portalegre).
+2. **Evaluasi *Historical Held-Out* (`n = 885`):** Karena partisi `n = 885` pernah dievaluasi pada P11–P12 (termasuk riwayat awal munculnya kandidat `C = 0,3`), partisi ini diklasifikasikan secara konsisten sebagai **historical held-out evaluation**. Hasil pada `n = 885` tidak dipakai untuk *tuning* ulang maupun seleksi model pada tahap UAS/P16, dan hanya digunakan sebagai evaluasi deskriptif historis, studi kasus kesalahan, serta audit subkelompok Wilson 95% CI.
+3. **Validasi eksternal:** Belum dilakukan karena ketiadaan kohort mahasiswa baru atau dataset institusi perguruan tinggi lain (termasuk perguruan tinggi Indonesia).
 
-1. **Fitur numerik (13 kolom):** `SimpleImputer(strategy="median")` lalu `StandardScaler()`. Nilai median, rata-rata, dan simpangan baku hanya dihitung pada lipatan latih (*training fold*).
-2. **Fitur biner (6 kolom):** `SimpleImputer(strategy="most_frequent")`.
-3. **Fitur kategorikal nominal (9 kolom):** `SimpleImputer(strategy="most_frequent")` lalu `OneHotEncoder(handle_unknown="ignore", sparse_output=False)`. Kategori yang hanya muncul pada data validasi/uji diabaikan dengan aman tanpa kebocoran kamus kategori.
+## 3. Catatan Ketidaksetaraan Anggaran Pencarian (*Search Budget*)
 
-Pengujian otomatis pada `tests/test_pipeline.py` memverifikasi bahwa statistik `StandardScaler` di dalam `Pipeline` hanya mencerminkan himpunan latih dan tidak terpengaruh oleh perubahan ekstrem pada himpunan validasi.
+Pada protokol *Harmonized 5×3 Nested-CV* (`src/student_dropout_ml/models.py::get_harmonized_nested_cv_models`), seluruh lima keluarga model menggunakan skema *outer 5-fold* dan *inner 3-fold* yang sama, namun jumlah konfigurasi kandidat tidak identik:
+- `LogisticRegression`: `6` kandidat (`6 × 3 × 5 = 90` *inner fit*)
+- `DecisionTree`: `24` kandidat (`360` *inner fit*)
+- `RandomForest`: `18` kandidat (`270` *inner fit*)
+- `GradientBoosting`: `24` kandidat (`360` *inner fit*)
+- `MLP (no-ES)`: `8` kandidat (`120` *inner fit*)
 
-### Catatan Khusus pada `MLPClassifier (early_stopping=True)`
+Oleh karena itu, proyek ini **tidak mengklaim *equal search budget***. Model dengan ruang pencarian lebih besar (seperti `GradientBoosting` dengan 24 kandidat) berpotensi memperoleh peluang eksplorasi lebih luas dibanding `LogisticRegression` (6 kandidat) atau `MLP` (8 kandidat).
 
-Pada varian `MLPClassifier((32,) ReLU, early_stopping=True)` di protokol 5-Fold CV utama, *outer validation fold* tetap terisolasi penuh dari prapemrosesan. Namun, karena `early_stopping=True` bawaan `scikit-learn` memecah 10% data validasi internal di dalam langkah estimator setelah `ColumnTransformer` dijalankan pada seluruh *outer training fold*, statistik penskalaan pada *outer training fold* tersebut turut menyertakan 10% sub-himpunan validasi internal. Untuk menguji dampak mekanisme ini, protokol `Harmonized 5x3 Nested-CV` menjalankan varian `MLP (no-ES)` yang memisahkan validasi dalam dari prapemrosesan secara ketat; hasilnya tercatat secara terbuka di `reports/tables/harmonized_nested_cv_summary.csv`.
+## 4. Mekanisme `MLPClassifier (early_stopping=True)` dalam `Pipeline`
 
-## 3. Audit Forensik Riwayat Penggunaan Test Set (`n = 885`)
-
-Pembagian 80/20 berstrata (`random_state=42`, stratifikasi pada kolom `Target` 3 kelas) memisahkan:
-- `Development Set`: 3.539 observasi (1.137 `Dropout`, 32,13%).
-- `Historical Held-Out Partition`: 885 observasi (284 `Dropout`, 32,09%).
-
-**Fakta historis yang diungkapkan secara transparan:**
-1. Pada pengerjaan awal Pertemuan 11 dan 12, partisi `n = 885` telah dievaluasi untuk memeriksa performa awal model dan turut menjadi bagian dari riwayat munculnya kandidat `LogisticRegression(C=0.3)`.
-2. Oleh karena itu, pada tahap UAS dan Pertemuan 16 ini, partisi `n = 885` **diklasifikasikan sebagai partisi uji historis (*compromised for independent blind testing*)** dan tidak pernah disebut sebagai *blind test* independen baru maupun validasi eksternal.
-3. **Tindakan mitigasi pada tahap UAS/P16:**
-   - Seluruh pemilihan model utama didasarkan pada bukti *Development Set* (`n = 3.539`) melalui 5-Fold Stratified CV, *Harmonized 5×3 Nested-CV* (`C = 0.3` terpilih ulang pada 4 dari 5 lipatan luar tanpa menyentuh `n = 885`), kalibrasi OOF, dan *benchmark* waktu khusus *Development Set* (`n_fit = 2.831, n_pred = 708`, nol akses ke `X_test`).
-   - Evaluasi pada `n = 885` dilaporkan sebagai pembanding deskriptif historis, analisis kesalahan per kasus, dan audit subkelompok dengan selang kepercayaan Wilson 95%.
-   - Pengujian generalisasi sejati memerlukan data kohort baru dari semester atau institusi mendatang yang belum pernah diakses sebelumnya.
+- *Outer validation fold* dan partisi *historical held-out* (`n = 885`) **tidak pernah** masuk ke proses prapemrosesan (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`).
+- Namun, pada `MLPClassifier(early_stopping=True, validation_fraction=0.10)`, pemisahan 10% validasi internal berlangsung **di dalam estimator** setelah `ColumnTransformer` di-fit pada seluruh *outer training fold*.
+- Konsekuensinya: statistik penskalaan dan imputasi pada *outer training fold* turut memuat 10% subset validasi internal MLP, sehingga prapemrosesan internal MLP **tidak diklaim sepenuhnya bebas dari kontaminasi subset validasi internal**. Validasi internal tersebut adalah mekanisme penghentian khusus estimator dan bukan pengganti evaluasi *outer CV*. Pembanding `MLP (no-ES)` pada *Harmonized 5×3 Nested-CV* tetap dipertahankan untuk transparansi perbandingan.

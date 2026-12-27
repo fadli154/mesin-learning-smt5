@@ -1,0 +1,9 @@
+metric,value
+n_rows,4424.0
+n_cols_raw,37.0
+missing_total,0.0
+exact_duplicate_rows,0.0
+feature_28_duplicate_rows,0.0
+binary_dropout_count,1421.0
+binary_dropout_rate,0.321203
+unique_macro_combinations,10.0

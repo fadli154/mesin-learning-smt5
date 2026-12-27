@@ -31,9 +31,9 @@ artefak-p16-github/
 ├── configs/                # Konfigurasi pusat eksperimen (default.yaml)
 ├── data/                   # Petunjuk data & lokasi unduhan raw (CSV tidak di-commit)
 ├── src/student_dropout_ml/ # Paket Python modular (data, preprocessing, models, evaluation, dll.)
-├── scripts/                # CLI: download_data.py, run_experiments.py, evaluate.py, generate_reports.py
-├── tests/                  # 5 berkas unit & integrasi pytest
-├── notebooks/              # 4 notebook reproduksi tanpa fallback angka manual
+├── scripts/                # CLI utama: download_data.py, run_experiments.py, evaluate.py, generate_reports.py
+├── tests/                  # 6 berkas unit & integrasi pytest (config, data, splits, pipeline, evaluation, reproducibility)
+├── notebooks/              # 4 notebook audit & verifikasi reproduksi (membaca output scripts/, nol fallback angka)
 ├── reports/                # Tabel CSV, gambar PNG, dan ringkasan metrik JSON hasil eksekusi aktual
 ├── docs/                   # Data Card, Model Card, audit leakage, matriks bukti, viva guide, dll.
 ├── deliverables/           # PDF luaran wajib Pertemuan 16 (Refleksi & Checklist)
@@ -89,12 +89,13 @@ Seluruh CSV di `reports/tables/`, JSON di `reports/metrics/`, dan grafik PNG di 
 pytest -v
 ```
 
-Lima berkas pengujian (`tests/test_data.py`, `tests/test_splits.py`, `tests/test_pipeline.py`, `tests/test_evaluation.py`, `tests/test_reproducibility.py`) memeriksa integritas skema, ketiadaan tumpang tindih *Dev/Test*, isolasi prapemrosesan dalam `Pipeline`, validitas rentang metrik, serta determinisme `SEED = 42`.
+Enam berkas pengujian (`tests/test_config.py`, `tests/test_data.py`, `tests/test_splits.py`, `tests/test_pipeline.py`, `tests/test_evaluation.py`, `tests/test_reproducibility.py`) memeriksa validasi skema YAML & manifest bukti ketat, integritas data, ketiadaan tumpang tindih *Dev/Historical Held-Out*, isolasi prapemrosesan dalam `Pipeline`, validitas rentang metrik, serta determinisme `SEED = 42`.
 
 ## 11. Ringkasan Metodologi
 
-- **Pembagian data:** 80% *Development Set* (`n = 3.539`) dan 20% partisi uji historis (`n = 885`), berstrata pada kolom `Target` 3 kelas dengan `SEED = 42`.
-- **Validasi:** *5-Fold Stratified Cross-Validation* pada *Development Set*, dilengkapi *Harmonized 5×3 Nested-CV* di seluruh 5 keluarga algoritma.
+- **Pembagian data:** 80% *Development Set* (`n = 3.539`) dan 20% *historical held-out evaluation* (`n = 885`, pernah diakses pada P11–P12), berstrata pada kolom `Target` 3 kelas dengan `SEED = 42` yang dimuat langsung dari `configs/default.yaml` melalui `load_config()`.
+- **Validasi:** *5-Fold Stratified Cross-Validation* pada *Development Set*, dilengkapi *Harmonized 5×3 Nested-CV* di seluruh 5 keluarga algoritma (dengan catatan anggaran kandidat tidak sama: `LogReg 6`, `DT 24`, `RF 18`, `GB 24`, `MLP no-ES 8`).
+- **Arsitektur eksekusi:** Seluruh pelatihan dan evaluasi model dijalankan melalui skrip CLI di `scripts/` (menghasilkan `reports/metrics/experiment_manifest.json`, `reports/tables/*.csv`, dan `reports/figures/article_fig01..05.png`), sedangkan keempat notebook di `notebooks/` berfungsi untuk audit data, verifikasi hasil eksperimen, analisis kesalahan/subkelompok, dan tinjauan akhir Pertemuan 16.
 - **Prapemrosesan:** `SimpleImputer` + `StandardScaler` (numerik), `SimpleImputer` (biner), `SimpleImputer` + `OneHotEncoder(handle_unknown="ignore")` (nominal), seluruhnya berada di dalam `Pipeline`.
 - **Metrik utama:** *Average Precision (AP)*, didampingi ROC-AUC, F1, Recall, Precision, Specificity, Brier Score, ECE-10, *calibration slope/intercept*, dan median waktu *single-fit* khusus *Development Set* (`n_fit = 2.831`, `n_pred = 708`, nol akses `X_test`).
 
@@ -132,10 +133,11 @@ Seluruh eksperimen dikunci pada `SEED = 42` (`configs/default.yaml`). Empat note
 
 ## 16. Daftar Dokumentasi dan Luaran P16
 
-- **Dokumentasi teknis & audit (`docs/`):** `DATA_CARD.md`, `FEATURE_AVAILABILITY_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `MODEL_CARD.md`, `REPRODUCIBILITY.md`, `CLAIMS_EVIDENCE_MATRIX.csv`, `REFERENCES.md`, `AI_USE_DISCLOSURE.md`, `AUTHOR_CONTRIBUTIONS.md`, `REVISION_LOG.md`, `SUBMISSION_STATUS.md`, `VIVA_GUIDE.md`, `FINAL_AUDIT.md`.
+- **Dokumentasi teknis & audit (`docs/`):** `DATA_CARD.md`, `FEATURE_AVAILABILITY_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `MODEL_CARD.md`, `REPRODUCIBILITY.md`, `ARTICLE_FIGURE_TRACEABILITY.csv`, `CLAIMS_EVIDENCE_MATRIX.csv`, `REFERENCE_VERIFICATION.csv`, `REFERENCES.md`, `AI_USE_DISCLOSURE.md`, `AUTHOR_CONTRIBUTIONS.md`, `REVISION_LOG.md`, `SUBMISSION_STATUS.md`, `VIVA_GUIDE.md`, `FINAL_AUDIT.md`.
 - **Luaran PDF Pertemuan 16 (`deliverables/`):**
   - `241730042_Fadli_Hifziansyah_Refleksi_P16.pdf`
   - `241730042_Fadli_Hifziansyah_Checklist_P16.pdf`
+  - `241730042_Fadli_Hifziansyah_Status_Artikel_dan_Revisi_P16.pdf`
 
 ## 17. Status Artikel Ilmiah
 

@@ -31,11 +31,13 @@ Seluruh artefak tabel (`17` CSV), grafik (`5` PNG), ringkasan JSON, dan 4 notebo
 | 2. Eksperimen CV, OOF, Timing, Harmonized Nested-CV | `python scripts/run_experiments.py` | `477,36 dtk` (~8 mnt) | `PASS` |
 | 3. Evaluasi historis, error, subgroup Wilson CI, sensitivitas | `python scripts/evaluate.py` | `122,30 dtk` (~2 mnt) | `PASS` |
 | 4. Ringkasan kualitas data, 5 grafik 300 DPI, JSON | `python scripts/generate_reports.py` | `~2 dtk` | `PASS` |
-| 5. Pengujian otomatis (`tests/`) | `pytest -v` | `8,31 dtk` | `PASS` (`10/10`) |
+| 5. Pengujian otomatis (`tests/`) | `pytest -q` | `11,62 dtk` | `PASS` (`14/14`, 6 berkas uji) |
 | 6. Eksekusi *fresh-kernel* 4 notebook | `nbclient` pada `notebooks/01..04*.ipynb` | `< 20 dtk` | `PASS` (`0` error) |
 
 ## 3. Prinsip Tanpa State Tersembunyi dan Tanpa Fallback Manual
 
+- Seluruh parameter eksperimen (`seed=42`, `cv_n_splits=5`, `inner_n_splits=3`, `test_size=0.20`, `threshold_default=0.50`, `C=0.3`) dimuat dan divalidasi langsung dari `configs/default.yaml` oleh `src/student_dropout_ml/config.py::load_config`.
+- Setiap eksekusi `scripts/run_experiments.py` menulis `reports/metrics/experiment_manifest.json` (`run_id`, `created_at`, `seed`, `dataset_sha256`, `config_sha256`, `package_versions`, `model_parameters`, dan SHA-256 setiap CSV keluaran). `scripts/generate_reports.py` hanya menulis status `VERIFIED` setelah `validate_evidence_status()` meluluskan 10 pemeriksaan manifest; jika metadata hilang, status otomatis menjadi `NOT VERIFIED` atau `FAILED`.
 - Seluruh transformasi data (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`) berada di dalam `sklearn.pipeline.Pipeline`.
 - Keempat notebook di `notebooks/` tidak memiliki tabel *fallback* manual; jika CSV hasil eksperimen belum tersedia, notebook melempar `FileNotFoundError` dengan petunjuk perintah skrip yang harus dijalankan.
 - Pengujian `tests/test_reproducibility.py` memastikan bahwa dua eksekusi berturut-turut untuk `create_locked_split(df, seed=42)` dan `LogisticRegression(C=0.3)` menghasilkan probabilitas prediksi identik (`max_abs_diff == 0.0`).

@@ -1,0 +1,38 @@
+column,dtype,missing_count,unique_count,iqr_outlier_count
+Marital status,int64,0,6,0
+Application mode,int64,0,18,0
+Application order,int64,0,8,541
+Course,int64,0,17,442
+Daytime/evening attendance,int64,0,2,0
+Previous qualification,int64,0,17,0
+Previous qualification (grade),float64,0,101,179
+Nacionality,int64,0,21,0
+Mother's qualification,int64,0,29,0
+Father's qualification,int64,0,34,0
+Mother's occupation,int64,0,32,182
+Father's occupation,int64,0,46,177
+Admission grade,float64,0,620,86
+Displaced,int64,0,2,0
+Educational special needs,int64,0,2,0
+Debtor,int64,0,2,0
+Tuition fees up to date,int64,0,2,0
+Gender,int64,0,2,0
+Scholarship holder,int64,0,2,0
+Age at enrollment,int64,0,46,441
+International,int64,0,2,0
+Curricular units 1st sem (credited),int64,0,21,0
+Curricular units 1st sem (enrolled),int64,0,23,424
+Curricular units 1st sem (evaluations),int64,0,35,158
+Curricular units 1st sem (approved),int64,0,23,180
+Curricular units 1st sem (grade),float64,0,805,726
+Curricular units 1st sem (without evaluations),int64,0,11,0
+Curricular units 2nd sem (credited),int64,0,19,0
+Curricular units 2nd sem (enrolled),int64,0,22,369
+Curricular units 2nd sem (evaluations),int64,0,30,109
+Curricular units 2nd sem (approved),int64,0,20,44
+Curricular units 2nd sem (grade),float64,0,786,877
+Curricular units 2nd sem (without evaluations),int64,0,10,0
+Unemployment rate,float64,0,10,0
+Inflation rate,float64,0,9,0
+GDP,float64,0,10,0
+Target,str,0,3,0
