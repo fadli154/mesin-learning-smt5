@@ -28,8 +28,8 @@ Seluruh artefak tabel (`17` CSV), grafik (`5` PNG), ringkasan JSON, dan 4 notebo
 | Tahap | Perintah | Durasi Aktual | Status |
 |---|---|---:|---|
 | 1. Unduh & verifikasi dataset | `python scripts/download_data.py` | `< 3 dtk` | `PASS` (LF SHA-256 cocok) |
-| 2. Eksperimen CV, OOF, Timing, Harmonized Nested-CV | `python scripts/run_experiments.py` | `477,36 dtk` (~8 mnt) | `PASS` |
-| 3. Evaluasi historis, error, subgroup Wilson CI, sensitivitas | `python scripts/evaluate.py` | `122,30 dtk` (~2 mnt) | `PASS` |
+| 2. Eksperimen CV, OOF, Timing, Harmonized Nested-CV | `python scripts/run_experiments.py` | `468,02 dtk` (~7,8 mnt) | `PASS` (`run_id = run-20261227T180413Z-f9394374`; run awal 2026-12-27: `477,36 dtk`) |
+| 3. Evaluasi historis, error, subgroup Wilson CI, sensitivitas | `python scripts/evaluate.py` | `136,96 dtk` (~2,3 mnt) | `PASS` (`run_id = run-20261227T180413Z-f9394374`, `evaluation_manifest.json`; run awal 2026-12-27: `122,30 dtk`) |
 | 4. Ringkasan kualitas data, 5 grafik 300 DPI, JSON | `python scripts/generate_reports.py` | `~2 dtk` | `PASS` |
 | 5. Pengujian otomatis (`tests/`) | `pytest -q` | `< 12 dtk` | `PASS` (`20/20`, 6 berkas uji; `reports/testing/pytest_report.txt`) |
 | 6. Eksekusi *fresh-kernel* 4 notebook | `nbclient` pada `notebooks/01..04*.ipynb` | `< 20 dtk` | `PASS` (`0` error) |

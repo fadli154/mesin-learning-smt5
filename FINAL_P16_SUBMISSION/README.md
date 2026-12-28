@@ -5,19 +5,9 @@
 
 ## Struktur Paket
 
-- `01_ARTIKEL/classroom_author_version/`: Artikel versi penulis (`ARTICLE_CLASSROOM_AUTHOR_VERSION.docx` & `.pdf`) untuk pengumpulan Classroom.
-- `01_ARTIKEL/journal_anonymized_version/`: Artikel versi anonim (`ARTICLE_JOURNAL_ANONYMIZED.docx` & `.pdf`) untuk persiapan *double-blind peer review* jurnal.
-- `01_ARTIKEL/TEMPLATE_JURNAL.docx`: Template resmi jurnal KONSTELASI.
-- `02_ARTIFACTS/artefak-p16-github/`: Repositori modular siap GitHub beserta dataset UCI `#697` (CC BY 4.0) di `data/raw/dataset_uci_697.csv` agar dapat diuji secara **offline** langsung setelah ekstraksi, plus `scripts/download_data.py` untuk pengunduhan ulang dari UCI.
-- `03_P16_DOCUMENTS/`: Refleksi P16, Checklist P16, dan Status Artikel & Revisi (masing-masing dalam format PDF dan DOCX sumber) + `VIVA_GUIDE.md`.
-- `04_EVIDENCE/`: Seluruh bukti audit (`FINAL_AUDIT.md`, `CLAIMS_EVIDENCE_MATRIX.csv`, `REFERENCE_VERIFICATION.csv`, `ARTICLE_FIGURE_TRACEABILITY.csv`, `DOCUMENT_METADATA_AUDIT.csv`, `JOURNAL_REQUIREMENTS_AUDIT.md`, `pytest_report.txt`, `TEST_RESULTS.md`, `REVISION_LOG.md`).
-
-## Cara Menjalankan Pengujian Langsung (Offline) Setelah Ekstraksi ZIP
-
-```bash
-cd 02_ARTIFACTS/artefak-p16-github
-pip install -r requirements.txt
-pip install -e .
-pytest -q
-python scripts/generate_reports.py
-```
+- `01_ARTIKEL/classroom_author_version/`: Artikel versi penulis (`ARTICLE_CLASSROOM_AUTHOR_VERSION.docx` & `.pdf`).
+- `01_ARTIKEL/journal_anonymized_version/`: Artikel versi anonim (`ARTICLE_JOURNAL_ANONYMIZED.docx` & `.pdf`) untuk *double-blind peer review*.
+- `01_ARTIKEL/TEMPLATE_JURNAL.docx`: Template sumber resmi jurnal KONSTELASI (ditandai `TEMPLATE_SOURCE` pada audit metadata).
+- `02_ARTIFACTS/artefak-p16-github/`: Repositori modular (termasuk dataset UCI `#697` CC BY 4.0 untuk pengujian offline, `README.md` Classroom, dan `README_GITHUB_PUBLIC.md` tersanitasi).
+- `03_P16_DOCUMENTS/`: Refleksi P16 (`920` kata MS Word Count), Checklist P16, Status Artikel & Revisi (PDF & DOCX) + `VIVA_GUIDE.md`.
+- `04_EVIDENCE/`: `FINAL_REMEDIATION_REPORT.md`, `FINAL_AUDIT.md`, `CLAIMS_EVIDENCE_MATRIX.csv`, `REFERENCE_VERIFICATION.csv` (11 kolom tunggal), `ARTICLE_FIGURE_TRACEABILITY.csv`, `DOCUMENT_METADATA_AUDIT.csv`, `JOURNAL_REQUIREMENTS_AUDIT.md`, `pytest_report.txt`, `TEST_RESULTS.md`, `REVISION_LOG.md`.

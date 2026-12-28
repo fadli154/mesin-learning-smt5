@@ -133,7 +133,7 @@ Seluruh eksperimen dikunci pada `SEED = 42` (`configs/default.yaml`). Empat note
 
 ## 16. Daftar Dokumentasi dan Luaran P16
 
-- **Dokumentasi teknis & audit (`docs/`):** `DATA_CARD.md`, `FEATURE_AVAILABILITY_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `MODEL_CARD.md`, `REPRODUCIBILITY.md`, `ARTICLE_FIGURE_TRACEABILITY.csv`, `CLAIMS_EVIDENCE_MATRIX.csv`, `REFERENCE_VERIFICATION.csv`, `REFERENCES.md`, `AI_USE_DISCLOSURE.md`, `AUTHOR_CONTRIBUTIONS.md`, `REVISION_LOG.md`, `SUBMISSION_STATUS.md`, `VIVA_GUIDE.md`, `FINAL_AUDIT.md`.
+- **Dokumentasi teknis & audit (`docs/`):** `DATA_CARD.md`, `FEATURE_AVAILABILITY_AUDIT.md`, `DATA_LEAKAGE_AUDIT.md`, `MODEL_CARD.md`, `REPRODUCIBILITY.md`, `ARTICLE_FIGURE_TRACEABILITY.csv`, `CLAIMS_EVIDENCE_MATRIX.csv`, `audits/REFERENCE_VERIFICATION.csv` (11 kolom tunggal), `audits/DOCUMENT_METADATA_AUDIT.csv`, `audits/JOURNAL_REQUIREMENTS_AUDIT.md`, `REFERENCES.md`, `AI_USE_DISCLOSURE.md`, `AUTHOR_CONTRIBUTIONS.md`, `REVISION_LOG.md`, `SUBMISSION_STATUS.md`, `VIVA_GUIDE.md`, `FINAL_AUDIT.md` (tersedia juga templat sanitasi publik `README_GITHUB_PUBLIC.md`).
 - **Luaran PDF Pertemuan 16 (`deliverables/`):**
   - `241730042_Fadli_Hifziansyah_Refleksi_P16.pdf`
   - `241730042_Fadli_Hifziansyah_Checklist_P16.pdf`

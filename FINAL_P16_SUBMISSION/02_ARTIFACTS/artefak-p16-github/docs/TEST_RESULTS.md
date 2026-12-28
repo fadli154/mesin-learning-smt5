@@ -22,7 +22,7 @@ Lingkungan: Windows 11 (AMD64), Python `3.14.5`, `scikit-learn 1.9.1`, `numpy 2.
 |---|---|---:|---|
 | 1. Unduh & checksum UCI `#697` | `python scripts/download_data.py` | `< 3 dtk` | `PASS` |
 | 2. Eksperimen CV, OOF, Timing, Harmonized Nested-CV | `python scripts/run_experiments.py` | `468,02 dtk` | `PASS` (`experiment_manifest.json` dibuat, `MLP no-ES warnings = 5` outer) |
-| 3. Evaluasi historical held-out, error, subgroup, sensitivitas | `python scripts/evaluate.py` | `116,40 dtk` | `PASS` (`historical_test_predictions.csv` & `logreg_c03_pipeline.joblib` dibuat) |
+| 3. Evaluasi historical held-out, error, subgroup, sensitivitas | `python scripts/evaluate.py` | `136,96 dtk` | `PASS` (`run_id = run-20261227T180413Z-f9394374`, `evaluation_manifest.json` + `historical_test_predictions.csv` + `logreg_c03_pipeline.joblib`; catatan: run pra-manifest sebelumnya `116,40 dtk`) |
 | 4. Kualitas data, 5 gambar artikel & validasi bukti ketat | `python scripts/generate_reports.py` | `~2 dtk` | `PASS` (`status = VERIFIED`, `14/14` cek manifest eksperimen + evaluasi, `18` CSV, `5` PNG `article_fig01..05.png`) |
 
 ## 3. Eksekusi *Fresh-Kernel* 4 Notebook (`nbclient`)

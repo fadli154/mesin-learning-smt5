@@ -21,7 +21,7 @@ Mahasiswa: **Fadli Hifziansyah** (NIM `241730042`, Kelas `5 INF B`, Program Stud
 - **Unit & integrasi (`pytest -q`):** `20 passed` pada 6 berkas uji (`reports/testing/pytest_report.txt`, `docs/TEST_RESULTS.md`).
 - **Pelacakan 5 gambar artikel:** `5/5 VERIFIED` (`docs/ARTICLE_FIGURE_TRACEABILITY.csv`).
 - **Audit 17 klaim artikel:** `15 VERIFIED`, `2 PARTIAL` (`CLM-04` & `CLM-14` terkait riwayat *historical held-out* `n = 885`, seluruh nomor halaman PDF dan fungsi Python aktual cocok; `docs/CLAIMS_EVIDENCE_MATRIX.csv`).
-- **Audit 30 referensi:** `29/29` DOI terverifikasi via OpenAlex API (+ 1 URL resmi JMLR tanpa DOI), `30/30` disitasi di badan artikel (`docs/REFERENCE_VERIFICATION.csv`).
+- **Audit 30 referensi:** `29/29` DOI terverifikasi via OpenAlex API (+ 1 URL resmi JMLR tanpa DOI), `30/30` disitasi di badan artikel (`docs/audits/REFERENCE_VERIFICATION.csv`, 11 kolom tunggal).
 - **Metadata DOCX artikel:** Metadata warisan template telah dibersihkan menjadi `Fadli Hifziansyah` dan PDF diekspor ulang via Microsoft Word (`15` halaman).
 
 ## 3. Ringkasan Status Jujur Checklist 12 Kriteria P16

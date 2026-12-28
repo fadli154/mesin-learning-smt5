@@ -17,7 +17,7 @@ Seluruh 17 prioritas remediasi dan *Quality Assurance* terhadap paket **`FINAL_P
 | Aspek Audit | Kondisi Sebelumnya | Kondisi Setelah Remediasi Final |
 |---|---|---|
 | **Portabilitas dataset di ZIP** | `data/raw/dataset_uci_697.csv` tidak ada di ZIP → `pytest` gagal 8/14 tes saat diekstrak langsung | Dataset CC BY 4.0 disertakan di ZIP + `download_data.py` tersedia → ekstraksi ke folder kosong lulus **`20 passed in 3.69s`** secara **offline** |
-| **Metadata dokumen DOCX** | Salinan DOCX masih menyisakan `Elisabeth Marsella` / `Jurnal Konstelasi SI UAJY` dan tanggal template lama | Seluruh 5 DOCX dibersihkan (`Fadli Hifziansyah` / `Anonymous` untuk versi anonim, timestamp aktual UTC) dan diaudit di `docs/audits/DOCUMENT_METADATA_AUDIT.csv` (`template_leaks = 0`) |
+| **Metadata dokumen DOCX** | Salinan DOCX lama di `articels/` masih menyisakan `Elisabeth Marsella` / `Jurnal Konstelasi SI UAJY` dan tanggal template lama | Folder duplikat `articels/` dihapus; seluruh DOCX di dalam ZIP diaudit dengan path aktual pada `DOCUMENT_METADATA_AUDIT.csv` (`0` kebocoran pada dokumen aktif; `01_ARTIKEL/TEMPLATE_JURNAL.docx` ditandai `TEMPLATE_SOURCE`) |
 | **Sinkronisasi jumlah pengujian** | Refleksi menyebut `6/6`, AI disclosure menyebut `5 berkas uji`, kode berisi `14` tes | Seluruh dokumen (`Refleksi`, `Checklist`, `AI_USE_DISCLOSURE`, `REPRODUCIBILITY`, `TEST_RESULTS`, `FINAL_AUDIT`) sinkron pada **20 tes pada 6 berkas uji** dengan log aktual di `reports/testing/pytest_report.txt` |
 | **Manifest evaluasi & validasi** | Hanya 10 output eksperimen di-hash; `evaluation_meta.json` hanya dicek keberadaannya | `evaluation_manifest.json` men-hash seluruh 5 CSV evaluasi + mencocokkan `run_id` dengan `experiment_manifest.json` (`14/14` cek ketat + 7 unit test skenario gagal/lolos di `tests/test_config.py`) |
 | **Versi artikel** | Hanya 1 versi artikel beridentitas penulis | Tersedia 2 versi terpisah: `01_ARTIKEL/classroom_author_version/ARTICLE_CLASSROOM_AUTHOR_VERSION.{docx,pdf}` dan `01_ARTIKEL/journal_anonymized_version/ARTICLE_JOURNAL_ANONYMIZED.{docx,pdf}` |
@@ -49,7 +49,7 @@ Seluruh 17 prioritas remediasi dan *Quality Assurance* terhadap paket **`FINAL_P
 | **Experiment-reproduced** | `PASS` | `run_experiments.py` (`468,02s`, `run_id = run-20261227T180413Z-f9394374`) + `evaluate.py` (`136,96s`) |
 | **Report-generated & Manifest** | `PASS` | `generate_reports.py` → `status=VERIFIED` (`14/14` cek manifest eksperimen + evaluasi, `18` CSV, `5` PNG) baik di workspace maupun di ekstraksi bersih ZIP |
 | **Dataset Checksum** | `PASS` | LF SHA-256 `19737f02127e85ef29af536e46888a7721b6c530c3e1c6aedfbb09109c030a71` terverifikasi |
-| **Document-rendered & Visual Check** | `PASS` | Seluruh PDF dirender via Microsoft Word COM; halaman 1 `ARTICLE_JOURNAL_ANONYMIZED.pdf`, `Refleksi_P16.pdf` (2 hal., `827` kata), `Checklist_P16.pdf` (1 hal.), `Status_Artikel_dan_Revisi_P16.pdf` (1 hal.), dan 5 `article_fig01..05.png` telah diperiksa secara visual |
+| **Document-rendered & Visual Check** | `PASS` | Seluruh PDF dirender via Microsoft Word COM; halaman 1 `ARTICLE_JOURNAL_ANONYMIZED.pdf`, `Refleksi_P16.pdf` (2 hal., **`920` kata menurut Microsoft Word Word Count** / `827` kata isi paragraf), `Checklist_P16.pdf` (1 hal.), `Status_Artikel_dan_Revisi_P16.pdf` (1 hal.), dan 5 `article_fig01..05.png` telah diperiksa secara visual |
 | **Quality Gates A–F** | `PASS` | `34` file wajib, `0` path pribadi, `0` API key/secret, `0` `LICENSE` prematur, `.gitignore` valid |
 
 ---
@@ -69,8 +69,8 @@ Seluruh 17 prioritas remediasi dan *Quality Assurance* terhadap paket **`FINAL_P
 
 | Jalur | Status | Alasan |
 |---|---|---|
-| **1. Classroom Readiness (P16 / UAS)** | **`READY WITH DISCLOSURES`** | Seluruh luaran wajib dosen lengkap (artikel versi penulis DOCX/PDF, Refleksi 827 kata DOCX/PDF, Checklist jujur DOCX/PDF, Status & Revisi DOCX/PDF, Viva Guide, 4 notebook *fresh-kernel*, 20/20 unit test lulus offline dari ekstraksi ZIP). Berstatus *with disclosures* karena artikel belum disubmit ke OJS dan riwayat paparan partisi uji historis P11–P12 diungkapkan terbuka. |
-| **2. GitHub Public Readiness** | **`READY WITH DISCLOSURES`** | Kode modular, YAML config aktif, manifest hash ketat, 0 secret/API key/path lokal pribadi, `.gitignore` mengecualikan raw CSV & joblib. Sebelum `git push` publik, penulis wajib memilih `LICENSE` dan memutuskan apakah NIM/email institusi tetap ditampilkan publik. |
+| **1. Classroom Readiness (P16 / UAS)** | **`READY WITH DISCLOSURES`** | Seluruh luaran wajib dosen lengkap (artikel versi penulis DOCX/PDF, Refleksi `920` kata MS Word Count DOCX/PDF, Checklist jujur DOCX/PDF, Status & Revisi DOCX/PDF, Viva Guide, 4 notebook *fresh-kernel*, 20/20 unit test lulus offline dari ekstraksi ZIP). Berstatus *with disclosures* karena artikel belum disubmit ke OJS dan riwayat paparan partisi uji historis P11–P12 diungkapkan terbuka. |
+| **2. GitHub Public Readiness** | **`NOT READY UNTIL FINAL APPROVAL`** | Kode modular, YAML config aktif, manifest hash ketat, 0 secret/API key/path lokal pribadi, `.gitignore` valid, dan `README_GITHUB_PUBLIC.md` tersanitasi sudah disiapkan. Status ditahan `NOT READY UNTIL FINAL APPROVAL` sampai penulis menentukan `LICENSE` dan menyetujui kebijakan publikasi identitas (NIM/email) sebelum `git push`. |
 | **3. Journal Submission Readiness (OJS KONSTELASI)** | **`NOT READY`** | Memerlukan 3 langkah non-teknis penulis: persetujuan tertulis co-author (`Ahmad Tabrani`), laporan *similarity* resmi kampus, serta konfirmasi final ukuran huruf 11 pt vs 12 pt OJS sebelum mengunggah `ARTICLE_JOURNAL_ANONYMIZED.docx`. |
 
 ---
@@ -78,5 +78,5 @@ Seluruh 17 prioritas remediasi dan *Quality Assurance* terhadap paket **`FINAL_P
 ## G. Final File Location
 
 - **Folder final terstruktur:** `FINAL_P16_SUBMISSION/`
-- **Arsip ZIP final (siap unggah Google Classroom):** **`241730042_Fadli_Hifziansyah_Pertemuan16_FINAL.zip`** (`125` berkas, `11.343.225` byte, ekstraksi bersih offline terverifikasi **`20 passed in 3.69s`** + `status=VERIFIED`).
+- **Arsip ZIP final (siap unggah Google Classroom, mencakup `04_EVIDENCE/FINAL_REMEDIATION_REPORT.md`):** **`241730042_Fadli_Hifziansyah_Pertemuan16_FINAL.zip`** (ekstraksi bersih offline terverifikasi: `20 passed` `pytest`, `status=VERIFIED` `generate_reports.py`, dan `4/4` notebook *fresh-kernel* lulus).
 - **Repositori sumber lokal (belum di-`git push`):** `artefak-p16-github/`
