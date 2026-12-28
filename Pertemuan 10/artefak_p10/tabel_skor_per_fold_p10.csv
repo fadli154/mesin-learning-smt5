@@ -1,0 +1,35 @@
+strategi,fold,skor,ukuran_train,ukuran_validasi,catatan
+1. Single Holdout — Baseline Dummy (Stratified),Holdout_Tunggal,0.2609,480,160,"Train_F1=0.3381 | Gap=+0.0772 | Val_Recall=0.2609, ROC-AUC=0.4813 | Pos_Val=28.75%"
+2. Single Holdout — Decision Tree Unpruned (Overfit),Holdout_Tunggal,0.6882,480,160,"Train_F1=1.0000 | Gap=+0.3118 | Val_Recall=0.6957, ROC-AUC=0.7820 | Pos_Val=28.75%"
+3. Single Holdout — Decision Tree Pruned (max_depth=4),Holdout_Tunggal,0.6726,480,160,"Train_F1=0.7021 | Gap=+0.0295 | Val_Recall=0.8261, ROC-AUC=0.8764 | Pos_Val=28.75%"
+4. Single Holdout — Logistic Regression Balanced (Utama),Holdout_Tunggal,0.6727,480,160,"Train_F1=0.7170 | Gap=+0.0443 | Val_Recall=0.8043, ROC-AUC=0.8701 | Pos_Val=28.75%"
+5. 5-Fold StratifiedKFold (Splitter Utama — Acak Berstrata),Fold_1,0.6582,512,128,Train_F1=0.7321 | Gap=+0.0739 | Recall=0.7222 | ROC-AUC=0.8690 | Pos_Val=28.12%
+5. 5-Fold StratifiedKFold (Splitter Utama — Acak Berstrata),Fold_2,0.6824,512,128,Train_F1=0.7101 | Gap=+0.0277 | Recall=0.7838 | ROC-AUC=0.8693 | Pos_Val=28.91%
+5. 5-Fold StratifiedKFold (Splitter Utama — Acak Berstrata),Fold_3,0.7253,512,128,Train_F1=0.7126 | Gap=-0.0127 | Recall=0.8919 | ROC-AUC=0.9109 | Pos_Val=28.91%
+5. 5-Fold StratifiedKFold (Splitter Utama — Acak Berstrata),Fold_4,0.6667,512,128,Train_F1=0.7407 | Gap=+0.0740 | Recall=0.7027 | ROC-AUC=0.8301 | Pos_Val=28.91%
+5. 5-Fold StratifiedKFold (Splitter Utama — Acak Berstrata),Fold_5,0.7711,512,128,Train_F1=0.6964 | Gap=-0.0747 | Recall=0.8649 | ROC-AUC=0.8785 | Pos_Val=28.91%
+6. 5-Fold GroupKFold (Validasi Lintas Kelompok Kelas DPA),Fold_1,0.6333,513,127,"Train_F1=0.7283 | Gap=+0.0950 | Recall=0.7037 | ROC-AUC=0.8644 | Pos_Val=21.26% | Grup_Val=INF_A1,INF_B1"
+6. 5-Fold GroupKFold (Validasi Lintas Kelompok Kelas DPA),Fold_2,0.7573,512,128,"Train_F1=0.7089 | Gap=-0.0484 | Recall=0.7959 | ROC-AUC=0.8592 | Pos_Val=38.28% | Grup_Val=INF_C1,INF_E2"
+6. 5-Fold GroupKFold (Validasi Lintas Kelompok Kelas DPA),Fold_3,0.7568,511,129,"Train_F1=0.6899 | Gap=-0.0669 | Recall=0.8750 | ROC-AUC=0.9010 | Pos_Val=37.21% | Grup_Val=INF_D1,INF_E1"
+6. 5-Fold GroupKFold (Validasi Lintas Kelompok Kelas DPA),Fold_4,0.6667,512,128,"Train_F1=0.7202 | Gap=+0.0535 | Recall=0.8824 | ROC-AUC=0.8930 | Pos_Val=26.56% | Grup_Val=INF_C2,INF_D2"
+6. 5-Fold GroupKFold (Validasi Lintas Kelompok Kelas DPA),Fold_5,0.6667,512,128,"Train_F1=0.7393 | Gap=+0.0726 | Recall=0.7692 | ROC-AUC=0.8477 | Pos_Val=20.31% | Grup_Val=INF_A2,INF_B2"
+7. 5-Fold KFold Tanpa Shuffle (Strategi Berisiko — Urutan Gelombang),Fold_1,0.6667,512,128,Train_F1=0.7187 | Gap=+0.0520 | Recall=0.8000 | ROC-AUC=0.9173 | Pos_Val=19.53%
+7. 5-Fold KFold Tanpa Shuffle (Strategi Berisiko — Urutan Gelombang),Fold_2,0.6333,512,128,Train_F1=0.7471 | Gap=+0.1138 | Recall=0.6786 | ROC-AUC=0.7911 | Pos_Val=21.88%
+7. 5-Fold KFold Tanpa Shuffle (Strategi Berisiko — Urutan Gelombang),Fold_3,0.701,512,128,Train_F1=0.7317 | Gap=+0.0307 | Recall=0.8500 | ROC-AUC=0.8767 | Pos_Val=31.25%
+7. 5-Fold KFold Tanpa Shuffle (Strategi Berisiko — Urutan Gelombang),Fold_4,0.7059,512,128,Train_F1=0.7095 | Gap=+0.0036 | Recall=0.8372 | ROC-AUC=0.8525 | Pos_Val=33.59%
+7. 5-Fold KFold Tanpa Shuffle (Strategi Berisiko — Urutan Gelombang),Fold_5,0.8,512,128,Train_F1=0.7055 | Gap=-0.0945 | Recall=0.8333 | ROC-AUC=0.8878 | Pos_Val=37.50%
+8. 5-Fold TimeSeriesSplit (Validasi Kronologis Gelombang Masuk),Fold_1,0.5902,110,106,Train_F1=0.7234 | Gap=+0.1332 | Recall=0.6923 | ROC-AUC=0.8212 | Pos_Val=24.53%
+8. 5-Fold TimeSeriesSplit (Validasi Kronologis Gelombang Masuk),Fold_2,0.6667,216,106,Train_F1=0.6261 | Gap=-0.0406 | Recall=0.8182 | ROC-AUC=0.8306 | Pos_Val=31.13%
+8. 5-Fold TimeSeriesSplit (Validasi Kronologis Gelombang Masuk),Fold_3,0.5926,322,106,Train_F1=0.6845 | Gap=+0.0919 | Recall=0.8571 | ROC-AUC=0.8516 | Pos_Val=26.42%
+8. 5-Fold TimeSeriesSplit (Validasi Kronologis Gelombang Masuk),Fold_4,0.7805,428,106,Train_F1=0.6746 | Gap=-0.1059 | Recall=0.8649 | ROC-AUC=0.8942 | Pos_Val=34.91%
+8. 5-Fold TimeSeriesSplit (Validasi Kronologis Gelombang Masuk),Fold_5,0.7857,534,106,Train_F1=0.7009 | Gap=-0.0848 | Recall=0.8462 | ROC-AUC=0.8649 | Pos_Val=36.79%
+9a. Kontrol Preprocessing Leakage (Fit di Luar Pipeline),Fold_1,0.6582,512,128,Train_F1=0.7321 | Hanya preprocessing leakage (tanpa y_dev); hanya melaporkan F1
+9a. Kontrol Preprocessing Leakage (Fit di Luar Pipeline),Fold_2,0.6824,512,128,Train_F1=0.7122 | Hanya preprocessing leakage (tanpa y_dev); hanya melaporkan F1
+9a. Kontrol Preprocessing Leakage (Fit di Luar Pipeline),Fold_3,0.7253,512,128,Train_F1=0.7126 | Hanya preprocessing leakage (tanpa y_dev); hanya melaporkan F1
+9a. Kontrol Preprocessing Leakage (Fit di Luar Pipeline),Fold_4,0.6667,512,128,Train_F1=0.7407 | Hanya preprocessing leakage (tanpa y_dev); hanya melaporkan F1
+9a. Kontrol Preprocessing Leakage (Fit di Luar Pipeline),Fold_5,0.7711,512,128,Train_F1=0.6964 | Hanya preprocessing leakage (tanpa y_dev); hanya melaporkan F1
+9b. Kontrol Target Leakage Disengaja (y_dev Bocor ke Fitur),Fold_1,0.9859,512,128,Train_F1=0.9829 | Target leakage disengaja (bukan sekadar preprocessing); hanya melaporkan F1
+9b. Kontrol Target Leakage Disengaja (y_dev Bocor ke Fitur),Fold_2,0.9863,512,128,Train_F1=0.9828 | Target leakage disengaja (bukan sekadar preprocessing); hanya melaporkan F1
+9b. Kontrol Target Leakage Disengaja (y_dev Bocor ke Fitur),Fold_3,0.9867,512,128,Train_F1=0.9862 | Target leakage disengaja (bukan sekadar preprocessing); hanya melaporkan F1
+9b. Kontrol Target Leakage Disengaja (y_dev Bocor ke Fitur),Fold_4,0.9863,512,128,Train_F1=0.9862 | Target leakage disengaja (bukan sekadar preprocessing); hanya melaporkan F1
+9b. Kontrol Target Leakage Disengaja (y_dev Bocor ke Fitur),Fold_5,0.9722,512,128,Train_F1=0.9863 | Target leakage disengaja (bukan sekadar preprocessing); hanya melaporkan F1

@@ -1,0 +1,23 @@
+{
+  "sumber_data": "Data simulasi sintetis yang dibangkitkan menggunakan Python (NumPy) melalui fungsi bangkitkan_dataset_validasi_p10() (SEED=42, 800 mahasiswa unik setelah deduplikasi). Bukan rekaman mahasiswa aktual dan bukan dataset mentah yang diunduh dari UCI.",
+  "seed": 42,
+  "test_split_seed": 2026,
+  "baris_mentah": 812,
+  "baris_bersih": 800,
+  "fitur_numerik": [
+    "usia_saat_masuk",
+    "skor_seleksi_masuk",
+    "sks_diambil_sem1",
+    "sks_lulus_sem1",
+    "ip_sem1",
+    "rasio_kehadiran_sem1",
+    "login_lms_per_minggu"
+  ],
+  "fitur_kategorikal": [
+    "jalur_masuk",
+    "golongan_ukt",
+    "penerima_beasiswa",
+    "bekerja_paruh_waktu",
+    "status_ukt_lunas"
+  ]
+}

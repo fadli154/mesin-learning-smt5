@@ -1,0 +1,2 @@
+model_terpilih,cv5_val_mean_plus_minus_sd,final_test_accuracy,final_test_precision,final_test_recall,final_test_f1 (n=160),final_test_roc_auc,"confusion_matrix (TN,FP,FN,TP)"
+5. Logistic Regression Balanced (Model Utama — C=1.0),0.7007 ± 0.0421,0.8375,0.6852,0.8043,0.74,0.8795,"(97, 17, 9, 37)"

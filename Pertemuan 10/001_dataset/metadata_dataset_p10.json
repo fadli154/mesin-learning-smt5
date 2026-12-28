@@ -1,0 +1,36 @@
+{
+  "nama_proyek": "Tugas Pertemuan 10 — Strategi Validasi, Cross-Validation, & Learning Curve",
+  "sumber_data": "Data sintetis/simulasi yang dibangkitkan menggunakan Python (NumPy) melalui fungsi bangkitkan_dataset_validasi_p10(). Bukan data mahasiswa aktual dan bukan data mentah UCI.",
+  "seed_dataset": 42,
+  "seed_split_final_test_baru": 2026,
+  "jumlah_baris_mentah": 812,
+  "jumlah_duplikat_dihapus": 12,
+  "jumlah_mahasiswa_unik": 800,
+  "distribusi_target": {
+    "bertahan_0": 570,
+    "dropout_1": 230
+  },
+  "jumlah_fitur_numerik": 7,
+  "jumlah_fitur_kategorikal_biner": 5,
+  "variabel_kelompok": "kelompok_kelas_dpa",
+  "variabel_urutan_waktu": "urutan_registrasi",
+  "target_biner": "status_dropout",
+  "tipe_data_kolom": {
+    "student_id": "object",
+    "urutan_registrasi": "int64",
+    "kelompok_kelas_dpa": "object",
+    "jalur_masuk": "object",
+    "golongan_ukt": "object",
+    "usia_saat_masuk": "float64",
+    "skor_seleksi_masuk": "float64",
+    "penerima_beasiswa": "int64",
+    "bekerja_paruh_waktu": "int64",
+    "status_ukt_lunas": "int64",
+    "sks_diambil_sem1": "float64",
+    "sks_lulus_sem1": "float64",
+    "ip_sem1": "float64",
+    "rasio_kehadiran_sem1": "float64",
+    "login_lms_per_minggu": "float64",
+    "status_dropout": "int64"
+  }
+}

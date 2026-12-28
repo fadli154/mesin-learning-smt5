@@ -1,0 +1,6 @@
+kandidat_model,holdout_val_f1 (n=160),cv5_train_mean_f1,cv5_val_mean_f1,cv5_val_std_f1,cv5_val_mean_plus_minus_sd,gap_train_val_cv
+1. Baseline Dummy (Stratified),0.2609,0.2999,0.3482,0.0532,0.3482 ± 0.0532,-0.0483
+2. Decision Stump (max_depth=1 — Underfit / High Bias),0.6739,0.6642,0.6515,0.0585,0.6515 ± 0.0585,0.0127
+3. Decision Tree Unpruned (max_depth=None — Overfit / High Variance),0.6882,1.0,0.5863,0.0641,0.5863 ± 0.0641,0.4137
+4. Decision Tree Pruned (max_depth=4),0.6726,0.7474,0.6644,0.0941,0.6644 ± 0.0941,0.0831
+5. Logistic Regression Balanced (Model Utama — C=1.0),0.6727,0.7184,0.7007,0.0421,0.7007 ± 0.0421,0.0177
