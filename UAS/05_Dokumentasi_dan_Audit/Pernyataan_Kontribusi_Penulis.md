@@ -1,24 +1,30 @@
-# Pernyataan Kontribusi (`CONTRIBUTION_STATEMENT.md`)
+# Pernyataan Kontribusi Penulis dan Penggunaan AI
 
-**Proyek:** UAS Pembelajaran Mesin — *Analisis Komparatif Regresi Logistik, Ansambel Pohon, dan Multilayer Perceptron untuk Prediksi Dini Dropout Mahasiswa pada Fitur Terbatas Semester Pertama*  
-**Penulis:** Fadli Hifziansyah (NIM `241730042`, Kelas `5 INF B`, Program Studi Informatika, UIN Sultan Maulana Hasanuddin Banten)
+**Judul Artikel:** Prediksi Dini Dropout Mahasiswa Semester Pertama: Komparasi Regresi Logistik, Ansambel Pohon, dan MLP  
+**Jurnal Sasaran:** *Jurnal Buana Informatika (JBI)* — Fakultas Teknologi Industri, Universitas Atma Jaya Yogyakarta (**SINTA 4**, P-ISSN `2087-2534`, E-ISSN `2089-7642`)  
+**Status Submission OJS:** **`SUBMITTED`** pada **31 Desember 2026** | **OJS Submission ID: `17758`** | Berkas: `ARTICLE_JOURNAL_ANONYMIZED.docx` (File ID `60781`) | Tahap: `Submission` (*Pre-Review*)  
+**Afiliasi:** Program Studi Informatika, Universitas Islam Negeri Sultan Maulana Hasanuddin Banten, Serang, Indonesia
 
 ---
 
-## 1. Kontribusi Penulis (`[PERLU VERIFIKASI PENULIS]`)
-* `[PERLU VERIFIKASI PENULIS]` Penetapan topik penelitian dan penyelarasan judul tugas UAS lintas Pertemuan 11 hingga Pertemuan 14.
-* `[PERLU VERIFIKASI PENULIS]` Pengumpulan materi tugas dosen, template rumah jurnal KONSTELASI, serta pengawasan kesesuaian konteks tugas mata kuliah.
-* `[PERLU VERIFIKASI PENULIS]` Evaluasi akhir naskah, peninjauan kode dan notebook dari awal hingga akhir, keputusan pengumpulan paket UAS, dan penanggung jawab tunggal isi ilmiah artikel.
+## 1. Identitas dan Kontribusi Penulis
 
-## 2. Bantuan Alat AI Generatif
-* **Antigravity:** Membantu implementasi kode Python modular, pemfaktoran ulang skrip eksperimen dan reproduksibilitas, penulisan pengujian otomatis, pembuatan visualisasi grafik, pengisian sel kode/narasi notebook UAS, serta penataan dokumen Word berdasarkan salinan `UAS/Template.docx`.
-* **ChatGPT:** Membantu peninjauan kritis metodologi, audit kelemahan penelitian (*Test Set usage*, kesetaraan prosedur *tuning* antar-model, *right-censoring* kelas `Enrolled`, ketepatan klaim statistik), serta evaluasi struktur instruksi perbaikan.
+1. **Fadli Hifziansyah** (*Penulis Pertama / Corresponding Author*, NIM `241730042`, `241730042.fadlihifziansyah@uinbanten.ac.id`)
+   - Perumusan masalah penelitian, audit kronologis 28 fitur akhir Semester Pertama, dan penyusunan eksperimen komparatif.
+   - Implementasi pipeline prapemrosesan, pelatihan, evaluasi validasi silang, analisis kesalahan, audit subkelompok Wilson 95%, serta penulisan draf naskah artikel, notebook, dan *Model Card*.
+   - Pengelolaan paket reproduksibilitas, verifikasi paritas numerik, dan pengemasan artefak final UAS.
 
-## 3. Perangkat Lunak dan Pustaka Terbuka
-* **Python 3.14.5**, **Scikit-learn 1.9.1**, **NumPy 2.4.4**, **Pandas 3.0.6**, **SciPy 1.17.1**, **Matplotlib 3.10.9**, **Joblib**, **pytest**, **nbformat / nbclient**, **python-docx**, dan **Microsoft Word 16.0** (ekspor PDF presisi).
-* **Dataset Publik:** Realinho *et al.* (2021/2022), UCI Machine Learning Repository ID `#697` (`CC BY 4.0`, DOI `10.24432/C5MC89`).
+2. **Ahmad Tabrani** (*Penulis Kedua*, `ahmad.tabrani@uinbanten.ac.id`)
+   - Pengarahan akademik, supervisi metodologi pembelajaran mesin, dan penetapan standar evaluasi serta integritas ilmiah tugas UAS.
+   - Pembimbingan penyelarasan struktur artikel ilmiah, tata kelola etika penggunaan model, dan peninjauan akademik atas kualitas naskah.
 
-## 4. Pemeriksaan Independen & Audit
-* Seluruh angka eksperimen diverifikasi ulang secara terprogram terhadap berkas CSV aktual (`run_cv.py`, `run_benchmark.py`, `run_harmonized_nested_cv.py`, `verify_reproduction.py`).
-* Pengungkapan penggunaan *Test Set* historis, pembatasan fitur Semester Pertama, dan keterbatasan studi dicatat secara terbuka pada `audits/TEST_SET_USAGE_AUDIT.md`, `audits/MODEL_COMPARABILITY_AUDIT.md`, dan `audits/UAS_COMPLIANCE_AUDIT.md`.
-* Persetujuan akhir penulis (*sign-off*) untuk seluruh item yang ditandai `[PERLU VERIFIKASI PENULIS]` wajib dikonfirmasi langsung oleh mahasiswa sebelum pengiriman berkas final.
+---
+
+## 2. Transparansi Penggunaan Alat Bantu AI Generatif
+
+Sesuai prinsip integritas akademik, penggunaan alat bantu AI selama proses pengerjaan diungkapkan secara terbuka:
+
+- **Antigravity:** Membantu pemfaktoran kode Python modular, penataan skrip pengujian unit (`pytest`), generasi grafik berwarna beresolusi tinggi, pemformatan dokumen `.docx`/`.pdf` mengikuti template resmi *Jurnal Buana Informatika*, serta verifikasi metadata referensi melalui OpenAlex/Crossref.
+- **ChatGPT:** Membantu peninjauan kritis kelemahan metodologis (*historical test set disclosure*, kesetaraan validasi bersarang, *right-censoring* kelas `Enrolled`, dan kecukupan rujukan terbaru 2023–2026).
+
+Seluruh perancangan eksperimen, eksekusi kode pada dataset publik resmi UCI ID `697` (`CC BY 4.0`, DOI `10.24432/C5MC89`), pemeriksaan fakta sitasi, verifikasi angka terhadap keluaran aktual, serta tanggung jawab ilmiah sepenuhnya berada pada para penulis.

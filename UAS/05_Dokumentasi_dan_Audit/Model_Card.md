@@ -4,11 +4,11 @@
 
 ## A. Model Overview
 - **Nama Model:** `LogReg-Dropout-Sem1-UAS`
-- **Versi:** `2.0-UAS` (dikonsolidasi 2026-12-12 pada paket portabel `UAS/output/reproducibility/`)
+- **Versi:** `3.0-UAS` (dikonsolidasi 2026-12-31 pada paket portabel `UAS/03_Data_dan_Kode/`)
 - **Jenis Tugas:** Klasifikasi biner probabilistik (*Supervised Binary Classification*)
 - **Tujuan:** Mengestimasi probabilitas risiko putus studi (`Dropout = 1` vs bukan `Dropout = 0`) pada mahasiswa berdasarkan informasi pendaftaran dan capaian akademik hingga akhir Semester Pertama.
-- **Tanggal:** 2026-12-12
-- **Pemilik Penelitian:** Fadli Hifziansyah (NIM `241730042`, Kelas `5 INF B`, Program Studi Informatika, Universitas Islam Negeri Sultan Maulana Hasanuddin Banten)
+- **Tanggal:** 2026-12-31
+- **Penulis Penelitian:** Fadli Hifziansyah (Penulis Pertama, NIM `241730042`, Kelas `5 INF B`) dan Ahmad Tabrani (Penulis Kedua, `ahmad.tabrani@uinbanten.ac.id`), Program Studi Informatika, Universitas Islam Negeri Sultan Maulana Hasanuddin Banten
 
 ## B. Intended Use
 - **Tujuan Penggunaan:** Alat bantu penelitian akademik dan prototipe skrining awal risiko *dropout* berbasis bukti empiris bebas *temporal leakage*.
